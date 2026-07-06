@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Liber</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="assets/image/profil/logo.png">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1a1a1a",
+                        "background-light": "#ffffff",
+                        "background-dark": "#121212",
+                        "liber-purple": "#000000",
+                        "liber-pink": "#FF6584",
+                        "liber-cream": "#FFF8E7",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        /* Role badges */
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 100px;
+            border: 1px solid rgba(161, 161, 170, 0.3);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: all 0.3s;
+        }
+
+        .role-badge:hover {
+            border-color: #000000;
+            background: #000000;
+            color: white;
+        }
+
+        /* Process steps */
+        .process-step {
+            display: flex;
+            gap: 20px;
+            padding: 24px;
+            border: 1px solid rgba(161, 161, 170, 0.15);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .process-step:hover {
+            border-color: rgba(108, 99, 255, 0.4);
+            transform: translateX(8px);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: #f4f4f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Playfair Display", serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #000000;
+            flex-shrink: 0;
+        }
+
+        .dark .step-number {
+            background: #27272a;
+        }
+
+        /* Feature card */
+        .feature-card {
+            padding: 24px 20px;
+            border: 1px solid rgba(161, 161, 170, 0.15);
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #000000;
+            background: rgba(108, 99, 255, 0.03);
+            transform: translateY(-6px);
+        }
+
+        /* Color swatch */
+        .color-swatch {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            transition: transform 0.3s;
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.05);
+        }
+
+        /* Mockup frame */
+        .mockup-frame {
+            background: #f4f4f5;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .dark .mockup-frame {
+            background: #1f1f22;
+        }
+
+        .mockup-header {
+            background: #e4e4e7;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dark .mockup-header {
+            background: #2a2a2e;
+        }
+
+        .mockup-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d4d4d8;
+        }
+
+        /* Screenshot grid */
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 24px;
+        }
+
+        .screenshot-item {
+            cursor: pointer;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(161, 161, 170, 0.15);
+            background: #f9f9f9;
+        }
+
+        .dark .screenshot-item {
+            background: #1a1a1a;
+        }
+
+        .screenshot-item:hover {
+            transform: translateY(-6px);
+            border-color: #000000;
+            box-shadow: 0 20px 30px -12px rgba(108, 99, 255, 0.2);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .screenshot-caption {
+            padding: 12px;
+            text-align: center;
+            font-size: 10px;
+            color: #71717a;
+            border-top: 1px solid rgba(161, 161, 170, 0.1);
+        }
+
+        /* Typography demo */
+        .liber-heading {
+            font-family: "Playfair Display", serif;
+            font-style: italic;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            cursor: pointer;
+            font-size: 40px;
+            background: none;
+            border: none;
+        }
+
+        /* Fade animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .d1 {
+            animation-delay: 0.05s;
+        }
+
+        .d2 {
+            animation-delay: 0.15s;
+        }
+
+        .d3 {
+            animation-delay: 0.25s;
+        }
+
+        .d4 {
+            animation-delay: 0.35s;
+        }
+
+        .d5 {
+            animation-delay: 0.45s;
+        }
+
+        .d6 {
+            animation-delay: 0.55s;
+        }
+
+        /* Stat card */
+        .stat-card {
+            background: #f4f4f5;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .dark .stat-card {
+            background: #1f1f22;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-100 transition-colors duration-300 font-sans">
+
+    <!-- Navigation -->
+    <nav
+        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="shrink-0 flex items-center gap-2">
+                <span class="material-icons text-sm">arrow_back</span>
+                <span class="text-[10px] uppercase tracking-[0.2em] font-bold">Back to Projects</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                    id="theme-toggle">
+                    <span class="material-icons text-[20px] dark:hidden">dark_mode</span>
+                    <span class="material-icons text-[20px] hidden dark:block">light_mode</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-12 pb-24">
+
+        <!-- Hero Section -->
+        <div class="mb-16 fade-up">
+            <div class="flex flex-wrap items-start justify-between gap-6 mb-6">
+                <div>
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <span class="role-badge"><span class="material-icons text-sm">school</span> Mata Kuliah
+                            UI/UX</span>
+                        <span class="role-badge"><span class="material-icons text-sm">brush</span> UI/UX Designer</span>
+                    </div>
+                    <h1 class="font-display italic text-5xl md:text-7xl text-zinc-800 dark:text-zinc-100">
+                        LIBER
+                    </h1>
+                    <p class="text-lg text-zinc-500 mt-4 max-w-xl">Aplikasi baca buku digital & komunitas penulis</p>
+                </div>
+                <div class="flex gap-3">
+                    <span class="role-badge"><span class="material-icons text-sm">design_services</span>
+                        Prototype</span>
+                    <span class="role-badge"><span class="material-icons text-sm">event</span> 2025</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
+                <div class="lg:col-span-2">
+                    <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-base">
+                        <strong class="text-zinc-800 dark:text-zinc-200">LIBER</strong> adalah
+                        aplikasi mobile yang memungkinkan pengguna membaca buku digital, menulis cerita sendiri,
+                        dan terhubung dengan komunitas pembaca & penulis. Terinspirasi dari Wattpad, namun dengan
+                        pendekatan UI/UX yang lebih modern dan personal.
+                    </p>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="stat-card">
+                        <div class="font-display italic text-2xl text-liber-purple">10+</div>
+                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">Screens</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="font-display italic text-2xl text-liber-purple">3</div>
+                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">User Persona</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="font-display italic text-2xl text-liber-purple">100%</div>
+                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">Hi-Fi Prototype</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== PROBLEM STATEMENT ========== -->
+        <div class="mb-20 fade-up d2">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.35em] text-liber-purple mb-2">Problem Statement</p>
+                    <h2 class="font-display italic text-3xl md:text-4xl mb-4">Mengapa LIBER?</h2>
+                    <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Banyak aplikasi baca buku yang tersedia, namun sebagian besar memiliki antarmuka yang rumit,
+                        rekomendasi yang kurang personal, dan minimnya fitur komunitas. <strong
+                            class="font-semibold">Pembaca muda</strong>
+                        (15-25 tahun) membutuhkan platform yang tidak hanya untuk membaca, tapi juga untuk berekspresi
+                        dan terhubung dengan sesama pecinta literasi.
+                    </p>
+                </div>
+                <div class="bg-liber-purple/5 rounded-2xl p-6 border border-liber-purple/20">
+                    <p class="text-[10px] uppercase tracking-widest text-liber-purple mb-3">Target Audience</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <span class="material-icons text-liber-purple">person</span>
+                            <span class="text-sm">Gen Z & Milenial (15-25 tahun)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="material-icons text-liber-purple">edit</span>
+                            <span class="text-sm">Calon penulis & content creator</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="material-icons text-liber-purple">groups</span>
+                            <span class="text-sm">Komunitas pecinta literasi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== UI/UX PROCESS ========== -->
+        <div class="mb-20 fade-up d3">
+            <div class="text-center mb-12">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-liber-purple mb-2">Design Thinking Process</p>
+                <h2 class="font-display italic text-3xl md:text-4xl">Proses Perancangan</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Empathize</h3>
+                        <p class="text-sm text-zinc-500">Wawancara dengan 8 responden (pembaca aktif Wattpad + novel
+                            digital). Menemukan keinginan untuk fitur yang lebih personal dan estetik.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Define</h3>
+                        <p class="text-sm text-zinc-500">Mendefinisikan masalah utama: UI yang clutter, rekomendasi
+                            kurang akurat, tidak ada ruang untuk penulis pemula.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Ideate</h3>
+                        <p class="text-sm text-zinc-500">Brainstorming fitur: personalized feed, writing space, reading
+                            tracker, dan komunitas diskusi.</p>
+                    </div>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Prototype</h3>
+                        <p class="text-sm text-zinc-500">Membuat wireframe → mockup → high-fidelity prototype di Figma
+                            dengan 10+ screen interaktif.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== DESIGN SYSTEM ========== -->
+        <div class="mb-20 fade-up d4">
+            <div class="text-center mb-10">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-zinc-400 mb-2">Design System</p>
+                <h2 class="font-display italic text-3xl md:text-4xl">Identitas Visual LIBER</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Color Palette -->
+                <div class="p-6 border border-zinc-100 dark:border-zinc-800 rounded-2xl">
+                    <h3 class="font-semibold mb-4">Color Palette</h3>
+                    <div class="flex flex-wrap gap-5">
+                        <div>
+                            <div class="color-swatch" style="background: #4998D4; border-radius: 16px;"></div>
+                            <p class="text-[10px] mt-2 text-zinc-500">Blue<br>#4998D4</p>
+                        </div>
+                        <div>
+                            <div class="color-swatch" style="background: #426E93; border-radius: 16px;"></div>
+                            <p class="text-[10px] mt-2 text-zinc-500">Navy<br>#426E93</p>
+                        </div>
+                        <div>
+                            <div class="color-swatch"
+                                style="background: #FFF8E7; border-radius: 16px; border: 1px solid #e4e4e7;"></div>
+                            <p class="text-[10px] mt-2 text-zinc-500">Cream<br>#FFF8E7</p>
+                        </div>
+                        <div>
+                            <div class="color-swatch" style="background: #DD6B4D; border-radius: 16px;"></div>
+                            <p class="text-[10px] mt-2 text-zinc-500">Orange<br>#DD6B4D</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-zinc-500 mt-5">Kombinasi blue & navy memberikan kesan modern, berani, dan
+                        youthful. Cream untuk kenyamanan membaca, navy sebagai aksen.</p>
+                </div>
+
+                <!-- Typography -->
+                <div class="p-6 border border-zinc-100 dark:border-zinc-800 rounded-2xl">
+                    <h3 class="font-semibold mb-4">Typography</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-3xl font-bold" style="font-family: 'Poppins', sans-serif;">Poppins Bold</p>
+                            <p class="text-[9px] text-zinc-400">Untuk judul, heading, dan elemen branding</p>
+                        </div>
+                        <div>
+                            <p class="text-xl font-medium" style="font-family: 'Poppins', sans-serif;">Poppins Medium
+                            </p>
+                            <p class="text-[9px] text-zinc-400">Untuk subheading</p>
+                        </div>
+                        <div>
+                            <p class="text-base" style="font-family: 'Poppins', sans-serif;">Poppins Regular</p>
+                            <p class="text-[9px] text-zinc-400">Untuk body text, caption, dan label</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ========== KEY FEATURES ========== -->
+        <div class="mb-20 fade-up d5">
+            <div class="text-center mb-10">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-liber-purple mb-2">Key Features</p>
+                <h2 class="font-display italic text-3xl md:text-4xl">Fitur Unggulan</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="feature-card">
+                    <span class="material-icons text-3xl text-liber-purple">auto_stories</span>
+                    <h3 class="font-semibold mt-3 mb-1">Baca Buku</h3>
+                    <p class="text-xs text-zinc-500">Ribuan buku dari berbagai genre, dengan tampilan baca yang nyaman
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <span class="material-icons text-3xl text-liber-purple">edit</span>
+                    <h3 class="font-semibold mt-3 mb-1">Tulis Cerita</h3>
+                    <p class="text-xs text-zinc-500">Ruang menulis untuk penulis pemula & profesional</p>
+                </div>
+                <div class="feature-card">
+                    <span class="material-icons text-3xl text-liber-purple">bookmark</span>
+                    <h3 class="font-semibold mt-3 mb-1">Archive Cerita</h3>
+                    <p class="text-xs text-zinc-500">Cerita bisa disimpan dan dibaca secara offline</p>
+                </div>
+                <div class="feature-card">
+                    <span class="material-icons text-3xl text-liber-purple">forum</span>
+                    <h3 class="font-semibold mt-3 mb-1">Komunitas</h3>
+                    <p class="text-xs text-zinc-500">Diskusi, review, dan berbagi rekomendasi buku</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SCREEN MOCKUPS ========== -->
+        <div class="mb-20 fade-up d5">
+            <div class="text-center mb-10">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-liber-purple mb-2">Screen Gallery</p>
+                <h2 class="font-display italic text-3xl md:text-4xl">Tampilan Aplikasi</h2>
+                <p class="text-zinc-500 mt-2">Klik gambar untuk melihat lebih detail</p>
+            </div>
+
+            <div class="screenshot-grid" id="screenshotGrid">
+                <!-- Screenshot items akan di-generate JavaScript -->
+            </div>
+        </div>
+
+        <!-- ========== FIGMA PROTOTYPE ========== -->
+        <div class="fade-up d6">
+            <div class="text-center mb-10">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-zinc-400 mb-2">Interactive Prototype</p>
+                <h2 class="font-display italic text-3xl md:text-4xl">Coba Prototype-nya</h2>
+            </div>
+
+            <div class="mockup-frame">
+                <div class="mockup-header">
+                    <div class="mockup-dot"></div>
+                    <div class="mockup-dot"></div>
+                    <div class="mockup-dot"></div>
+                    <div class="text-[10px] text-zinc-400 ml-3">Figma Prototype · LIBER App</div>
+                </div>
+                <div class="p-4 bg-black/5 dark:bg-white/5">
+                    <iframe style="border: 1px solid rgba(0,0,0,0.1); width: 100%; height: 600px; border-radius: 16px;"
+                        src="https://www.figma.com/proto/9v0T65HNJJ7F346LqBomM8/KELOMPOK-7-UIUX?node-id=1461-9976&p=f&t=Q5uyJP2IWzBtqut2-1&scaling=scale-down&content-scaling=fixed&page-id=287%3A21&starting-point-node-id=1215%3A7117&embed_host=share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Note -->
+        <div class="mt-16 text-center text-[10px] uppercase tracking-widest text-zinc-400">
+            <span class="material-icons text-sm align-middle">auto_stories</span> Project Mata Kuliah UI/UX · Design
+            Thinking Process
+        </div>
+
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="Screen Preview">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer
+        class="max-w-7xl mx-auto px-6 py-12 border-t border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
+        <div class="mb-4 md:mb-0">© 2026 · Muhamad Ihlal · UI/UX Designer · LIBER App</div>
+        <div class="flex space-x-8">
+            <a class="hover:text-liber-purple transition-colors" href="#">Figma Prototype</a>
+            <a class="hover:text-liber-purple transition-colors" href="https://www.linkedin.com/in/muhamadihlal"
+                target="_blank">LinkedIn</a>
+            <a class="hover:text-liber-purple transition-colors" href="#">Portfolio</a>
+        </div>
+    </footer>
+
+    <script>
+        // SCREENSHOT DATA - GANTI DENGAN GAMBAR ASLI ANDA
+        const screenshots = [
+            { src: "./assets/project/liber/login.png", caption: "Login & Register" },
+            { src: "./assets/project/liber/home.png", caption: "Home Feed" },
+            { src: "./assets/project/liber/search.png", caption: "Search & Explore" },
+            { src: "./assets/project/liber/book-detail.png", caption: "Detail Buku" },
+            { src: "./assets/project/liber/reading.png", caption: "Mode Membaca" },
+            { src: "./assets/project/liber/writing.png", caption: "Writing Space" },
+            { src: "./assets/project/liber/profile.png ", caption: "Profile User" },
+            { src: "./assets/project/liber/reading-list.png", caption: "Reading List" },
+            { src: "./assets/project/liber/library.png", caption: "Library" },
+            { src: "./assets/project/liber/about-liber.png", caption: "About Liber" },
+        ];
+
+        // Render Screenshot Gallery
+        function renderScreenshots() {
+            const container = document.getElementById("screenshotGrid");
+            if (!container) return;
+
+            container.innerHTML = screenshots.map((item, idx) => `
+                <div class="screenshot-item" data-index="${idx}">
+                    <img src="${item.src}" alt="${item.caption}" onerror="this.src='https://placehold.co/400x800/000000/white?text=${item.caption}'">
+                    <div class="screenshot-caption">
+                        ${item.caption}
+                    </div>
+                </div>
+            `).join("");
+
+            // Add click event for lightbox
+            document.querySelectorAll('.screenshot-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const idx = parseInt(item.dataset.index);
+                    openLightbox(idx);
+                });
+            });
+        }
+
+        // Lightbox
+        let currentIndex = 0;
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+
+        function openLightbox(index) {
+            if (screenshots[index]) {
+                currentIndex = index;
+                lightboxImg.src = screenshots[currentIndex].src;
+                lightbox.classList.add("active");
+                document.body.style.overflow = "hidden";
+            }
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderScreenshots();
+
+            // Lightbox close
+            const closeBtn = document.getElementById("lightboxClose");
+            if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.classList.contains('active') && e.key === 'Escape') {
+                    closeLightbox();
+                }
+            });
+        });
+
+        // Theme toggle
+        (function () {
+            const html = document.documentElement;
+            const toggleBtn = document.getElementById('theme-toggle');
+
+            if (sessionStorage.theme === 'dark' || (!('theme' in sessionStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+            }
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    html.classList.toggle('dark');
+                    sessionStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+                });
+            }
+        })();
+        // Disable Right Click
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+            alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+        });
+
+        // Disable Inspect Element Shortcuts
+        document.addEventListener('keydown', function (e) {
+            // F12
+            if (e.key === 'F12') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'C' || e.key === 'J')) {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+U (view source)
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+S (save)
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+        });
+    </script>
+</body>
+
+</html>

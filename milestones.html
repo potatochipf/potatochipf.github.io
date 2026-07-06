@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Milestones | Muhamad Ihlal</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="assets/image/profil/logo.png">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1a1a1a",
+                        "background-light": "#ffffff",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        sans: ["Inter", "sans-serif"],
+                        signature: ["Mrs Saint Delafield", "cursive"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .hamburger {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 60;
+            position: relative;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: currentColor;
+            border-radius: 2px;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-panel {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-6px);
+            transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .dark .mobile-panel {
+            background: #121212;
+        }
+
+        .mobile-panel.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .mobile-panel a.mobile-link {
+            font-size: 1.75rem;
+            font-family: "Playfair Display", serif;
+            font-style: italic;
+            color: #18181b;
+            text-decoration: none;
+            letter-spacing: 0.04em;
+        }
+
+        .dark .mobile-panel a.mobile-link {
+            color: #e4e4e7;
+        }
+
+        .milestone-row {
+            transition: all 0.4s ease;
+            border-bottom: 1px solid rgba(161, 161, 170, 0.1);
+        }
+
+        .milestone-row:hover {
+            padding-left: 1rem;
+            background: rgba(161, 161, 170, 0.05);
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 40s linear infinite;
+        }
+
+        .hover\:pause-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Achievement badge */
+        .achievement-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border: 1px solid rgba(161, 161, 170, 0.3);
+            border-radius: 100px;
+            font-size: 9px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #a1a1aa;
+        }
+
+        .achievement-badge.gold {
+            border-color: rgba(202, 138, 4, 0.4);
+            color: #a16207;
+            background: rgba(254, 249, 195, 0.4);
+        }
+
+        .dark .achievement-badge.gold {
+            color: #eab308;
+            background: rgba(113, 63, 18, 0.2);
+        }
+
+        /* Skill tag */
+        .skill-tag {
+            display: inline-flex;
+            padding: 4px 12px;
+            border: 1px solid rgba(161, 161, 170, 0.2);
+            border-radius: 2px;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #71717a;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            border-color: rgba(161, 161, 170, 0.6);
+            color: #3f3f46;
+        }
+
+        .dark .skill-tag:hover {
+            color: #e4e4e7;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-100 transition-colors duration-300 font-sans">
+
+    <!-- ── Nav ── -->
+    <nav
+        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="shrink-0 text-sm font-semibold tracking-wide">MUHAMAD IHLAL</a>
+            <div class="hidden md:flex space-x-12 text-[11px] uppercase tracking-[0.2em] font-medium">
+                <a class="hover:text-primary/60 dark:hover:text-white/60 transition-colors"
+                    href="index.html">Projects</a>
+                <a class="hover:text-primary/60 dark:hover:text-white/60 transition-colors" href="about.html">About</a>
+                <a class="text-zinc-400 dark:text-zinc-500 cursor-default" href="milestones.html">Milestones</a>
+                <a class="hover:text-primary/60 dark:hover:text-white/60 transition-colors"
+                    href="playground.html">Playground</a>
+            </div>
+            <!-- Right Section -->
+            <div class="flex items-center gap-3">
+                <!-- WhatsApp Button with Text -->
+                <a href="https://wa.me/6281384475362" target="_blank"
+                    class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[10px] uppercase tracking-widest font-medium transition hover:opacity-80">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path
+                            d="M12.031 2.002c-5.517 0-9.999 4.481-9.999 10.001 0 1.756.456 3.476 1.312 4.987L2 22.001l5.226-1.26c1.447.773 3.073 1.19 4.805 1.19 5.517 0 9.999-4.481 9.999-10.001 0-5.52-4.482-10.001-9.999-10.001zm0 18.354c-1.514 0-2.995-.406-4.266-1.167l-.303-.18-3.051.735.779-2.94-.19-.312c-.892-1.456-1.362-3.14-1.362-4.862 0-4.731 3.847-8.579 8.579-8.579 4.731 0 8.579 3.847 8.579 8.579 0 4.732-3.848 8.579-8.579 8.579zm4.762-6.409c-.261-.131-1.539-.753-1.777-.839-.238-.086-.412-.131-.586.131-.174.262-.674.839-.826 1.012-.152.173-.304.197-.565.066-1.273-.619-2.11-1.102-2.95-2.491-.221-.366.222-.34.637-1.133.071-.135.036-.253-.018-.354-.054-.101-.585-1.399-.8-1.916-.209-.502-.421-.434-.58-.442-.149-.008-.319-.01-.489-.01-.174 0-.456.065-.694.326-.239.261-.91.886-.91 2.161 0 1.275.93 2.508 1.059 2.681.13.173 1.828 2.772 4.427 3.889.618.265 1.101.423 1.477.541.62.197 1.186.169 1.634.103.498-.074 1.539-.624 1.756-1.227.217-.603.217-1.12.152-1.227-.065-.107-.239-.173-.5-.304z" />
+                    </svg>
+                    Contact Me
+                </a>
+                <div class="flex items-center gap-2">
+                    <button
+                        class="hidden md:flex p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                        id="theme-toggle">
+                        <span class="material-icons text-[20px] dark:hidden">dark_mode</span>
+                        <span class="material-icons text-[20px] hidden dark:block">light_mode</span>
+                    </button>
+                    <button class="hamburger md:hidden text-zinc-800 dark:text-zinc-200" id="hamburger">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+    </nav>
+
+    <!-- ── Mobile Panel ── -->
+    <div class="mobile-panel" id="mobilePanel">
+        <a href="index.html" class="mobile-link" onclick="closeMobile()">Projects</a>
+        <a href="about.html" class="mobile-link" onclick="closeMobile()">About</a>
+        <a href="milestones.html" class="mobile-link" onclick="closeMobile()">Milestones</a>
+        <a href="playground.html" class="mobile-link" onclick="closeMobile()">Playground</a>
+    </div>
+
+    <!-- ── Main ── -->
+    <main class="max-w-7xl mx-auto px-6 py-16">
+
+        <!-- Hero -->
+        <header class="max-w-3xl mb-24">
+            <h2 class="text-[10px] uppercase tracking-[0.3em] text-zinc-400 mb-6">Journey & Achievements</h2>
+            <h1 class="font-display italic text-4xl md:text-6xl text-zinc-800 dark:text-zinc-100 leading-tight">
+                A collection of leadership experiences and recognized excellence.
+            </h1>
+        </header>
+
+        <div class="space-y-24">
+
+            <!-- ── Section: Major Achievements Slider ── -->
+            <section class="overflow-hidden">
+                <div class="flex items-center gap-4 mb-12 px-4">
+                    <span class="h-[1px] w-12 bg-zinc-800 dark:bg-zinc-200"></span>
+                    <h3 class="font-display text-2xl italic">Major Achievements</h3>
+                </div>
+
+                <div class="relative flex overflow-x-hidden">
+                    <div class="flex animate-marquee gap-10 py-4 hover:pause-marquee">
+
+                        <!-- Item 1: Creative Labs 1st Winner -->
+                        <div class="w-[350px] md:w-[450px] shrink-0 group">
+                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                                <img src="./assets/image/achievement/mufest.jpg" alt="1st Winner Creative Labs"
+                                    class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700">
+                            </div>
+                            <span class="achievement-badge gold mb-3">🏆 1st Place</span>
+                            <span
+                                class="text-[10px] text-zinc-400 block mb-1 font-medium tracking-widest uppercase mt-2">November
+                                2025</span>
+                            <h4 class="text-xl font-medium mb-3 group-hover:italic transition-all whitespace-normal">1st
+                                Winner Creative Labs</h4>
+                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                                Menjuarai kompetisi Creative Labs oleh Mudeng STT-NF bersama tim AmatPren. Berhasil
+                                mengintegrasikan solusi desain yang berfokus pada pengalaman pengguna yang inklusif.
+                            </p>
+                        </div>
+
+                        <!-- Item 2: Debate Campus 1st Winner 2025 -->
+                        <div class="w-[350px] md:w-[450px] shrink-0 group">
+                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                                <img src="./assets/image/achievement/debat.jpg" alt="1st Winner Debate Campus 2025"
+                                    class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700">
+                            </div>
+                            <span class="achievement-badge gold mb-3">🏆 1st Place</span>
+                            <span
+                                class="text-[10px] text-zinc-400 block mb-1 font-medium tracking-widest uppercase mt-2">Januari
+                                2025</span>
+                            <h4 class="text-xl font-medium mb-3 group-hover:italic transition-all whitespace-normal">1st
+                                Winner Debate Campus</h4>
+                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                                Meraih Juara 1 dalam kompetisi debat tingkat kampus yang diselenggarakan oleh BEM
+                                STT-NF. Sebelumnya juga meraih Juara 3 pada tahun 2024.
+                            </p>
+                        </div>
+
+                        <!-- Item 3: Malaysia Delegate -->
+                        <div class="w-[350px] md:w-[450px] shrink-0 group">
+                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                                <img src="./assets/image/achievement/delegate.jpg" alt="Malaysia Delegate"
+                                    class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700">
+                            </div>
+                            <span class="achievement-badge mb-3">✦ Delegate</span>
+                            <span
+                                class="text-[10px] text-zinc-400 block mb-1 font-medium tracking-widest uppercase mt-2">2024</span>
+                            <h4 class="text-xl font-medium mb-3 group-hover:italic transition-all whitespace-normal">
+                                Malaysia Delegate</h4>
+                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                                Terpilih sebagai delegasi fully funded melalui program Sekolah Entrepreneur Tohaga 2024,
+                                mewakili pemuda Indonesia dalam kolaborasi kewirausahaan internasional di Malaysia.
+                            </p>
+                        </div>
+
+                        <!-- Item 4: Awardee Bersekolah -->
+                        <div class="w-[350px] md:w-[450px] shrink-0 group">
+                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                                <img src="./assets/image/achievement/bersekolah.jpg" alt="Awardee Bersekolah"
+                                    class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700">
+                            </div>
+                            <span class="achievement-badge mb-3">✦ Awardee</span>
+                            <span
+                                class="text-[10px] text-zinc-400 block mb-1 font-medium tracking-widest uppercase mt-2">2024</span>
+                            <h4 class="text-xl font-medium mb-3 group-hover:italic transition-all whitespace-normal">
+                                Awardee Bersekolah</h4>
+                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                                Terpilih sebagai Awardee Bersekolah Scholarship Program 2024 sebagai bentuk apresiasi
+                                atas dedikasi di bidang pendidikan dan kepemimpinan.
+                            </p>
+                        </div>
+
+                        <!-- DUPLICATES FOR LOOP -->
+                        <div class="w-[350px] md:w-[450px] shrink-0 group">
+                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                                <img src="./assets/image/achievement/mufest.jpg"
+                                    class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                            </div>
+                            <span class="achievement-badge gold mb-3">🏆 1st Place</span>
+                            <span
+                                class="text-[10px] text-zinc-400 block mb-1 font-medium tracking-widest uppercase mt-2">November
+                                2025</span>
+                            <h4 class="text-xl font-medium mb-3 whitespace-normal">1st Winner Creative Labs</h4>
+                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                                Menjuarai kompetisi Creative Labs oleh Mudeng STT-NF bersama tim AmatPren.</p>
+                        </div>
+                        <div class="w-[350px] md:w-[450px] shrink-0 group">
+                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                                <img src="./assets/image/achievement/debat.jpg"
+                                    class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                            </div>
+                            <span class="achievement-badge gold mb-3">🏆 1st Place</span>
+                            <span
+                                class="text-[10px] text-zinc-400 block mb-1 font-medium tracking-widest uppercase mt-2">Januari
+                                2025</span>
+                            <h4 class="text-xl font-medium mb-3 whitespace-normal">1st Winner Debate Campus</h4>
+                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">Meraih
+                                Juara 1 dalam kompetisi debat tingkat kampus BEM STT-NF.</p>
+                        </div>
+                        <div class="w-[350px] md:w-[450px] shrink-0 group">
+                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                                <img src="./assets/image/achievement/delegate.jpg"
+                                    class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                            </div>
+                            <span class="achievement-badge mb-3">✦ Delegate</span>
+                            <span
+                                class="text-[10px] text-zinc-400 block mb-1 font-medium tracking-widest uppercase mt-2">2024</span>
+                            <h4 class="text-xl font-medium mb-3 whitespace-normal">Malaysia Delegate</h4>
+                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                                Delegasi fully funded program Entrepreneur Tohaga 2024 di Malaysia.</p>
+                        </div>
+                        <div class="w-[350px] md:w-[450px] shrink-0 group">
+                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                                <img src="./assets/image/achievement/bersekolah.jpg"
+                                    class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                            </div>
+                            <span class="achievement-badge mb-3">✦ Awardee</span>
+                            <span
+                                class="text-[10px] text-zinc-400 block mb-1 font-medium tracking-widest uppercase mt-2">2024</span>
+                            <h4 class="text-xl font-medium mb-3 whitespace-normal">Awardee Bersekolah</h4>
+                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                                Terpilih sebagai Awardee dalam program Bersekolah 2024.</p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Section: Organizations (jarak dideketin dari major achievements) ── -->
+            <section>
+                <div class="flex items-center gap-4 mb-10">
+                    <span class="h-[1px] w-12 bg-zinc-800 dark:bg-zinc-200"></span>
+                    <h3 class="font-display text-2xl italic">Organizations & Experience</h3>
+                </div>
+
+                <div class="space-y-2">
+
+                    <!-- KataBuku -->
+                    <div class="py-8 milestone-row group">
+                        <div class="flex flex-col md:flex-row md:items-baseline justify-between mb-4">
+                            <div>
+                                <h4 class="text-2xl font-medium group-hover:italic transition-all">KataBuku Community
+                                </h4>
+                                <p class="text-[10px] text-zinc-400 uppercase tracking-widest mt-1">Founder & Creative
+                                    Designer</p>
+                            </div>
+                            <span class="text-[10px] text-zinc-400 mt-2 md:mt-0 tracking-widest">Maret 2026 —
+                                Present</span>
+                        </div>
+                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                            Mendirikan komunitas literasi untuk membangun kebiasaan membaca melalui kampanye digital.
+                            Mengembangkan identitas visual lengkap dan strategi media sosial yang menghasilkan 15K views
+                            serta 20 anggota dalam 30 hari pertama.
+                        </p>
+                    </div>
+
+                    <!-- HIMASI -->
+                    <div class="py-8 milestone-row group">
+                        <div class="flex flex-col md:flex-row md:items-baseline justify-between mb-4">
+                            <div>
+                                <h4 class="text-2xl font-medium group-hover:italic transition-all">HIMASI STT Nurul
+                                    Fikri</h4>
+                                <p class="text-[10px] text-zinc-400 uppercase tracking-widest mt-1">Brand Communication
+                                    Division — Staff</p>
+                            </div>
+                            <span class="text-[10px] text-zinc-400 mt-2 md:mt-0 tracking-widest">Maret 2025 — Februari
+                                2026</span>
+                        </div>
+                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                            Merancang konten visual kreatif menggunakan Canva, Adobe Photoshop, CapCut, dan Figma untuk
+                            memperkuat branding HIMASI. Berkontribusi pada pertumbuhan followers dan engagement
+                            Instagram melalui perencanaan konten yang konsisten.
+                        </p>
+                    </div>
+
+                    <!-- LPPM -->
+                    <div class="py-8 milestone-row group">
+                        <div class="flex flex-col md:flex-row md:items-baseline justify-between mb-4">
+                            <div>
+                                <h4 class="text-2xl font-medium group-hover:italic transition-all">LPPM STT Terpadu
+                                    Nurul Fikri</h4>
+                                <p class="text-[10px] text-zinc-400 uppercase tracking-widest mt-1">Volunteer</p>
+                            </div>
+                            <span class="text-[10px] text-zinc-400 mt-2 md:mt-0 tracking-widest">Februari 2026 —
+                                Present</span>
+                        </div>
+                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                            Mendukung tugas administrasi dan operasional berbagai proyek pengabdian masyarakat, serta
+                            berkontribusi pada persiapan laporan riset dan pengumpulan data primer melalui survei dan
+                            wawancara.
+                        </p>
+                    </div>
+
+                    <!-- Prodi SI -->
+                    <div class="py-8 milestone-row group">
+                        <div class="flex flex-col md:flex-row md:items-baseline justify-between mb-4">
+                            <div>
+                                <h4 class="text-2xl font-medium group-hover:italic transition-all">Sistem Informasi STT
+                                    Nurul Fikri</h4>
+                                <p class="text-[10px] text-zinc-400 uppercase tracking-widest mt-1">Volunteer — Graphic
+                                    Designer</p>
+                            </div>
+                            <span class="text-[10px] text-zinc-400 mt-2 md:mt-0 tracking-widest">Maret 2026 —
+                                Present</span>
+                        </div>
+                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                            Mendesain aset digital informatif termasuk poster acara, infografis, dan pengumuman jurusan.
+                            Berperan sebagai talent dan juru bicara untuk konten video promosi dan edukasi di media
+                            sosial.
+                        </p>
+                    </div>
+
+                    <!-- ORJUR NINA -->
+                    <div class="py-8 milestone-row group">
+                        <div class="flex flex-col md:flex-row md:items-baseline justify-between mb-4">
+                            <div>
+                                <h4 class="text-2xl font-medium group-hover:italic transition-all">ORJUR NINA —
+                                    Orientasi Jurusan SI</h4>
+                                <p class="text-[10px] text-zinc-400 uppercase tracking-widest mt-1">Media — Staff</p>
+                            </div>
+                            <span class="text-[10px] text-zinc-400 mt-2 md:mt-0 tracking-widest">Agustus — September
+                                2025</span>
+                        </div>
+                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                            Mengelola produksi aset digital dan konten media sosial untuk menjangkau 250+ mahasiswa baru
+                            selama orientasi jurusan. Memastikan konsistensi visual di seluruh materi promosi.
+                        </p>
+                    </div>
+
+                    <!-- FKOKC -->
+                    <div class="py-8 milestone-row group">
+                        <div class="flex flex-col md:flex-row md:items-baseline justify-between mb-4">
+                            <div>
+                                <h4 class="text-2xl font-medium group-hover:italic transition-all">FKOKC — Forum
+                                    Komunikasi OSIS Kec. Ciseeng</h4>
+                                <p class="text-[10px] text-zinc-400 uppercase tracking-widest mt-1">Religious Affairs
+                                    Coordinator</p>
+                            </div>
+                            <span class="text-[10px] text-zinc-400 mt-2 md:mt-0 tracking-widest">Januari — November
+                                2024</span>
+                        </div>
+                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                            Mengkoordinasikan program keagamaan antar sekolah, termasuk event Ramadan dan peringatan
+                            hari besar Islam. Memimpin perencanaan kegiatan rohani yang melibatkan puluhan sekolah dan
+                            ratusan peserta.
+                        </p>
+                    </div>
+
+                    <!-- OSIS -->
+                    <div class="py-8 milestone-row group">
+                        <div class="flex flex-col md:flex-row md:items-baseline justify-between mb-4">
+                            <div>
+                                <h4 class="text-2xl font-medium group-hover:italic transition-all">Student Council —
+                                    SMAS Muhammadiyah Parung</h4>
+                                <p class="text-[10px] text-zinc-400 uppercase tracking-widest mt-1">PDD Division — Staff
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-zinc-400 mt-2 md:mt-0 tracking-widest">Januari — November
+                                2024</span>
+                        </div>
+                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                            Mendesain poster dan materi promosi untuk acara OSIS. Mendokumentasikan kegiatan melalui
+                            fotografi dan videografi, serta membantu proses video editing.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ── Section: Skills & Interests ── -->
+            <section>
+                <div class="flex items-center gap-4 mb-10">
+                    <span class="h-[1px] w-12 bg-zinc-800 dark:bg-zinc-200"></span>
+                    <h3 class="font-display text-2xl italic">Skills & Interests</h3>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-16">
+                    <!-- Hard Skills -->
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-zinc-400 mb-6">Hard Skills</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Adobe Photoshop</span>
+                            <span class="skill-tag">Canva</span>
+                            <span class="skill-tag">CapCut</span>
+                            <span class="skill-tag">HTML & CSS</span>
+                            <span class="skill-tag">PHP (Basic)</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">Notion</span>
+                            <span class="skill-tag">Microsoft Word</span>
+                            <span class="skill-tag">Public Speaking</span>
+                        </div>
+                    </div>
+
+                    <!-- Soft Skills -->
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-zinc-400 mb-6">Soft Skills</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-tag">Creative Thinking</span>
+                            <span class="skill-tag">Leadership</span>
+                            <span class="skill-tag">Teamwork</span>
+                            <span class="skill-tag">Time Management</span>
+                            <span class="skill-tag">Communication</span>
+                            <span class="skill-tag">Problem Solving</span>
+                            <span class="skill-tag">Adaptability</span>
+                        </div>
+                    </div>
+
+                    <!-- Interests -->
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-zinc-400 mb-6">Interests</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-tag">UI/UX Design</span>
+                            <span class="skill-tag">Content Creation</span>
+                            <span class="skill-tag">Community Development</span>
+                            <span class="skill-tag">Tech for Social Impact</span>
+                        </div>
+                    </div>
+
+                    <!-- Languages -->
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.25em] text-zinc-400 mb-6">Languages</p>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-4">
+                                <span class="skill-tag">Indonesian</span>
+                                <span class="text-[10px] text-zinc-400 tracking-widest uppercase">Native</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="skill-tag">English</span>
+                                <span class="text-[10px] text-zinc-400 tracking-widest uppercase">Intermediate</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── Section: Notable Mentions ── -->
+            <section class="pb-8">
+                <div class="flex items-center gap-4 mb-10">
+                    <span class="h-[1px] w-12 bg-zinc-800 dark:bg-zinc-200"></span>
+                    <h3 class="font-display text-2xl italic">Notable Mentions</h3>
+                </div>
+
+                <div
+                    class="grid md:grid-cols-3 gap-px bg-zinc-100 dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-800">
+                    <div class="bg-background-light dark:bg-background-dark p-8">
+                        <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-4">Survival & Resilience</p>
+                        <h5 class="font-display italic text-xl mb-3">20-Day Survival Camp, Bali</h5>
+                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">Menjalani camp survival
+                            selama 20 hari di Bali tanpa uang, membangun ketangguhan, adaptabilitas, dan keterampilan
+                            kerja tim yang kuat.</p>
+                    </div>
+                    <div class="bg-background-light dark:bg-background-dark p-8">
+                        <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-4">Scholarship</p>
+                        <h5 class="font-display italic text-xl mb-3">Sekolah Entrepreneur Tohaga 2024</h5>
+                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">Awardee beasiswa yang
+                            berfokus pada kepemimpinan pemuda, kewirausahaan, dan pemberdayaan komunitas di tingkat
+                            nasional.</p>
+                    </div>
+                    <div class="bg-background-light dark:bg-background-dark p-8">
+                        <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-4">Academic</p>
+                        <h5 class="font-display italic text-xl mb-3">GPA 3.90 — Information Systems</h5>
+                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">Mempertahankan GPA 3.90 di
+                            STT Terpadu Nurul Fikri sejak September 2024, sembari aktif berorganisasi dan menjalankan
+                            proyek kreatif.</p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- ── Footer ── -->
+    <footer id="contact"
+        class="max-w-7xl mx-auto px-6 py-12 border-t border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
+        <div class="mb-4 md:mb-0">© 2026 / Muhamad Ihlal</div>
+        <div class="flex space-x-8">
+            <a class="hover:text-primary dark:hover:text-zinc-100 transition-colors"
+                href="https://instagram.com/potatochipf">Instagram</a>
+            <a class="hover:text-primary dark:hover:text-zinc-100 transition-colors"
+                href="https://linkedin.com/in/muhamadihlal">LinkedIn</a>
+            <a class="hover:text-primary dark:hover:text-zinc-100 transition-colors"
+                href="https://pinterest.com/potatochipf">Pinterest</a>
+            <a class="hover:text-primary dark:hover:text-zinc-100 transition-colors"
+                href="https://tiktok.com/@potatochipfaja">Tiktok</a>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const html = document.documentElement;
+            const hamburger = document.getElementById('hamburger');
+            const panel = document.getElementById('mobilePanel');
+            const toggleDesk = document.getElementById('theme-toggle');
+
+            if (sessionStorage.theme === 'dark' || (!('theme' in sessionStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+            }
+
+            function toggleDark() {
+                html.classList.toggle('dark');
+                sessionStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+            }
+            toggleDesk.addEventListener('click', toggleDark);
+
+            hamburger.addEventListener('click', () => {
+                const isOpen = panel.classList.toggle('open');
+                hamburger.classList.toggle('open', isOpen);
+            });
+
+            window.closeMobile = () => {
+                panel.classList.remove('open');
+                hamburger.classList.remove('open');
+            };
+        })();
+        // Disable Right Click
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+            alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+        });
+
+        // Disable Inspect Element Shortcuts
+        document.addEventListener('keydown', function (e) {
+            // F12
+            if (e.key === 'F12') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'C' || e.key === 'J')) {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+U (view source)
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+S (save)
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+        });
+    </script>
+</body>
+
+</html>

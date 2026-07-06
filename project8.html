@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Bersekolah</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="assets/image/profil/logo.png">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1a1a1a",
+                        "background-light": "#ffffff",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        /* Lightbox modal */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            position: relative;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            cursor: pointer;
+            font-size: 40px;
+            background: none;
+            border: none;
+            z-index: 1001;
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .lightbox-prev:hover,
+        .lightbox-next:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        /* Role badges */
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 100px;
+            border: 1px solid rgba(161, 161, 170, 0.3);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: all 0.3s;
+            background: transparent;
+        }
+
+        .role-badge:hover {
+            border-color: #18181b;
+            background: #18181b;
+            color: white;
+        }
+
+        .dark .role-badge:hover {
+            border-color: #e4e4e7;
+            background: #e4e4e7;
+            color: #18181b;
+        }
+
+        /* ========== MASONRY GRID - TANPA RUANG KOSONG ========== */
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 16px;
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 16px;
+            position: relative;
+            cursor: pointer;
+            background: #f4f4f5;
+            overflow: hidden;
+        }
+
+        .dark .masonry-item {
+            background: #1f1f22;
+        }
+
+        .masonry-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Variasi ukuran (aspect ratio tetap dipertahankan via gambar asli) */
+
+        /* Stat card */
+        .stat-pill {
+            background: #f4f4f5;
+            padding: 12px 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .dark .stat-pill {
+            background: #1f1f22;
+        }
+
+        .stat-pill:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Fade animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .d1 {
+            animation-delay: 0.05s;
+        }
+
+        .d2 {
+            animation-delay: 0.15s;
+        }
+
+        .d3 {
+            animation-delay: 0.25s;
+        }
+
+        .d4 {
+            animation-delay: 0.35s;
+        }
+
+        .d5 {
+            animation-delay: 0.45s;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+                column-gap: 12px;
+            }
+
+            .masonry-item {
+                margin-bottom: 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .masonry-grid {
+                column-count: 1;
+                column-gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-100 transition-colors duration-300 font-sans">
+
+    <!-- Navigation -->
+    <nav
+        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-800">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="shrink-0 flex items-center gap-2">
+                <span class="material-icons text-sm">arrow_back</span>
+                <span class="text-[10px] uppercase tracking-[0.2em] font-bold">Back to project</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                    id="theme-toggle">
+                    <span class="material-icons text-[20px] dark:hidden">dark_mode</span>
+                    <span class="material-icons text-[20px] hidden dark:block">light_mode</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-6 py-8 pb-16">
+
+        <!-- Hero Section -->
+        <div class="mb-8 fade-up">
+            <div class="flex flex-wrap items-start justify-between gap-4 mb-4">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.35em] text-zinc-400 mb-2">Project / Volunteer</p>
+                    <h1 class="font-display italic text-4xl md:text-6xl text-zinc-800 dark:text-zinc-100">
+                        Bersekolah
+                    </h1>
+                </div>
+                <div class="flex gap-2">
+                    <span class="role-badge text-[10px] py-1 px-3">🤝 Volunteer</span>
+                    <span class="role-badge text-[10px] py-1 px-3">🎨 Creative Designer</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-4">
+                <div class="lg:col-span-2">
+                    <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm">
+                        Bersekolah adalah platform pendidikan yang fokus pada beasiswa anak-anak yang punya semangat
+                        sekolah di Jabodetabek.
+                        Sebagai <strong class="text-zinc-800 dark:text-zinc-200">Creative Designer volunteer</strong>,
+                        saya bertanggung jawab penuh atas seluruh kebutuhan visual — desain konten Instagram, poster
+                        event,
+                        hingga materi promosi digital.
+                    </p>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="stat-pill">
+                        <div class="font-display italic text-xl">50+</div>
+                        <div class="text-[8px] uppercase tracking-wider text-zinc-400">Designs</div>
+                    </div>
+                    <div class="stat-pill">
+                        <div class="font-display italic text-xl">6</div>
+                        <div class="text-[8px] uppercase tracking-wider text-zinc-400">Months</div>
+                    </div>
+                    <div class="stat-pill">
+                        <div class="font-display italic text-xl">100%</div>
+                        <div class="text-[8px] uppercase tracking-wider text-zinc-400">Visual</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MASONRY GRID - TANPA RUANG KOSONG, URUTAN NGACAK -->
+        <div class="fade-up d3">
+            <div class="masonry-grid" id="masonryGrid">
+                <!-- Masonry items akan di-generate JavaScript secara acak -->
+            </div>
+        </div>
+
+        <!-- Keterangan -->
+        <div class="mt-10 text-center text-[10px] uppercase tracking-widest text-zinc-400 fade-up d5">
+            <span class="text-sm align-middle">🖼️</span> Klik gambar untuk melihat detail
+        </div>
+
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <button class="lightbox-prev" id="lightboxPrev">‹</button>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="Design Preview">
+        </div>
+        <button class="lightbox-next" id="lightboxNext">›</button>
+    </div>
+
+    <!-- Footer -->
+    <footer
+        class="max-w-6xl mx-auto px-6 py-8 border-t border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
+        <div class="mb-3 md:mb-0">© 2026 · Muhamad Ihlal · Creative Designer Volunteer at Bersekolah</div>
+        <div class="flex space-x-6">
+            <a class="hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors" href="#">Instagram</a>
+            <a class="hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors"
+                href="https://www.linkedin.com/in/muhamadihlal" target="_blank">LinkedIn</a>
+            <a class="hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors" href="#">Portfolio</a>
+        </div>
+    </footer>
+
+    <script>
+        // DATA DESAIN - GANTI DENGAN GAMBAR ASLI ANDA
+        const allDesigns = [
+            { src: "assets/project/bersekolah/design.1.png" },
+            { src: "assets/project/bersekolah/design.2.png" },
+            { src: "assets/project/bersekolah/design.3.png" },
+            { src: "assets/project/bersekolah/design.4.png" },
+            { src: "assets/project/bersekolah/design.5.png" },
+            { src: "assets/project/bersekolah/design.6.png" },
+            { src: "assets/project/bersekolah/design-1.png" },
+            { src: "assets/project/bersekolah/design-2.png" },
+            { src: "assets/project/bersekolah/design-3.png" },
+            { src: "assets/project/bersekolah/design-4.png" },
+            { src: "assets/project/bersekolah/design-5.png" },
+            { src: "assets/project/bersekolah/design-6.png" },
+        ];
+
+        // Fungsi untuk mengacak array (shuffle)
+        function shuffleArray(arr) {
+            const shuffled = [...arr];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        const masonryGrid = document.getElementById("masonryGrid");
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+
+        let currentLightboxIndex = 0;
+
+        // Render Masonry Grid dengan urutan ngacak
+        function renderMasonryGrid() {
+            if (!masonryGrid) return;
+
+            // Acak urutan gambar
+            const shuffledDesigns = shuffleArray(allDesigns);
+
+            masonryGrid.innerHTML = shuffledDesigns.map((design, idx) => `
+                <div class="masonry-item" data-img-src="${design.src}" data-img-index="${idx}">
+                    <img src="${design.src}" alt="Design" loading="lazy">
+                </div>
+            `).join("");
+
+            // Add click events untuk lightbox
+            document.querySelectorAll('.masonry-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const imgSrc = item.dataset.imgSrc;
+                    const foundIndex = allDesigns.findIndex(d => d.src === imgSrc);
+                    openLightbox(foundIndex !== -1 ? foundIndex : 0);
+                });
+            });
+        }
+
+        // Open lightbox
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            lightboxImg.src = allDesigns[currentLightboxIndex].src;
+            lightbox.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        function nextImage() {
+            if (currentLightboxIndex < allDesigns.length - 1) {
+                currentLightboxIndex++;
+                lightboxImg.src = allDesigns[currentLightboxIndex].src;
+            }
+        }
+
+        function prevImage() {
+            if (currentLightboxIndex > 0) {
+                currentLightboxIndex--;
+                lightboxImg.src = allDesigns[currentLightboxIndex].src;
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMasonryGrid();
+
+            const closeBtn = document.getElementById("lightboxClose");
+            const prevBtn = document.getElementById("lightboxPrev");
+            const nextBtn = document.getElementById("lightboxNext");
+
+            if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+            if (prevBtn) prevBtn.addEventListener('click', prevImage);
+            if (nextBtn) nextBtn.addEventListener('click', nextImage);
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!lightbox.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') prevImage();
+                if (e.key === 'ArrowRight') nextImage();
+            });
+        });
+
+        // Theme toggle
+        (function () {
+            const html = document.documentElement;
+            const toggleBtn = document.getElementById('theme-toggle');
+
+            if (sessionStorage.theme === 'dark' || (!('theme' in sessionStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+            }
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    html.classList.toggle('dark');
+                    sessionStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+                });
+            }
+        })();
+        // Disable Right Click
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+            alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+        });
+
+        // Disable Inspect Element Shortcuts
+        document.addEventListener('keydown', function (e) {
+            // F12
+            if (e.key === 'F12') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'C' || e.key === 'J')) {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+U (view source)
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+S (save)
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+        });
+    </script>
+</body>
+
+</html>

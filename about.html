@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <title>About | Muhamad Ihlal</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&family=Mrs+Saint+Delafield&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="assets/image/profil/logo.png">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1a1a1a",
+                        "background-light": "#ffffff",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        sans: ["Inter", "sans-serif"],
+                        signature: ["Mrs Saint Delafield", "cursive"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        /* Hamburger Menu */
+        .hamburger {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 60;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: currentColor;
+            border-radius: 2px;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-panel {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-6px);
+            transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .dark .mobile-panel {
+            background: #121212;
+        }
+
+        .mobile-panel.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .mobile-panel a.mobile-link {
+            font-size: 1.5rem;
+            font-family: "Playfair Display", serif;
+            font-style: italic;
+            color: #18181b;
+            text-decoration: none;
+            letter-spacing: 0.04em;
+        }
+
+        .dark .mobile-panel a.mobile-link {
+            color: #e4e4e7;
+        }
+
+        /* Bento Grid Styles - Responsive Grid */
+        .bento {
+            display: grid;
+            gap: 20px;
+        }
+
+        /* Default: Mobile (1 kolom) */
+        .bento {
+            grid-template-columns: 1fr;
+        }
+
+        /* Tablet (2 kolom) */
+        @media (min-width: 768px) {
+            .bento {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Laptop (3 kolom) */
+        @media (min-width: 1024px) {
+            .bento {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Desktop besar (4 kolom) */
+        @media (min-width: 1280px) {
+            .bento {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* Card Styles */
+        .bento-card {
+            background: transparent;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            padding: 24px;
+        }
+
+        .dark .bento-card {
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .bento-card:hover {
+            border-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .dark .bento-card:hover {
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Span classes untuk layout yang lebih variatif */
+        .span-2 {
+            grid-column: span 1;
+        }
+
+        @media (min-width: 768px) {
+            .span-2 {
+                grid-column: span 2;
+            }
+        }
+
+        /* Photo Card khusus */
+        .photo-card {
+            padding: 0;
+            position: relative;
+            min-height: 320px;
+        }
+
+        @media (min-width: 768px) {
+            .photo-card {
+                min-height: 380px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .photo-card {
+                min-height: 420px;
+            }
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 20%;
+            filter: grayscale(30%);
+            transition: all 0.6s ease;
+            min-height: 320px;
+        }
+
+        @media (min-width: 768px) {
+            .photo-card img {
+                min-height: 380px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .photo-card img {
+                min-height: 420px;
+            }
+        }
+
+        .photo-card:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.02);
+        }
+
+        .photo-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
+        }
+
+        /* Skill tags */
+        .skill-tag {
+            display: inline-flex;
+            padding: 6px 14px;
+            border-radius: 100px;
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.03em;
+            color: #1a1a1a;
+            transition: all 0.25s ease;
+            background: transparent;
+        }
+
+        .dark .skill-tag {
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #e5e5e5;
+        }
+
+        .skill-tag:hover {
+            border-color: #1a1a1a;
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .dark .skill-tag:hover {
+            border-color: #e5e5e5;
+            background: #e5e5e5;
+            color: #1a1a1a;
+        }
+
+        /* Download arrow animation */
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+
+        .bounce-arrow {
+            animation: bounce 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        /* Fade animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .delay-1 {
+            animation-delay: 0.05s;
+        }
+
+        .delay-2 {
+            animation-delay: 0.15s;
+        }
+
+        .delay-3 {
+            animation-delay: 0.25s;
+        }
+
+        .delay-4 {
+            animation-delay: 0.35s;
+        }
+
+        /* Value items */
+        .value-item {
+            border-left: 2px solid rgba(0, 0, 0, 0.15);
+            padding-left: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .dark .value-item {
+            border-left-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .value-item:hover {
+            border-left-color: #1a1a1a;
+        }
+
+        .dark .value-item:hover {
+            border-left-color: #e5e5e5;
+        }
+
+        /* Stats card */
+        .stats-card {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+            min-width: 70px;
+        }
+
+        /* CV Card */
+        .cv-card {
+            cursor: pointer;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .cv-card>div:first-child {
+            flex: 1;
+        }
+
+        /* Headline card */
+        .headline-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Desktop besar span layout */
+        @media (min-width: 1024px) {
+            .photo-card {
+                grid-row: span 2;
+                grid-column: span 1;
+            }
+
+            .headline-card {
+                grid-column: span 2;
+            }
+
+            .bio-card {
+                grid-column: span 1;
+            }
+
+            .stats-card {
+                grid-column: span 1;
+            }
+
+            .skills-card {
+                grid-column: span 2;
+            }
+
+            .cv-card {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-100 transition-colors duration-300 font-sans">
+
+    <!-- Navigation -->
+    <nav
+        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <a href="index.html"
+                class="text-xs sm:text-sm font-semibold tracking-wide hover:opacity-70 transition">MUHAMAD
+                IHLAL</a>
+            <div class="hidden md:flex space-x-8 lg:space-x-12 text-[11px] uppercase tracking-[0.2em] font-medium">
+                <a class="hover:text-zinc-500 transition-colors" href="index.html">Projects</a>
+                <a class="text-zinc-400 dark:text-zinc-600 cursor-default" href="about.html">About</a>
+                <a class="hover:text-zinc-500 transition-colors" href="milestones.html">Milestones</a>
+                <a class="hover:text-zinc-500 transition-colors" href="playground.html">Playground</a>
+            </div>
+            <!-- Right Section -->
+            <div class="flex items-center gap-3">
+                <!-- WhatsApp Button with Text -->
+                <a href="https://wa.me/6281384475362" target="_blank"
+                    class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[10px] uppercase tracking-widest font-medium transition hover:opacity-80">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path
+                            d="M12.031 2.002c-5.517 0-9.999 4.481-9.999 10.001 0 1.756.456 3.476 1.312 4.987L2 22.001l5.226-1.26c1.447.773 3.073 1.19 4.805 1.19 5.517 0 9.999-4.481 9.999-10.001 0-5.52-4.482-10.001-9.999-10.001zm0 18.354c-1.514 0-2.995-.406-4.266-1.167l-.303-.18-3.051.735.779-2.94-.19-.312c-.892-1.456-1.362-3.14-1.362-4.862 0-4.731 3.847-8.579 8.579-8.579 4.731 0 8.579 3.847 8.579 8.579 0 4.732-3.848 8.579-8.579 8.579zm4.762-6.409c-.261-.131-1.539-.753-1.777-.839-.238-.086-.412-.131-.586.131-.174.262-.674.839-.826 1.012-.152.173-.304.197-.565.066-1.273-.619-2.11-1.102-2.95-2.491-.221-.366.222-.34.637-1.133.071-.135.036-.253-.018-.354-.054-.101-.585-1.399-.8-1.916-.209-.502-.421-.434-.58-.442-.149-.008-.319-.01-.489-.01-.174 0-.456.065-.694.326-.239.261-.91.886-.91 2.161 0 1.275.93 2.508 1.059 2.681.13.173 1.828 2.772 4.427 3.889.618.265 1.101.423 1.477.541.62.197 1.186.169 1.634.103.498-.074 1.539-.624 1.756-1.227.217-.603.217-1.12.152-1.227-.065-.107-.239-.173-.5-.304z" />
+                    </svg>
+                    Contact Me
+                </a>
+                <div class="flex items-center gap-2">
+                    <button
+                        class="hidden md:flex p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                        id="theme-toggle">
+                        <span class="material-icons text-[20px] dark:hidden">dark_mode</span>
+                        <span class="material-icons text-[20px] hidden dark:block">light_mode</span>
+                    </button>
+                    <button class="hamburger md:hidden text-zinc-800 dark:text-zinc-200" id="hamburger">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+    </nav>
+
+    <!-- Mobile Menu Panel -->
+    <div class="mobile-panel" id="mobilePanel">
+        <a href="index.html" class="mobile-link" onclick="closeMobile()">Projects</a>
+        <a href="about.html" class="mobile-link" onclick="closeMobile()">About</a>
+        <a href="milestones.html" class="mobile-link" onclick="closeMobile()">Milestones</a>
+        <a href="playground.html" class="mobile-link" onclick="closeMobile()">Playground</a>
+        <!-- WhatsApp di Mobile -->
+        <a href="https://wa.me/6281384475362" target="_blank"
+            class="mobile-link text-base flex items-center justify-center gap-2 mt-2" onclick="closeMobile()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                    d="M12.031 2.002c-5.517 0-9.999 4.481-9.999 10.001 0 1.756.456 3.476 1.312 4.987L2 22.001l5.226-1.26c1.447.773 3.073 1.19 4.805 1.19 5.517 0 9.999-4.481 9.999-10.001 0-5.52-4.482-10.001-9.999-10.001zm0 18.354c-1.514 0-2.995-.406-4.266-1.167l-.303-.18-3.051.735.779-2.94-.19-.312c-.892-1.456-1.362-3.14-1.362-4.862 0-4.731 3.847-8.579 8.579-8.579 4.731 0 8.579 3.847 8.579 8.579 0 4.732-3.848 8.579-8.579 8.579zm4.762-6.409c-.261-.131-1.539-.753-1.777-.839-.238-.086-.412-.131-.586.131-.174.262-.674.839-.826 1.012-.152.173-.304.197-.565.066-1.273-.619-2.11-1.102-2.95-2.491-.221-.366.222-.34.637-1.133.071-.135.036-.253-.018-.354-.054-.101-.585-1.399-.8-1.916-.209-.502-.421-.434-.58-.442-.149-.008-.319-.01-.489-.01-.174 0-.456.065-.694.326-.239.261-.91.886-.91 2.161 0 1.275.93 2.508 1.059 2.681.13.173 1.828 2.772 4.427 3.889.618.265 1.101.423 1.477.541.62.197 1.186.169 1.634.103.498-.074 1.539-.624 1.756-1.227.217-.603.217-1.12.152-1.227-.065-.107-.239-.173-.5-.304z" />
+            </svg>
+            Contact Me
+        </a>
+        <div class="flex items-center gap-3 mt-4">
+            <button id="theme-toggle-mobile" class="p-2 rounded-full bg-zinc-100 dark:bg-zinc-800">
+                <span class="material-icons text-[18px] dark:hidden">dark_mode</span>
+                <span class="material-icons text-[18px] hidden dark:block">light_mode</span>
+            </button>
+            <span class="text-[10px] uppercase tracking-wider text-zinc-500">Dark mode</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 pb-16 sm:pb-24">
+
+        <!-- Section Label -->
+        <div class="mb-6 sm:mb-10">
+            <p class="text-[10px] uppercase tracking-[0.35em] text-zinc-400 fade-up">About / Muhamad Ihlal</p>
+        </div>
+
+        <!-- Bento Grid - Responsif di semua ukuran -->
+        <div class="bento">
+
+            <!-- Photo Card -->
+            <div class="bento-card photo-card fade-up delay-1">
+                <img src="assets/image/profil/profil.JPG" alt="Muhamad Ihlal Portrait" />
+                <div class="photo-overlay">
+                    <p class="font-display italic text-white text-lg sm:text-xl tracking-wide">Muhamad Ihlal</p>
+                    <p class="text-[9px] uppercase tracking-[0.2em] text-white/70 mt-1">Sistem Informasi · STT-NF</p>
+                </div>
+            </div>
+
+            <!-- Headline Card -->
+            <div class="bento-card headline-card fade-up delay-2">
+                <div>
+                    <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-3 sm:mb-4">UI/UX Designer · Visual
+                        Storyteller</p>
+                    <h1
+                        class="font-display italic text-2xl sm:text-3xl lg:text-4xl xl:text-5xl text-zinc-800 dark:text-zinc-100 leading-tight">
+                        Design is the silent<br>ambassador of your brand.
+                    </h1>
+                </div>
+                <div class="flex flex-wrap gap-2 sm:gap-3 mt-6 sm:mt-8">
+                    <a href="https://wa.me/6281384475362" target="_blank"
+                        class="inline-flex items-center gap-1 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full border border-zinc-900 dark:border-zinc-100 text-zinc-900 dark:text-zinc-100 text-[9px] sm:text-[10px] uppercase tracking-widest font-medium hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 transition">
+                        <span class="material-icons text-[12px] sm:text-[14px]">chat</span>WhatsApp
+                    </a>
+                    <a href="mailto:ihlalkuliah@gmail.com"
+                        class="inline-flex items-center gap-1 sm:gap-2 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full border border-zinc-300 dark:border-zinc-600 text-zinc-600 dark:text-zinc-400 text-[9px] sm:text-[10px] uppercase tracking-widest font-medium hover:border-zinc-900 hover:text-zinc-900 dark:hover:border-zinc-100 dark:hover:text-zinc-100 transition">
+                        <span class="material-icons text-[12px] sm:text-[14px]">email</span>Email
+                    </a>
+                    <a href="https://www.linkedin.com/in/muhamadihlal" target="_blank"
+                        class="inline-flex items-center gap-1 sm:gap-1 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full border border-zinc-300 dark:border-zinc-600 text-zinc-600 dark:text-zinc-400 text-[9px] sm:text-[10px] uppercase tracking-widest font-medium hover:border-zinc-900 hover:text-zinc-900 dark:hover:border-zinc-100 dark:hover:text-zinc-100 transition">
+                        LinkedIn <span class="material-icons text-[10px] sm:text-[12px]">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+            <!-- Stats Card -->
+            <div class="bento-card stats-card fade-up delay-3">
+                <div class="stat-item">
+                    <span
+                        class="font-display italic text-3xl sm:text-4xl lg:text-5xl text-zinc-800 dark:text-zinc-100">3.90</span>
+                    <p class="text-[9px] uppercase tracking-widest mt-1 text-zinc-400">GPA</p>
+                </div>
+                <div class="stat-item">
+                    <span
+                        class="font-display italic text-3xl sm:text-4xl lg:text-5xl text-zinc-800 dark:text-zinc-100">10+</span>
+                    <p class="text-[9px] uppercase tracking-widest mt-1 text-zinc-400">Proyek</p>
+                </div>
+                <div class="stat-item">
+                    <span
+                        class="font-display italic text-3xl sm:text-4xl lg:text-5xl text-zinc-800 dark:text-zinc-100">1</span>
+                    <p class="text-[9px] uppercase tracking-widest mt-1 text-zinc-400">Tahun Exp</p>
+                </div>
+            </div>
+
+            <!-- Bio Card -->
+            <div class="bento-card bio-card fade-up delay-3">
+                <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-3 sm:mb-5">Tentang Saya</p>
+                <p class="text-zinc-600 dark:text-zinc-400 text-xs sm:text-sm leading-relaxed">
+                    Mahasiswa Sistem Informasi dengan IPK <strong
+                        class="text-zinc-800 dark:text-zinc-200 font-semibold">3.90</strong> yang percaya desain yang
+                    baik lahir dari riset, bukan sekadar estetika. Saya menghubungkan logika teknis dengan pengalaman
+                    pengguna — dan membuktikannya lewat komunitas nyata.
+                </p>
+                <p class="text-zinc-500 dark:text-zinc-500 text-xs sm:text-sm leading-relaxed mt-3">
+                    Founder <strong class="text-zinc-700 dark:text-zinc-300 font-medium">KataBuku Community</strong> ·
+                    Awardee Sekolah Entrepreneur Tohaga · Delegasi Malaysia 2024.
+                </p>
+            </div>
+
+            <!-- Values Card -->
+            <div class="bento-card fade-up delay-4">
+                <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-3 sm:mb-5">Prinsip Desain</p>
+                <div class="space-y-3 sm:space-y-4">
+                    <div class="value-item">
+                        <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300">User First</p>
+                        <p class="text-xs text-zinc-500 mt-1">Setiap keputusan desain berawal dari kebutuhan pengguna.
+                        </p>
+                    </div>
+                    <div class="value-item">
+                        <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300">Simple is Smart</p>
+                        <p class="text-xs text-zinc-500 mt-1">Kesederhanaan menghasilkan pengalaman yang tak terlupakan.
+                        </p>
+                    </div>
+                    <div class="value-item">
+                        <p class="text-sm font-medium text-zinc-700 dark:text-zinc-300">Iterate & Improve</p>
+                        <p class="text-xs text-zinc-500 mt-1">Desain tidak pernah selesai, selalu ada ruang untuk
+                            berkembang.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Card -->
+            <div class="bento-card skills-card fade-up delay-4">
+                <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-3 sm:mb-5">Tools & Skills</p>
+                <div class="flex flex-wrap gap-1.5 sm:gap-2">
+                    <span class="skill-tag text-[10px] sm:text-[11px]">Figma</span>
+                    <span class="skill-tag text-[10px] sm:text-[11px]">UI/UX</span>
+                    <span class="skill-tag text-[10px] sm:text-[11px]">Photoshop</span>
+                    <span class="skill-tag text-[10px] sm:text-[11px]">Canva</span>
+                    <span class="skill-tag text-[10px] sm:text-[11px]">CapCut</span>
+                    <span class="skill-tag text-[10px] sm:text-[11px]">HTML/CSS</span>
+                    <span class="skill-tag text-[10px] sm:text-[11px]">Notion</span>
+                    <span class="skill-tag text-[10px] sm:text-[11px]">Public Speaking</span>
+                    <span class="skill-tag text-[10px] sm:text-[11px]">Leadership</span>
+                    <span class="skill-tag text-[10px] sm:text-[11px]">Copywriting</span>
+                </div>
+            </div>
+            <!-- Spotify Embed Card -->
+                    <iframe data-testid="embed-iframe" style="border-radius:12px"
+                        src="https://open.spotify.com/embed/track/1fDFHXcykq4iw8Gg7s5hG9?utm_source=generator&theme=0"
+                        width="100%" height="152" frameBorder="0" allowfullscreen=""
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy"></iframe>
+
+            <!-- CV Download Card -->
+            <div class="bento-card cv-card fade-up delay-4" onclick="downloadCV()">
+                <div>
+                    <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-2 sm:mb-3">Resume / CV</p>
+                    <p
+                        class="font-display text-lg sm:text-xl lg:text-2xl text-zinc-800 dark:text-zinc-100 leading-snug">
+                        Download
+                        My<br>Curriculum Vitae</p>
+                </div>
+                <div class="mt-0 sm:mt-6 text-right sm:text-left">
+                    <div class="bounce-arrow mb-1 sm:mb-2">
+                        <span
+                            class="material-icons text-zinc-800 dark:text-zinc-100 text-2xl sm:text-3xl">arrow_downward</span>
+                    </div>
+                    <p class="text-[9px] uppercase tracking-widest text-zinc-400">PDF · 2026</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact"
+        class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 border-t border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-3 text-[10px] uppercase tracking-widest text-zinc-400">
+        <div>© 2026 / Muhamad Ihlal</div>
+        <div class="flex space-x-6 sm:space-x-8">
+            <a class="hover:text-primary dark:hover:text-zinc-100 transition-colors"
+                href="https://instagram.com/potatochipf">Instagram</a>
+            <a class="hover:text-primary dark:hover:text-zinc-100 transition-colors"
+                href="https://linkedin.com/in/muhamadihlal">LinkedIn</a>
+            <a class="hover:text-primary dark:hover:text-zinc-100 transition-colors"
+                href="https://pinterest.com/potatochipf">Pinterest</a>
+            <a class="hover:text-primary dark:hover:text-zinc-100 transition-colors"
+                href="https://tiktok.com/@potatochipfaja">Tiktok</a>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const html = document.documentElement;
+            const hamburger = document.getElementById('hamburger');
+            const panel = document.getElementById('mobilePanel');
+            const toggleBtn = document.getElementById('theme-toggle');
+            const toggleMobile = document.getElementById('theme-toggle-mobile');
+
+            // Theme
+            if (sessionStorage.theme === 'dark' || (!('theme' in sessionStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+            }
+
+            function toggleDark() {
+                html.classList.toggle('dark');
+                sessionStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+            }
+
+            if (toggleBtn) toggleBtn.addEventListener('click', toggleDark);
+            if (toggleMobile) toggleMobile.addEventListener('click', toggleDark);
+
+            // Mobile menu
+            if (hamburger && panel) {
+                hamburger.addEventListener('click', () => {
+                    const isOpen = panel.classList.toggle('open');
+                    hamburger.classList.toggle('open', isOpen);
+                });
+            }
+
+            window.closeMobile = function () {
+                if (panel) panel.classList.remove('open');
+                if (hamburger) hamburger.classList.remove('open');
+            };
+        })();
+
+        function downloadCV() {
+            const link = document.createElement('a');
+            link.href = 'assets/upload/muhamadihlal.cv.pdf';
+            link.download = 'Muhamad_Ihlal_CV.pdf';
+            link.click();
+        }
+        // Disable Right Click
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+            alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+        });
+
+        // Disable Inspect Element Shortcuts
+        document.addEventListener('keydown', function (e) {
+            // F12
+            if (e.key === 'F12') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'C' || e.key === 'J')) {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+U (view source)
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+S (save)
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+        });
+    </script>
+</body>
+
+</html>

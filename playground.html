@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <title>Playground | Muhamad Ihlal</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <link rel="icon" type="image/png" href="assets/image/profil/logo.png">
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1a1a1a",
+                        "background-light": "#ffffff",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        display: ["Playfair Display", "serif"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        /* Hamburger Menu */
+        .hamburger {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            z-index: 60;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: currentColor;
+            border-radius: 2px;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-panel {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-6px);
+            transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .dark .mobile-panel {
+            background: #121212;
+        }
+
+        .mobile-panel.open {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        .mobile-panel a.mobile-link {
+            font-size: 1.5rem;
+            font-family: "Playfair Display", serif;
+            font-style: italic;
+            color: #18181b;
+            text-decoration: none;
+            letter-spacing: 0.04em;
+        }
+
+        .dark .mobile-panel a.mobile-link {
+            color: #e4e4e7;
+        }
+
+        /* Masonry Grid */
+        .experiments-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .experiments-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .experiments-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Experiment Card */
+        .exp-card {
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        .dark .exp-card {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .exp-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(0, 0, 0, 0.3);
+        }
+
+        .dark .exp-card:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .exp-preview {
+            padding: 40px 20px;
+            background: #f8f8f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 240px;
+        }
+
+        .dark .exp-preview {
+            background: #1a1a1a;
+        }
+
+        .exp-content {
+            padding: 20px;
+        }
+
+        .exp-tag {
+            display: inline-flex;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            background: rgba(0, 0, 0, 0.05);
+            color: #666;
+        }
+
+        .dark .exp-tag {
+            background: rgba(255, 255, 255, 0.1);
+            color: #aaa;
+        }
+
+        /* ========== CSS ANIMATIONS FOR EXPERIMENTS ========== */
+
+        /* 1. Floating Animation */
+        .floating-box {
+            width: 80px;
+            height: 80px;
+            background: #1a1a1a;
+            border-radius: 16px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .dark .floating-box {
+            background: #e5e5e5;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* 2. Pulse Animation */
+        .pulse-circle {
+            width: 80px;
+            height: 80px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .dark .pulse-circle {
+            background: #e5e5e5;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+        }
+
+        /* 3. Rotating Square */
+        .rotate-square {
+            width: 80px;
+            height: 80px;
+            background: #1a1a1a;
+            animation: rotate 2s linear infinite;
+        }
+
+        .dark .rotate-square {
+            background: #e5e5e5;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 4. Glowing Effect */
+        .glowing-box {
+            width: 80px;
+            height: 80px;
+            background: #1a1a1a;
+            border-radius: 16px;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        .dark .glowing-box {
+            background: #e5e5e5;
+        }
+
+        .dark .glowing-box {
+            animation: glow-dark 2s ease-in-out infinite;
+        }
+
+        @keyframes glow-dark {
+
+            0%,
+            100% {
+                box-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        /* 5. Bounce */
+        .bounce-ball {
+            width: 60px;
+            height: 60px;
+            background: #1a1a1a;
+            border-radius: 50%;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        .dark .bounce-ball {
+            background: #e5e5e5;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        /* 6. Wave Text */
+        .wave-text span {
+            display: inline-block;
+            font-size: 32px;
+            font-weight: 600;
+            animation: wave 1.5s ease-in-out infinite;
+            animation-delay: calc(0.1s * var(--i));
+        }
+
+        @keyframes wave {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* 7. Spin Loader */
+        .spin-loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(0, 0, 0, 0.1);
+            border-top-color: #1a1a1a;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .dark .spin-loader {
+            border-color: rgba(255, 255, 255, 0.1);
+            border-top-color: #e5e5e5;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* 8. Slide In */
+        .slide-box {
+            width: 80px;
+            height: 80px;
+            background: #1a1a1a;
+            border-radius: 12px;
+            animation: slide 3s ease-in-out infinite;
+        }
+
+        .dark .slide-box {
+            background: #e5e5e5;
+        }
+
+        @keyframes slide {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(30px);
+            }
+        }
+
+        /* 9. Ripple Effect Button */
+        .ripple-btn {
+            padding: 12px 24px;
+            background: transparent;
+            border: 2px solid #1a1a1a;
+            color: #1a1a1a;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dark .ripple-btn {
+            border-color: #e5e5e5;
+            color: #e5e5e5;
+        }
+
+        .ripple-btn:hover {
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .dark .ripple-btn:hover {
+            background: #e5e5e5;
+            color: #1a1a1a;
+        }
+
+        /* 10. Color Morph */
+        .morph-box {
+            width: 80px;
+            height: 80px;
+            background: #1a1a1a;
+            border-radius: 16px;
+            animation: morph 4s ease-in-out infinite;
+        }
+
+        @keyframes morph {
+
+            0%,
+            100% {
+                border-radius: 16px;
+                background: #1a1a1a;
+            }
+
+            50% {
+                border-radius: 50%;
+                background: #666;
+            }
+        }
+
+        .dark .morph-box {
+            background: #e5e5e5;
+        }
+
+        .dark .morph-box {
+            animation: morph-dark 4s ease-in-out infinite;
+        }
+
+        @keyframes morph-dark {
+
+            0%,
+            100% {
+                border-radius: 16px;
+                background: #e5e5e5;
+            }
+
+            50% {
+                border-radius: 50%;
+                background: #888;
+            }
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            text-align: center;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            cursor: pointer;
+            font-size: 40px;
+            background: none;
+            border: none;
+        }
+
+        /* Fade animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .d1 {
+            animation-delay: 0.05s;
+        }
+
+        .d2 {
+            animation-delay: 0.15s;
+        }
+
+        .d3 {
+            animation-delay: 0.25s;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-100 transition-colors duration-300 font-sans">
+
+    <!-- Navigation -->
+    <nav
+        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+            <a href="index.html"
+                class="text-xs sm:text-sm font-semibold tracking-wide hover:opacity-70 transition">MUHAMAD IHLAL</a>
+            <div class="hidden md:flex space-x-8 lg:space-x-12 text-[11px] uppercase tracking-[0.2em] font-medium">
+                <a class="hover:text-zinc-500 transition-colors" href="index.html">Projects</a>
+                <a class="hover:text-zinc-500 transition-colors" href="about.html">About</a>
+                <a class="hover:text-zinc-500 transition-colors" href="milestones.html">Milestones</a>
+                <a class="text-zinc-400 dark:text-zinc-600 cursor-default" href="playground.html">Playground</a>
+            </div>
+            <!-- Right Section -->
+            <div class="flex items-center gap-3">
+                <!-- WhatsApp Button with Text -->
+                <a href="https://wa.me/6281384475362" target="_blank"
+                    class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[10px] uppercase tracking-widest font-medium transition hover:opacity-80">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24"
+                        fill="currentColor">
+                        <path
+                            d="M12.031 2.002c-5.517 0-9.999 4.481-9.999 10.001 0 1.756.456 3.476 1.312 4.987L2 22.001l5.226-1.26c1.447.773 3.073 1.19 4.805 1.19 5.517 0 9.999-4.481 9.999-10.001 0-5.52-4.482-10.001-9.999-10.001zm0 18.354c-1.514 0-2.995-.406-4.266-1.167l-.303-.18-3.051.735.779-2.94-.19-.312c-.892-1.456-1.362-3.14-1.362-4.862 0-4.731 3.847-8.579 8.579-8.579 4.731 0 8.579 3.847 8.579 8.579 0 4.732-3.848 8.579-8.579 8.579zm4.762-6.409c-.261-.131-1.539-.753-1.777-.839-.238-.086-.412-.131-.586.131-.174.262-.674.839-.826 1.012-.152.173-.304.197-.565.066-1.273-.619-2.11-1.102-2.95-2.491-.221-.366.222-.34.637-1.133.071-.135.036-.253-.018-.354-.054-.101-.585-1.399-.8-1.916-.209-.502-.421-.434-.58-.442-.149-.008-.319-.01-.489-.01-.174 0-.456.065-.694.326-.239.261-.91.886-.91 2.161 0 1.275.93 2.508 1.059 2.681.13.173 1.828 2.772 4.427 3.889.618.265 1.101.423 1.477.541.62.197 1.186.169 1.634.103.498-.074 1.539-.624 1.756-1.227.217-.603.217-1.12.152-1.227-.065-.107-.239-.173-.5-.304z" />
+                    </svg>
+                    Contact Me
+                </a>
+                <div class="flex items-center gap-2">
+                    <button
+                        class="hidden md:flex p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                        id="theme-toggle">
+                        <span class="material-icons text-[20px] dark:hidden">dark_mode</span>
+                        <span class="material-icons text-[20px] hidden dark:block">light_mode</span>
+                    </button>
+                    <button class="hamburger md:hidden text-zinc-800 dark:text-zinc-200" id="hamburger">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+    </nav>
+
+    <!-- Mobile Menu Panel -->
+    <div class="mobile-panel" id="mobilePanel">
+        <a href="index.html" class="mobile-link" onclick="closeMobile()">Projects</a>
+        <a href="about.html" class="mobile-link" onclick="closeMobile()">About</a>
+        <a href="milestones.html" class="mobile-link" onclick="closeMobile()">Milestones</a>
+        <a href="playground.html" class="mobile-link" onclick="closeMobile()">Playground</a>
+        <div class="flex items-center gap-3 mt-4">
+            <button id="theme-toggle-mobile" class="p-2 rounded-full bg-zinc-100 dark:bg-zinc-800">
+                <span class="material-icons text-[18px] dark:hidden">dark_mode</span>
+                <span class="material-icons text-[18px] hidden dark:block">light_mode</span>
+            </button>
+            <span class="text-[10px] uppercase tracking-wider text-zinc-500">Dark mode</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-12 pb-24">
+
+        <!-- Hero Section -->
+        <div class="max-w-3xl mb-12 fade-up">
+            <p class="text-[10px] uppercase tracking-[0.35em] text-zinc-400 mb-4">Code Experiments</p>
+            <h1 class="font-display italic text-4xl sm:text-5xl md:text-6xl text-zinc-800 dark:text-zinc-100 mb-6">
+                Playground
+            </h1>
+            <p class="text-zinc-500 dark:text-zinc-400 text-sm sm:text-base leading-relaxed">
+                Area eksperimen saya untuk bermain dengan CSS, animasi, dan interaksi web.
+                Setiap eksperimen adalah hasil rasa penasaran dan keinginan untuk belajar hal baru.
+            </p>
+        </div>
+
+        <!-- Experiments Grid -->
+        <div class="experiments-grid fade-up d1">
+
+            <!-- Experiment 1 - Floating Animation -->
+            <div class="exp-card"
+                onclick="openLightbox('Floating Animation', 'Efek melayang yang halus dan terus menerus. Menggunakan keyframes CSS untuk animasi translateY.')">
+                <div class="exp-preview">
+                    <div class="floating-box"></div>
+                </div>
+                <div class="exp-content">
+                    <span class="exp-tag">CSS Animation</span>
+                    <h3 class="font-semibold text-lg mt-2 mb-1">Floating Animation</h3>
+                    <p class="text-xs text-zinc-500">Efek melayang yang halus dan menenangkan</p>
+                </div>
+            </div>
+
+            <!-- Experiment 2 - Pulse Effect -->
+            <div class="exp-card"
+                onclick="openLightbox('Pulse Effect', 'Efek detak jantung yang membuat elemen terasa hidup. Kombinasi scale dan opacity.')">
+                <div class="exp-preview">
+                    <div class="pulse-circle"></div>
+                </div>
+                <div class="exp-content">
+                    <span class="exp-tag">CSS Animation</span>
+                    <h3 class="font-semibold text-lg mt-2 mb-1">Pulse Effect</h3>
+                    <p class="text-xs text-zinc-500">Efek detak yang membuat elemen terasa hidup</p>
+                </div>
+            </div>
+
+            <!-- Experiment 3 - Rotating Square -->
+            <div class="exp-card"
+                onclick="openLightbox('Rotating Square', 'Rotasi 360 derajat yang konsisten. Simpel namun memuaskan untuk dilihat.')">
+                <div class="exp-preview">
+                    <div class="rotate-square"></div>
+                </div>
+                <div class="exp-content">
+                    <span class="exp-tag">CSS Animation</span>
+                    <h3 class="font-semibold text-lg mt-2 mb-1">Rotating Square</h3>
+                    <p class="text-xs text-zinc-500">Rotasi 360° yang konsisten</p>
+                </div>
+            </div>
+
+            <!-- Experiment 4 - Glowing Effect -->
+            <div class="exp-card"
+                onclick="openLightbox('Glowing Effect', 'Efek glow yang berdenyut. Menciptakan ilusi cahaya yang memancar.')">
+                <div class="exp-preview">
+                    <div class="glowing-box"></div>
+                </div>
+                <div class="exp-content">
+                    <span class="exp-tag">CSS Animation</span>
+                    <h3 class="font-semibold text-lg mt-2 mb-1">Glowing Effect</h3>
+                    <p class="text-xs text-zinc-500">Efek cahaya yang berdenyut</p>
+                </div>
+            </div>
+
+            <!-- Experiment 5 - Bounce Ball -->
+            <div class="exp-card"
+                onclick="openLightbox('Bounce Ball', 'Animasi memantul yang natural. Menggunakan easing yang tepat untuk ilusi gravitasi.')">
+                <div class="exp-preview">
+                    <div class="bounce-ball"></div>
+                </div>
+                <div class="exp-content">
+                    <span class="exp-tag">CSS Animation</span>
+                    <h3 class="font-semibold text-lg mt-2 mb-1">Bounce Ball</h3>
+                    <p class="text-xs text-zinc-500">Efek memantul dengan ilusi gravitasi</p>
+                </div>
+            </div>
+
+            <!-- Experiment 6 - Wave Text -->
+            <div class="exp-card"
+                onclick="openLightbox('Wave Text', 'Teks dengan efek gelombang. Setiap huruf bergerak bergantian dengan delay yang berbeda.')">
+                <div class="exp-preview">
+                    <div class="wave-text">
+                        <span style="--i:1">W</span>
+                        <span style="--i:2">A</span>
+                        <span style="--i:3">V</span>
+                        <span style="--i:4">E</span>
+                    </div>
+                </div>
+                <div class="exp-content">
+                    <span class="exp-tag">CSS Animation</span>
+                    <h3 class="font-semibold text-lg mt-2 mb-1">Wave Text</h3>
+                    <p class="text-xs text-zinc-500">Teks bergelombang dengan delay per huruf</p>
+                </div>
+            </div>
+
+            <!-- Experiment 7 - Spin Loader -->
+            <div class="exp-card"
+                onclick="openLightbox('Spin Loader', 'Loading spinner minimalis. Bisa digunakan untuk indikator loading di aplikasi.')">
+                <div class="exp-preview">
+                    <div class="spin-loader"></div>
+                </div>
+                <div class="exp-content">
+                    <span class="exp-tag">CSS Animation</span>
+                    <h3 class="font-semibold text-lg mt-2 mb-1">Spin Loader</h3>
+                    <p class="text-xs text-zinc-500">Loading spinner minimalis</p>
+                </div>
+            </div>
+
+            <!-- Experiment 8 - Slide In -->
+            <div class="exp-card"
+                onclick="openLightbox('Slide In', 'Efek sliding yang bolak-balik. Memberi kesan dinamis pada elemen.')">
+                <div class="exp-preview">
+                    <div class="slide-box"></div>
+                </div>
+                <div class="exp-content">
+                    <span class="exp-tag">CSS Animation</span>
+                    <h3 class="font-semibold text-lg mt-2 mb-1">Slide In</h3>
+                    <p class="text-xs text-zinc-500">Efek sliding bolak-balik</p>
+                </div>
+            </div>
+
+            <!-- Experiment 9 - Ripple Button -->
+            <div class="exp-card"
+                onclick="openLightbox('Ripple Button', 'Tombol dengan efek ripple saat di-hover. Memberikan feedback visual yang satisfying.')">
+                <div class="exp-preview">
+                    <button class="ripple-btn" onclick="event.stopPropagation()">Hover Me</button>
+                </div>
+                <div class="exp-content">
+                    <span class="exp-tag">CSS Interaction</span>
+                    <h3 class="font-semibold text-lg mt-2 mb-1">Ripple Button</h3>
+                    <p class="text-xs text-zinc-500">Tombol dengan efek hover yang memuaskan</p>
+                </div>
+            </div>
+
+            <!-- Experiment 10 - Color Morph -->
+            <div class="exp-card"
+                onclick="openLightbox('Color Morph', 'Perubahan bentuk dan warna secara bersamaan. Menciptakan transformasi yang dinamis.')">
+                <div class="exp-preview">
+                    <div class="morph-box"></div>
+                </div>
+                <div class="exp-content">
+                    <span class="exp-tag">CSS Animation</span>
+                    <h3 class="font-semibold text-lg mt-2 mb-1">Color Morph</h3>
+                    <p class="text-xs text-zinc-500">Perubahan bentuk dan warna simultan</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer Note -->
+        <div class="mt-16 text-center text-[10px] uppercase tracking-widest text-zinc-400 fade-up d2">
+            <span class="material-icons text-sm align-middle">code</span> Dibuat dengan CSS murni, tanpa JavaScript
+            untuk animasi
+        </div>
+
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <div class="lightbox-content">
+            <h3 id="lightboxTitle" class="text-white text-2xl font-display italic mb-4"></h3>
+            <p id="lightboxDesc" class="text-zinc-300 text-sm max-w-md mx-auto"></p>
+            <div class="mt-6 text-[10px] text-zinc-500">✨ CSS Animation Experiment</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact"
+        class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 border-t border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center gap-3 text-[10px] uppercase tracking-widest text-zinc-400">
+        <div>© 2026 / Muhamad Ihlal</div>
+        <div class="flex space-x-6 sm:space-x-8">
+            <a class="hover:text-primary dark:hover:text-zinc-100 transition-colors"
+                href="https://instagram.com/potatochipf">Instagram</a>
+            <a class="hover:text-primary dark:hover:text-zinc-100 transition-colors"
+                href="https://linkedin.com/in/muhamadihlal">LinkedIn</a>
+            <a class="hover:text-primary dark:hover:text-zinc-100 transition-colors"
+                href="https://pinterest.com/potatochipf">Pinterest</a>
+            <a class="hover:text-primary dark:hover:text-zinc-100 transition-colors"
+                href="https://tiktok.com/@potatochipfaja">Tiktok</a>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const html = document.documentElement;
+            const hamburger = document.getElementById('hamburger');
+            const panel = document.getElementById('mobilePanel');
+            const toggleBtn = document.getElementById('theme-toggle');
+            const toggleMobile = document.getElementById('theme-toggle-mobile');
+
+            if (sessionStorage.theme === 'dark' || (!('theme' in sessionStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+            }
+
+            function toggleDark() {
+                html.classList.toggle('dark');
+                sessionStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+            }
+
+            if (toggleBtn) toggleBtn.addEventListener('click', toggleDark);
+            if (toggleMobile) toggleMobile.addEventListener('click', toggleDark);
+
+            if (hamburger && panel) {
+                hamburger.addEventListener('click', () => {
+                    const isOpen = panel.classList.toggle('open');
+                    hamburger.classList.toggle('open', isOpen);
+                });
+            }
+
+            window.closeMobile = function () {
+                if (panel) panel.classList.remove('open');
+                if (hamburger) hamburger.classList.remove('open');
+            };
+        })();
+
+        // Lightbox functions
+        const lightbox = document.getElementById('lightbox');
+        const lightboxTitle = document.getElementById('lightboxTitle');
+        const lightboxDesc = document.getElementById('lightboxDesc');
+        const lightboxClose = document.getElementById('lightboxClose');
+
+        function openLightbox(title, desc) {
+            lightboxTitle.textContent = title;
+            lightboxDesc.textContent = desc;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('active') && e.key === 'Escape') closeLightbox();
+        });
+        // Disable Right Click
+        document.addEventListener('contextmenu', function (e) {
+            e.preventDefault();
+            alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+        });
+
+        // Disable Inspect Element Shortcuts
+        document.addEventListener('keydown', function (e) {
+            // F12
+            if (e.key === 'F12') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J
+            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'C' || e.key === 'J')) {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+U (view source)
+            if (e.ctrlKey && e.key === 'u') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+            // Ctrl+S (save)
+            if (e.ctrlKey && e.key === 's') {
+                e.preventDefault();
+                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
+            }
+        });
+    </script>
+</body>
+
+</html>
