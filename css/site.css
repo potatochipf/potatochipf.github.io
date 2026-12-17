@@ -87,3 +87,8 @@ button:not([class]) {
     transform: translateY(-2px);
     background: #1ebe5d;
 }
+
+body,
+body * {
+    letter-spacing: 0 !important;
+}
