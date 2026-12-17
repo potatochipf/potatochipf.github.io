@@ -12,204 +12,9 @@
         rel="stylesheet" />
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
     <link rel="icon" type="image/png" href="assets/image/profil/logo.png">
+    <link href="css/index.css" rel="stylesheet" />
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
-    <script>
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        primary: "#1a1a1a",
-                        "background-light": "#ffffff",
-                        "background-dark": "#121212",
-                    },
-                    fontFamily: {
-                        display: ["Playfair Display", "serif"],
-                        sans: ["Inter", "sans-serif"],
-                    },
-                },
-            },
-        };
-    </script>
-    <style>
-        /* Masonry Grid */
-        .masonry-grid {
-            column-count: 1;
-            column-gap: 24px;
-        }
-
-        @media (min-width: 768px) {
-            .masonry-grid {
-                column-count: 2;
-            }
-        }
-
-        @media (min-width: 1280px) {
-            .masonry-grid {
-                column-count: 3;
-            }
-        }
-
-        .masonry-item {
-            break-inside: avoid;
-            margin-bottom: 24px;
-        }
-
-        /* Card Styles - TANPA ROUNDED */
-        .project-card {
-            position: relative;
-            overflow: hidden;
-            display: block;
-            background: #f5f5f5;
-            transition: all 0.4s ease;
-        }
-
-        .dark .project-card {
-            background: #1f1f22;
-        }
-
-        .project-card img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.6s ease, filter 0.6s ease;
-            filter: grayscale(100%);
-        }
-
-        .project-card:hover img {
-            transform: scale(1.03);
-            filter: grayscale(0%);
-        }
-
-        /* Overlay */
-        .card-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top,
-                    rgba(0, 0, 0, 0.75) 0%,
-                    rgba(0, 0, 0, 0.3) 40%,
-                    transparent 70%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            display: flex;
-            align-items: flex-end;
-            padding: 24px;
-        }
-
-        .project-card:hover .card-overlay {
-            opacity: 1;
-        }
-
-        .overlay-content {
-            transform: translateY(10px);
-            transition: transform 0.4s ease 0.05s;
-        }
-
-        .project-card:hover .overlay-content {
-            transform: translateY(0);
-        }
-
-        .overlay-label {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: rgba(255, 255, 255, 0.7);
-            margin-bottom: 6px;
-        }
-
-        .overlay-title {
-            font-family: "Playfair Display", serif;
-            font-size: 18px;
-            font-weight: 600;
-            color: white;
-            line-height: 1.3;
-        }
-
-        /* Hamburger Menu */
-        .hamburger {
-            width: 38px;
-            height: 38px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-            z-index: 60;
-            background: none;
-            border: none;
-            padding: 0;
-        }
-
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: currentColor;
-            border-radius: 2px;
-            transition: transform 0.3s ease, opacity 0.3s ease;
-        }
-
-        .hamburger.open span:nth-child(1) {
-            transform: translateY(7px) rotate(45deg);
-        }
-
-        .hamburger.open span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.open span:nth-child(3) {
-            transform: translateY(-7px) rotate(-45deg);
-        }
-
-        /* Mobile Panel */
-        .mobile-panel {
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            background: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 32px;
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(-10px);
-            transition: all 0.4s ease;
-        }
-
-        .dark .mobile-panel {
-            background: #121212;
-        }
-
-        .mobile-panel.open {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0);
-        }
-
-        .mobile-panel a.mobile-link {
-            font-size: 28px;
-            font-family: "Playfair Display", serif;
-            font-style: italic;
-            color: #1a1a1a;
-            text-decoration: none;
-        }
-
-        .dark .mobile-panel a.mobile-link {
-            color: #e5e5e5;
-        }
-
-        .mobile-panel a.mobile-link:hover {
-            opacity: 0.6;
-        }
-
-        /* Dynamic Text */
-        #dynamic-text {
-            transition: opacity 0.7s ease;
-        }
-    </style>
+    <script src="js/tailwind.config.js"></script>
 </head>
 
 <body
@@ -262,14 +67,14 @@
 
     <!-- Mobile Menu Panel -->
     <div class="mobile-panel" id="mobilePanel">
-        <a href="index.html" class="mobile-link" onclick="closeMobile()">Projects</a>
-        <a href="about.html" class="mobile-link" onclick="closeMobile()">About</a>
-        <a href="milestones.html" class="mobile-link" onclick="closeMobile()">Milestones</a>
-        <a href="playground.html" class="mobile-link" onclick="closeMobile()">Playground</a>
+        <a href="index.html" class="mobile-link">Projects</a>
+        <a href="about.html" class="mobile-link">About</a>
+        <a href="milestones.html" class="mobile-link">Milestones</a>
+        <a href="playground.html" class="mobile-link">Playground</a>
 
         <!-- WhatsApp di Mobile -->
         <a href="https://wa.me/6281384475362" target="_blank"
-            class="mobile-link text-base flex items-center justify-center gap-2 mt-2" onclick="closeMobile()">
+            class="mobile-link text-base flex items-center justify-center gap-2 mt-2">
             <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <path
                     d="M12.031 2.002c-5.517 0-9.999 4.481-9.999 10.001 0 1.756.456 3.476 1.312 4.987L2 22.001l5.226-1.26c1.447.773 3.073 1.19 4.805 1.19 5.517 0 9.999-4.481 9.999-10.001 0-5.52-4.482-10.001-9.999-10.001zm0 18.354c-1.514 0-2.995-.406-4.266-1.167l-.303-.18-3.051.735.779-2.94-.19-.312c-.892-1.456-1.362-3.14-1.362-4.862 0-4.731 3.847-8.579 8.579-8.579 4.731 0 8.579 3.847 8.579 8.579 0 4.732-3.848 8.579-8.579 8.579zm4.762-6.409c-.261-.131-1.539-.753-1.777-.839-.238-.086-.412-.131-.586.131-.174.262-.674.839-.826 1.012-.152.173-.304.197-.565.066-1.273-.619-2.11-1.102-2.95-2.491-.221-.366.222-.34.637-1.133.071-.135.036-.253-.018-.354-.054-.101-.585-1.399-.8-1.916-.209-.502-.421-.434-.58-.442-.149-.008-.319-.01-.489-.01-.174 0-.456.065-.694.326-.239.261-.91.886-.91 2.161 0 1.275.93 2.508 1.059 2.681.13.173 1.828 2.772 4.427 3.889.618.265 1.101.423 1.477.541.62.197 1.186.169 1.634.103.498-.074 1.539-.624 1.756-1.227.217-.603.217-1.12.152-1.227-.065-.107-.239-.173-.5-.304z" />
@@ -308,7 +113,7 @@
 
             <!-- Project 1 - Rubionix -->
             <a href="project1.html" class="masonry-item project-card">
-                <img src="assets/image/thumbnail/P1.png" alt="Rubionix" loading="lazy">
+                <img src="assets/image/thumbnail/optimized/P1.jpg" alt="Rubionix" width="1200" height="800" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <div class="overlay-content">
                         <div class="overlay-label">UI/UX Design</div>
@@ -319,7 +124,7 @@
 
             <!-- Project 2 - Suara Kita -->
             <a href="project9.html" class="masonry-item project-card">
-                <img src="assets/image/thumbnail/suara-kita.png" alt="Suara Kita" loading="lazy">
+                <img src="assets/image/thumbnail/optimized/suara-kita.jpg" alt="Suara Kita" width="1200" height="800" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <div class="overlay-content">
                         <div class="overlay-label">UI/UX Design</div>
@@ -330,7 +135,7 @@
 
             <!-- Project 3 - LIBER Apps -->
             <a href="project3.html" class="masonry-item project-card">
-                <img src="assets/image/thumbnail/liber.png" alt="LIBER Apps" loading="lazy">
+                <img src="assets/image/thumbnail/optimized/liber.jpg" alt="LIBER Apps" width="1000" height="565" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <div class="overlay-content">
                         <div class="overlay-label">UI/UX Design</div>
@@ -341,7 +146,7 @@
 
             <!-- Project 4 - BINUIKA -->
             <a href="project6.html" class="masonry-item project-card">
-                <img src="assets/image/thumbnail/binuika-apps.png" alt="BINUIKA" loading="lazy">
+                <img src="assets/image/thumbnail/optimized/binuika-apps.jpg" alt="BINUIKA" width="1200" height="800" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <div class="overlay-content">
                         <div class="overlay-label">UI/UX Design</div>
@@ -352,7 +157,7 @@
 
             <!-- Project 5 - Elsha Corndog -->
             <a href="project10.html" class="masonry-item project-card">
-                <img src="assets/image/thumbnail/P6.jpg" alt="Elsha Corndog" loading="lazy">
+                <img src="assets/image/thumbnail/optimized/P6.jpg" alt="Elsha Corndog" width="1200" height="675" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <div class="overlay-content">
                         <div class="overlay-label">Branding</div>
@@ -363,7 +168,7 @@
 
             <!-- Project 6 - WayWay Outdoor -->
             <a href="project4.html" class="masonry-item project-card">
-                <img src="assets/image/thumbnail/P4.png" alt="WayWay Outdoor" loading="lazy">
+                <img src="assets/image/thumbnail/optimized/P4.jpg" alt="WayWay Outdoor" width="1200" height="800" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <div class="overlay-content">
                         <div class="overlay-label">UI/UX Design</div>
@@ -374,7 +179,7 @@
 
             <!-- Project 7 - KataBuku Community -->
             <a href="project5.html" class="masonry-item project-card">
-                <img src="assets/image/thumbnail/P5.png" alt="KataBuku Community" loading="lazy">
+                <img src="assets/image/thumbnail/P5.png" alt="KataBuku Community" width="1920" height="1080" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <div class="overlay-content">
                         <div class="overlay-label">Founder | Creative Designer</div>
@@ -385,7 +190,7 @@
 
             <!-- Project 8 - Bersekolah -->
             <a href="project8.html" class="masonry-item project-card">
-                <img src="assets/image/thumbnail/bersekolah.png" alt="Bersekolah" loading="lazy">
+                <img src="assets/image/thumbnail/optimized/bersekolah.jpg" alt="Bersekolah" width="1200" height="675" loading="lazy" decoding="async">
                 <div class="card-overlay">
                     <div class="overlay-content">
                         <div class="overlay-label">Graphic Designer</div>
@@ -414,127 +219,7 @@
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script>
-        (function () {
-            const html = document.documentElement;
-            const hamburger = document.getElementById('hamburger');
-            const panel = document.getElementById('mobilePanel');
-            const toggleDesk = document.getElementById('theme-toggle');
-            const toggleMobile = document.getElementById('theme-toggle-mobile');
-
-            // Dark mode init
-            if (sessionStorage.theme === 'dark' || (!('theme' in sessionStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                html.classList.add('dark');
-            }
-
-            function toggleDark() {
-                html.classList.toggle('dark');
-                sessionStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-            }
-
-            if (toggleDesk) toggleDesk.addEventListener('click', toggleDark);
-            if (toggleMobile) toggleMobile.addEventListener('click', toggleDark);
-
-            // Mobile menu
-            function closeMobile() {
-                if (hamburger) hamburger.classList.remove('open');
-                if (panel) panel.classList.remove('open');
-            }
-
-            function openMobile() {
-                if (hamburger) hamburger.classList.add('open');
-                if (panel) panel.classList.add('open');
-            }
-
-            if (hamburger) {
-                hamburger.addEventListener('click', () => {
-                    panel.classList.contains('open') ? closeMobile() : openMobile();
-                });
-            }
-
-            window.closeMobile = closeMobile;
-        })();
-
-        // Dynamic text animation
-        (function () {
-            const textElement = document.getElementById('dynamic-text');
-            if (!textElement) return;
-
-            const phrases = ["Muhamad Ihlal", "UIUX Designer", "Graphic Designer"];
-            let currentIndex = 0;
-            let isFirstLoad = true;
-
-            function updateText() {
-                if (isFirstLoad) {
-                    isFirstLoad = false;
-                    return;
-                }
-
-                textElement.style.opacity = '0';
-
-                setTimeout(() => {
-                    currentIndex = (currentIndex + 1) % phrases.length;
-                    textElement.innerText = phrases[currentIndex];
-                    textElement.style.opacity = '1';
-                }, 700);
-            }
-
-            setInterval(updateText, 4000);
-        })();
-
-        // Disable Right Click
-        document.addEventListener('contextmenu', function (e) {
-            e.preventDefault();
-            alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
-        });
-
-        // Disable Inspect Element Shortcuts
-        document.addEventListener('keydown', function (e) {
-            // F12
-            if (e.key === 'F12') {
-                e.preventDefault();
-                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
-            }
-            // Ctrl+Shift+I, Ctrl+Shift+C, Ctrl+Shift+J
-            if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'C' || e.key === 'J')) {
-                e.preventDefault();
-                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
-            }
-            // Ctrl+U (view source)
-            if (e.ctrlKey && e.key === 'u') {
-                e.preventDefault();
-                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
-            }
-            // Ctrl+S (save)
-            if (e.ctrlKey && e.key === 's') {
-                e.preventDefault();
-                alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
-            }
-        });
-    </script>
-
-    <!-- Chatbot Widget -->
-    <script type="module">
-        import Chatbot from "https://cdn.jsdelivr.net/npm/flowise-embed/dist/web.js"
-        Chatbot.init({
-            chatflowid: "1a5ecc56-d3bf-44c2-8625-ceb05b0f4cc4",
-            apiHost: "https://cloud.flowiseai.com",
-            theme: {
-                button: {
-                    backgroundColor: "#1a1a1a",
-                    right: 24,
-                    bottom: 24,
-                },
-                chatWindow: {
-                    backgroundColor: "#ffffff",
-                    width: 380,
-                    height: 600,
-                    borderRadius: 20,
-                }
-            }
-        })
-    </script>
+    <script type="module" src="js/index.js"></script>
 </body>
 
 </html>
