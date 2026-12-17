@@ -10,7 +10,6 @@ if (
 ) {
     html.classList.add("dark");
 }
-
 function toggleDark() {
     html.classList.toggle("dark");
     sessionStorage.theme = html.classList.contains("dark") ? "dark" : "light";
@@ -23,6 +22,8 @@ function closeMobile() {
     if (hamburger) hamburger.classList.remove("open");
     if (panel) panel.classList.remove("open");
 }
+
+window.closeMobile = closeMobile;
 
 function openMobile() {
     if (hamburger) hamburger.classList.add("open");
@@ -65,57 +66,3 @@ if (textElement) {
         }, 700);
     }, 4000);
 }
-
-document.addEventListener("contextmenu", (event) => {
-    event.preventDefault();
-    alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
-});
-
-document.addEventListener("keydown", (event) => {
-    if (
-        event.key === "F12" ||
-        (event.ctrlKey && event.shiftKey && ["I", "C", "J"].includes(event.key)) ||
-        (event.ctrlKey && ["u", "s"].includes(event.key.toLowerCase()))
-    ) {
-        event.preventDefault();
-        alert("Maaf, fitur ini dinonaktifkan demi keamanan desain.");
-    }
-});
-
-function loadChatbot() {
-    import("https://cdn.jsdelivr.net/npm/flowise-embed/dist/web.js")
-        .then(({ default: Chatbot }) => {
-            Chatbot.init({
-                chatflowid: "1a5ecc56-d3bf-44c2-8625-ceb05b0f4cc4",
-                apiHost: "https://cloud.flowiseai.com",
-                theme: {
-                    button: {
-                        backgroundColor: "#1a1a1a",
-                        right: 24,
-                        bottom: 24,
-                    },
-                    chatWindow: {
-                        backgroundColor: "#ffffff",
-                        width: 380,
-                        height: 600,
-                        borderRadius: 20,
-                    },
-                },
-            });
-        })
-        .catch((error) => {
-            console.error("Chatbot failed to load.", error);
-        });
-}
-
-window.addEventListener(
-    "load",
-    () => {
-        if ("requestIdleCallback" in window) {
-            window.requestIdleCallback(loadChatbot, { timeout: 5000 });
-        } else {
-            window.setTimeout(loadChatbot, 3000);
-        }
-    },
-    { once: true }
-);

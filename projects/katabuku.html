@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>KataBuku Community</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="icon" type="image/png" href="../assets/image/profil/logo.png">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1a1a1a",
+                        "background-light": "#ffffff",
+                        "background-dark": "#121212",
+                    },
+                    fontFamily: {
+                        display: ["Montserrat", "sans-serif"],
+                        sans: ["Montserrat", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        /* Role badges */
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 100px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: all 0.3s;
+            background: transparent;
+            color: #1a1a1a;
+        }
+
+        .dark .role-badge {
+            border-color: rgba(255, 255, 255, 0.2);
+            color: #e5e5e5;
+        }
+
+        .role-badge:hover {
+            border-color: #1a1a1a;
+            background: #1a1a1a;
+            color: white;
+        }
+
+        .dark .role-badge:hover {
+            border-color: #e5e5e5;
+            background: #e5e5e5;
+            color: #1a1a1a;
+        }
+
+        /* Stat cards */
+        .stat-pill {
+            background: #f4f4f5;
+            padding: 16px 24px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .dark .stat-pill {
+            background: #1f1f22;
+        }
+
+        .stat-pill:hover {
+            transform: translateY(-4px);
+        }
+
+        /* ==================== CAROUSEL STYLES ==================== */
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            padding: 20px 0;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 28px;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 24px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            padding: 16px 40px 24px 40px;
+            cursor: grab;
+            scroll-snap-type: x mandatory;
+        }
+
+        .carousel-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-track:active {
+            cursor: grabbing;
+        }
+
+        /* Card Ukuran 1080x1350 (aspect ratio 4:5) */
+        .design-card {
+            flex: 0 0 auto;
+            width: 300px;
+            aspect-ratio: 4 / 5;
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            scroll-snap-align: start;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .dark .design-card {
+            background: #1a1a1a;
+            border-color: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .design-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 40px -15px rgba(0, 0, 0, 0.25);
+        }
+
+        .design-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .design-card:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Overlay pada card */
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .design-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .card-caption {
+            color: white;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        /* Navigation Buttons - LEBIH KELIHATAN */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #1a1a1a;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 20;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .dark .carousel-btn {
+            background: #e5e5e5;
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-btn:hover {
+            transform: translateY(-50%) scale(1.1);
+            background: #333;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .dark .carousel-btn:hover {
+            background: #fff;
+        }
+
+        .carousel-btn.prev {
+            left: 8px;
+        }
+
+        .carousel-btn.next {
+            right: 8px;
+        }
+
+        .carousel-btn .fa-solid {
+            font-size: 28px;
+            color: white;
+        }
+
+        .dark .carousel-btn .fa-solid {
+            color: #1a1a1a;
+        }
+
+        /* Dots Indicator */
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #c4c4c4;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dark .dot {
+            background: #3a3a3a;
+        }
+
+        .dot.active {
+            width: 28px;
+            border-radius: 4px;
+            background: #1a1a1a;
+        }
+
+        .dark .dot.active {
+            background: #e5e5e5;
+        }
+
+        /* Fade animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .d1 {
+            animation-delay: 0.05s;
+        }
+
+        .d2 {
+            animation-delay: 0.15s;
+        }
+
+        .d3 {
+            animation-delay: 0.25s;
+        }
+
+        .d4 {
+            animation-delay: 0.35s;
+        }
+
+        .d5 {
+            animation-delay: 0.45s;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 90vh;
+            position: relative;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            cursor: pointer;
+            font-size: 32px;
+            background: none;
+            border: none;
+            z-index: 1001;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .design-card {
+                width: 260px;
+            }
+
+            .carousel-track {
+                padding: 16px 20px 24px 20px;
+                gap: 16px;
+            }
+
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+            }
+
+            .carousel-btn .fa-solid {
+                font-size: 22px;
+            }
+
+            .carousel-btn.prev {
+                left: 4px;
+            }
+
+            .carousel-btn.next {
+                right: 4px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .design-card {
+                width: 240px;
+            }
+
+            .carousel-btn {
+                width: 36px;
+                height: 36px;
+            }
+        }
+    </style>
+    <link href="../css/site.css" rel="stylesheet" />
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-100 transition-colors duration-300 font-sans">
+
+    <!-- Navigation -->
+    <nav
+        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="site-back-button shrink-0 flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left text-sm" aria-hidden="true"></i>
+                <span class="text-[10px] uppercase tracking-[0.2em] font-bold">Back to Projects</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                    id="theme-toggle">
+                    <i class="fa-solid fa-moon text-[20px] dark:hidden" aria-hidden="true"></i>
+                    <i class="fa-solid fa-sun text-[20px] hidden dark:block" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-12 pb-24">
+
+        <!-- Hero Section -->
+        <div class="mb-12 fade-up">
+            <div class="flex flex-wrap items-start justify-between gap-6 mb-8">
+                <div>
+                    <p class="text-[10px] uppercase tracking-[0.35em] text-zinc-400 mb-4">Project / Community</p>
+                    <h1 class="font-display italic text-5xl md:text-7xl text-zinc-800 dark:text-zinc-100">
+                        KataBuku<br>Community
+                    </h1>
+                </div>
+                <div class="flex gap-3">
+                    <span class="role-badge"><i class="fa-solid fa-star mr-1" aria-hidden="true"></i>Founder</span>
+                    <span class="role-badge"><i class="fa-solid fa-palette mr-1" aria-hidden="true"></i>Creative Designer</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
+                <div class="lg:col-span-2">
+                    <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-base">
+                        KataBuku Community adalah wadah bagi pecinta buku dan penulis muda untuk bertukar ide,
+                        mengembangkan kreativitas, dan membangun literasi yang lebih hidup. Sebagai <strong
+                            class="text-zinc-800 dark:text-zinc-200">Founder</strong>
+                        dan <strong class="text-zinc-800 dark:text-zinc-200">Creative Designer</strong>, saya
+                        bertanggung jawab atas branding, desain konten visual, dan strategi engagement komunitas.
+                    </p>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="stat-pill">
+                        <div class="font-display italic text-2xl text-zinc-800 dark:text-zinc-100">20+</div>
+                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">Members</div>
+                    </div>
+                    <div class="stat-pill">
+                        <div class="font-display italic text-2xl text-zinc-800 dark:text-zinc-100">10+</div>
+                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">Events</div>
+                    </div>
+                    <div class="stat-pill">
+                        <div class="font-display italic text-2xl text-zinc-800 dark:text-zinc-100">15K+</div>
+                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">Engagement</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== CAROUSEL SECTION ==================== -->
+        <div class="fade-up d3">
+            <div class="text-center mb-8">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-zinc-400 mb-2">Design Gallery</p>
+                <h2 class="font-display italic text-3xl md:text-4xl">Karya Desain</h2>
+                <p class="text-zinc-500 mt-2">Geser atau klik tombol navigasi — klik gambar untuk detail</p>
+            </div>
+
+            <div class="carousel-wrapper">
+                <div class="carousel-container">
+                    <button class="carousel-btn prev" id="prevBtn">
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="carousel-track" id="carouselTrack">
+                        <!-- Card akan di-generate oleh JavaScript -->
+                    </div>
+
+                    <button class="carousel-btn next" id="nextBtn">
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+
+        <div class="mt-16 text-center text-[10px] uppercase tracking-widest text-zinc-400 fade-up d5">
+            <i class="fa-solid fa-image text-sm align-middle" aria-hidden="true"></i> Klik gambar untuk melihat detail
+        </div>
+
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="Preview">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer
+        class="max-w-7xl mx-auto px-6 py-12 border-t border-black/10 dark:border-white/10 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
+        <div class="mb-4 md:mb-0">© 2026 · Muhamad Ihlal · Founder & Creative Designer at KataBuku Community</div>
+        <div class="flex space-x-8">
+            <a class="hover:text-black dark:hover:text-white transition-colors"
+                href="https://instagram.com/katabukuverse" target="_blank">Instagram</a>
+            <a class="hover:text-black dark:hover:text-white transition-colors"
+                href="https://www.linkedin.com/in/muhamadihlal" target="_blank">LinkedIn</a>
+        </div>
+    </footer>
+
+    <script>
+        // DATA DESAIN - GANTI DENGAN GAMBAR ASLI ANDA
+        const designData = [
+            { src: "../assets/project/katabuku/1.webp", caption: "Poster Recap - Silent Reading" },
+            { src: "../assets/project/katabuku/2.webp", caption: "Logo Launchching" },
+            { src: "../assets/project/katabuku/3.webp", caption: "Twibbon" },
+            { src: "../assets/project/katabuku/4.webp", caption: "Event Poster - Lingkar Baca" },
+            { src: "../assets/project/katabuku/5.webp", caption: "Hari Besar Internasional" },
+            { src: "../assets/project/katabuku/6.webp", caption: "Recap Event" },
+            { src: "../assets/project/katabuku/7.webp", caption: "Recap - Exploration" },
+            { src: "../assets/project/katabuku/8.webp", caption: "Recap - Silent Reading" },
+        ];
+
+        const track = document.getElementById('carouselTrack');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.getElementById('carouselDots');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        let currentIndex = 0;
+        let autoScrollInterval;
+        let isDragging = false;
+
+        // Render carousel
+        function renderCarousel() {
+            if (!track) return;
+
+            track.innerHTML = designData.map((item, idx) => `
+                <div class="design-card" data-index="${idx}">
+                    <img src="${item.src}" alt="${item.caption}" onerror="this.src='https://placehold.co/1080x1350/333/white?text=Design+${idx + 1}'">
+                    <div class="card-overlay">
+                        <p class="card-caption">${item.caption}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            // Add click event to cards
+            document.querySelectorAll('.design-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const idx = parseInt(card.dataset.index);
+                    openLightbox(idx);
+                });
+            });
+
+            renderDots();
+            updateActiveDot();
+        }
+
+        // Render dots
+        function renderDots() {
+            if (!dotsContainer) return;
+            dotsContainer.innerHTML = designData.map((_, idx) => `
+                <div class="dot ${idx === 0 ? 'active' : ''}" data-dot-index="${idx}"></div>
+            `).join('');
+
+            document.querySelectorAll('.dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const idx = parseInt(dot.dataset.dotIndex);
+                    scrollToIndex(idx);
+                });
+            });
+        }
+
+        function updateActiveDot() {
+            if (!track || track.children.length === 0) return;
+            const scrollLeft = track.scrollLeft;
+            const cardWidth = track.children[0]?.offsetWidth || 300;
+            const gap = 24;
+            const index = Math.round(scrollLeft / (cardWidth + gap));
+            currentIndex = Math.min(Math.max(index, 0), designData.length - 1);
+
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                if (i === currentIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        function scrollToIndex(index) {
+            if (!track || track.children.length === 0) return;
+            const cardWidth = track.children[0]?.offsetWidth || 300;
+            const gap = 24;
+            const scrollPosition = index * (cardWidth + gap);
+            track.scrollTo({ left: scrollPosition, behavior: 'smooth' });
+            currentIndex = index;
+            updateActiveDot();
+        }
+
+        function nextSlide() {
+            if (currentIndex < designData.length - 1) {
+                scrollToIndex(currentIndex + 1);
+            } else {
+                scrollToIndex(0);
+            }
+        }
+
+        function prevSlide() {
+            if (currentIndex > 0) {
+                scrollToIndex(currentIndex - 1);
+            } else {
+                scrollToIndex(designData.length - 1);
+            }
+        }
+
+        // Lightbox functions
+        function openLightbox(index) {
+            if (!designData[index]) return;
+            lightboxImg.src = designData[index].src;
+            lightbox.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        // Auto scroll - OTOMATIS
+        function startAutoScroll() {
+            if (autoScrollInterval) clearInterval(autoScrollInterval);
+            autoScrollInterval = setInterval(() => {
+                if (!track || document.hidden) return;
+                const isHovered = track.matches(':hover');
+                if (!isHovered && !isDragging) {
+                    if (currentIndex >= designData.length - 1) {
+                        scrollToIndex(0);
+                    } else {
+                        nextSlide();
+                    }
+                }
+            }, 4000);
+        }
+
+        function stopAutoScroll() {
+            if (autoScrollInterval) {
+                clearInterval(autoScrollInterval);
+                autoScrollInterval = null;
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCarousel();
+
+            // Buttons
+            if (prevBtn) prevBtn.addEventListener('click', prevSlide);
+            if (nextBtn) nextBtn.addEventListener('click', nextSlide);
+
+            // Scroll event
+            if (track) {
+                track.addEventListener('scroll', updateActiveDot);
+                track.addEventListener('mouseenter', () => {
+                    stopAutoScroll();
+                });
+                track.addEventListener('mouseleave', () => {
+                    startAutoScroll();
+                });
+                track.addEventListener('mousedown', () => { isDragging = true; });
+                track.addEventListener('mouseup', () => { setTimeout(() => { isDragging = false; }, 100); });
+            }
+
+            // Lightbox close
+            const closeBtn = document.getElementById("lightboxClose");
+            if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.classList.contains('active') && e.key === 'Escape') closeLightbox();
+            });
+
+            startAutoScroll();
+        });
+
+        // Theme toggle
+        (function () {
+            const html = document.documentElement;
+            const toggleBtn = document.getElementById('theme-toggle');
+            if (sessionStorage.theme === 'dark' || (!('theme' in sessionStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+            }
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    html.classList.toggle('dark');
+                    sessionStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>

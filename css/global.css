@@ -9,8 +9,9 @@
 }
 
 :root {
-    --primary-font: 'Work Sans', sans-serif;
-    --heading-font: 'Cormorant Garamond', serif;
+    --primary-font: 'Montserrat', sans-serif;
+    --heading-font: 'Montserrat', sans-serif;
+    --font-display: 'Montserrat', sans-serif;
     --text-dark: #1a1a1a;
     --text-light: #666;
     --border-color: #e0e0e0;

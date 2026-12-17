@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>WayWay Outdoor</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="icon" type="image/png" href="../assets/image/profil/logo.png">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1a1a1a",
+                        "background-light": "#ffffff",
+                        "background-dark": "#121212",
+                        "wayway-green": "#000000",
+                        "wayway-orange": "#FF8C00",
+                        "wayway-sand": "#E8D5B7",
+                    },
+                    fontFamily: {
+                        display: ["Montserrat", "sans-serif"],
+                        sans: ["Montserrat", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        /* Role badges */
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 20px;
+            border-radius: 100px;
+            border: 1px solid rgba(161, 161, 170, 0.3);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            transition: all 0.3s;
+        }
+
+        .role-badge:hover {
+            border-color: #000000;
+            background: #000000;
+            color: white;
+        }
+
+        /* Winner badge */
+        .winner-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #0000 0%, #0000 100%);
+            padding: 8px 24px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #1a1a1a;
+        }
+
+        /* Process steps */
+        .process-step {
+            display: flex;
+            gap: 20px;
+            padding: 24px;
+            border: 1px solid rgba(161, 161, 170, 0.15);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .process-step:hover {
+            border-color: rgba(46, 125, 50, 0.4);
+            transform: translateX(8px);
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            background: #f4f4f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Montserrat", sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #000000;
+            flex-shrink: 0;
+        }
+
+        .dark .step-number {
+            background: #27272a;
+        }
+
+        /* Mockup frame */
+        .mockup-frame {
+            background: #f4f4f5;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .dark .mockup-frame {
+            background: #1f1f22;
+        }
+
+        .mockup-header {
+            background: #e4e4e7;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dark .mockup-header {
+            background: #2a2a2e;
+        }
+
+        .mockup-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d4d4d8;
+        }
+
+        /* Feature card */
+        .feature-card {
+            padding: 20px;
+            border: 1px solid rgba(161, 161, 170, 0.15);
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #000000;
+            background: rgba(46, 125, 50, 0.03);
+        }
+
+        /* Color swatch */
+        .color-swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.05);
+        }
+
+        /* Typography demo */
+        .type-demo {
+            font-family: "Montserrat", sans-serif;
+            font-style: italic;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-content {
+            max-width: 90vw;
+            max-height: 90vh;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            cursor: pointer;
+            font-size: 40px;
+            background: none;
+            border: none;
+        }
+
+        /* Fade animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-up {
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .d1 {
+            animation-delay: 0.05s;
+        }
+
+        .d2 {
+            animation-delay: 0.15s;
+        }
+
+        .d3 {
+            animation-delay: 0.25s;
+        }
+
+        .d4 {
+            animation-delay: 0.35s;
+        }
+
+        .d5 {
+            animation-delay: 0.45s;
+        }
+
+        .d6 {
+            animation-delay: 0.55s;
+        }
+
+        /* Screenshot grid */
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .screenshot-item {
+            cursor: pointer;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 1px solid rgba(161, 161, 170, 0.15);
+        }
+
+        .screenshot-item:hover {
+            transform: translateY(-4px);
+            border-color: #000000;
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+    </style>
+    <link href="../css/site.css" rel="stylesheet" />
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-100 transition-colors duration-300 font-sans">
+
+    <!-- Navigation -->
+    <nav
+        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-800">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="../index.html" class="site-back-button shrink-0 flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left text-sm" aria-hidden="true"></i>
+                <span class="text-[10px] uppercase tracking-[0.2em] font-bold">Back to Projects</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <button class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                    id="theme-toggle">
+                    <i class="fa-solid fa-moon text-[20px] dark:hidden" aria-hidden="true"></i>
+                    <i class="fa-solid fa-sun text-[20px] hidden dark:block" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-12 pb-24">
+
+        <!-- Hero Section -->
+        <div class="mb-16 fade-up">
+            <div class="flex flex-wrap items-start justify-between gap-6 mb-6">
+                <div>
+                    <div class="flex flex-wrap gap-3 mb-4">
+                        <span class="winner-badge">
+                            <i class="fa-solid fa-trophy text-sm" aria-hidden="true"></i>
+                            WINNER · Creative Labs 2025
+                        </span>
+                        <span class="role-badge"><i class="fa-solid fa-paintbrush text-sm" aria-hidden="true"></i> UI/UX Designer</span>
+                    </div>
+                    <h1 class="font-display italic text-5xl md:text-7xl text-zinc-800 dark:text-zinc-100">
+                        WayWay<br>Outdoor
+                    </h1>
+                    <p class="text-lg text-zinc-500 mt-4 max-w-xl">Platform pencari lokasi outdoor & camping gear rental
+                    </p>
+                </div>
+                <div class="flex gap-3">
+                    <span class="role-badge"><i class="fa-solid fa-pen-ruler text-sm" aria-hidden="true"></i> Prototype
+                        Only</span>
+                    <span class="role-badge"><i class="fa-solid fa-calendar-days text-sm" aria-hidden="true"></i> 2025</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
+                <div class="lg:col-span-2">
+                    <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-base">
+                        <strong class="text-zinc-800 dark:text-zinc-200">WayWay Outdoor</strong> adalah aplikasi
+                        prototipe yang dirancang untuk
+                        membantu para pecinta alam menemukan lokasi camping, tracking, dan outdoor activities terbaik di
+                        Indonesia.
+                        Aplikasi ini juga menyediakan fitur rental perlengkapan outdoor dari berbagai penyedia
+                        terpercaya.
+                    </p>
+                    <p class="text-zinc-500 dark:text-zinc-500 text-sm mt-3">
+                        <i class="fa-solid fa-trophy mr-1" aria-hidden="true"></i><strong class="font-semibold">Winner of Creative Labs by Mudeng STT NF 2025</strong> —
+                        Mengalahkan 15+ tim lainnya dengan konsep UI/UX yang matang dan user-centered design.
+                    </p>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div class="stat-card"
+                        style="background: #f4f4f5; padding: 16px; border-radius: 16px; text-align: center;">
+                        <div class="font-display italic text-2xl text-wayway-green">4+</div>
+                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">Weeks Research</div>
+                    </div>
+                    <div class="stat-card"
+                        style="background: #f4f4f5; padding: 16px; border-radius: 16px; text-align: center;">
+                        <div class="font-display italic text-2xl text-wayway-green">15+</div>
+                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">Screens</div>
+                    </div>
+                    <div class="stat-card"
+                        style="background: #f4f4f5; padding: 16px; border-radius: 16px; text-align: center;">
+                        <div class="font-display italic text-2xl text-wayway-green">#1</div>
+                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">Winner</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== UI/UX PROCESS ========== -->
+        <div class="mb-20 fade-up d2">
+            <div class="text-center mb-12">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-wayway-green mb-2">UI/UX Process</p>
+                <h2 class="font-display italic text-3xl md:text-4xl">Perjalanan Desain</h2>
+                <p class="text-zinc-500 mt-2 max-w-md mx-auto">Dari riset hingga final prototype</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Step 1 -->
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Riset & Analisis</h3>
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Wawancara dengan 10 pecinta alam + survei
+                            online. Menemukan pain points: susah cari lokasi outdoor yang lengkap, dan rental gear yang
+                            terpercaya.</p>
+                        <div class="flex gap-2 mt-3">
+                            <span class="text-[9px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">Pain
+                                Points</span>
+                            <span class="text-[9px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">User
+                                Persona</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Ideation & Wireframe</h3>
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Brainstorming fitur utama, membuat user
+                            flow, dan wireframe low-fidelity di Figma.</p>
+                        <div class="flex gap-2 mt-3">
+                            <span class="text-[9px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">User
+                                Flow</span>
+                            <span
+                                class="text-[9px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">Wireframe</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Visual Design System</h3>
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Membangun design system: warna, tipografi,
+                            dan komponen UI yang konsisten dengan tema outdoor.</p>
+                        <div class="flex gap-2 mt-3">
+                            <span class="text-[9px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">Color
+                                Palette</span>
+                            <span
+                                class="text-[9px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">Typography</span>
+                            <span
+                                class="text-[9px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">Components</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">High-Fidelity Prototype</h3>
+                        <p class="text-sm text-zinc-500 dark:text-zinc-400">Membangun 15+ screen dengan interaksi
+                            lengkap, siap untuk user testing.</p>
+                        <div class="flex gap-2 mt-3">
+                            <span class="text-[9px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">Figma</span>
+                            <span
+                                class="text-[9px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">Interactive</span>
+                            <span
+                                class="text-[9px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded-full">Prototype</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== DESIGN SYSTEM ========== -->
+        <div class="mb-20 fade-up d3">
+            <div class="text-center mb-10">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-wayway-green mb-2">Design System</p>
+                <h2 class="font-display italic text-3xl md:text-4xl">Identitas Visual</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Color Palette -->
+                <div class="p-6 border border-zinc-100 dark:border-zinc-800 rounded-2xl">
+                    <h3 class="font-semibold mb-4 flex items-center gap-2"><i class="fa-solid fa-palette text-wayway-green" aria-hidden="true"></i> Color Palette</h3>
+                    <div class="flex flex-wrap gap-4">
+                        <div>
+                            <div class="color-swatch" style="background: #08211E;"></div>
+                            <p class="text-[10px] mt-1 text-zinc-500">Black<br>#08211E</p>
+                        </div>
+                        <div>
+                            <div class="color-swatch" style="background: #EE631E;"></div>
+                            <p class="text-[10px] mt-1 text-zinc-500">Orange<br>#EE631E</p>
+                        </div>
+                        <div>
+                            <div class="color-swatch" style="background: #ffff;"></div>
+                            <p class="text-[10px] mt-1 text-zinc-500">White<br>#fff</p>
+                        </div>
+                    </div>
+                    <p class="text-xs text-zinc-500 mt-4">Warna hijau merepresentasikan alam, oranye untuk energi
+                        petualangan, dan krem untuk kesan natural & hangat.</p>
+                </div>
+
+                <!-- Typography -->
+                <div class="p-6 border border-zinc-100 dark:border-zinc-800 rounded-2xl">
+                    <h3 class="font-semibold mb-4 flex items-center gap-2"><i class="fa-solid fa-font text-wayway-green" aria-hidden="true"></i> Typography</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <p class="type-demo text-3xl">Montserrat</p>
+                            <p class="text-[9px] text-zinc-400">Heading · Italic · Sans-Serif</p>
+                        </div>
+                        <div>
+                            <p class="font-sans text-base">Montserrat Regular 400</p>
+                            <p class="font-sans font-medium text-base">Montserrat Medium 500</p>
+                            <p class="font-sans font-semibold text-base">Montserrat SemiBold 600</p>
+                            <p class="text-[9px] text-zinc-400 mt-1">Body text · Clean · Modern Sans-Serif</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== KEY FEATURES ========== -->
+        <div class="mb-20 fade-up d4">
+            <div class="text-center mb-10">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-wayway-green mb-2">Key Features</p>
+                <h2 class="font-display italic text-3xl md:text-4xl">Fitur Utama</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="feature-card text-center">
+                    <i class="fa-solid fa-compass text-3xl text-wayway-green" aria-hidden="true"></i>
+                    <h3 class="font-semibold mt-3 mb-1">Explore Location</h3>
+                    <p class="text-xs text-zinc-500">Temukan lokasi camping & tracking dengan filter lengkap</p>
+                </div>
+                <div class="feature-card text-center">
+                    <i class="fa-solid fa-box-archive text-3xl text-wayway-green" aria-hidden="true"></i>
+                    <h3 class="font-semibold mt-3 mb-1">Rental Gear</h3>
+                    <p class="text-xs text-zinc-500">Sewa perlengkapan outdoor dari berbagai penyedia</p>
+                </div>
+                <div class="feature-card text-center">
+                    <i class="fa-solid fa-star text-3xl text-wayway-green" aria-hidden="true"></i>
+                    <h3 class="font-semibold mt-3 mb-1">Review & Rating</h3>
+                    <p class="text-xs text-zinc-500">Lihat ulasan dari komunitas pecinta alam</p>
+                </div>
+                <div class="feature-card text-center">
+                    <i class="fa-solid fa-bookmark text-3xl text-wayway-green" aria-hidden="true"></i>
+                    <h3 class="font-semibold mt-3 mb-1">Save & Wishlist</h3>
+                    <p class="text-xs text-zinc-500">Simpan lokasi favorit untuk referensi nanti</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SCREEN MOCKUPS ========== -->
+        <div class="mb-20 fade-up d5">
+            <div class="text-center mb-10">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-wayway-green mb-2">Screen Gallery</p>
+                <h2 class="font-display italic text-3xl md:text-4xl">Tampilan Aplikasi</h2>
+                <p class="text-zinc-500 mt-2">Klik gambar untuk melihat lebih detail</p>
+            </div>
+
+            <div class="screenshot-grid" id="screenshotGrid">
+                <!-- Screenshot items akan di-generate JavaScript -->
+            </div>
+        </div>
+
+        <!-- ========== FIGMA PROTOTYPE ========== -->
+        <div class="fade-up d6">
+            <div class="text-center mb-10">
+                <p class="text-[10px] uppercase tracking-[0.35em] text-wayway-green mb-2">Interactive Prototype</p>
+                <h2 class="font-display italic text-3xl md:text-4xl">Coba Prototype-nya</h2>
+                <p class="text-zinc-500 mt-2">Prototype interaktif bisa dicoba langsung di sini</p>
+            </div>
+
+            <div class="mockup-frame">
+                <div class="mockup-header">
+                    <div class="mockup-dot"></div>
+                    <div class="mockup-dot"></div>
+                    <div class="mockup-dot"></div>
+                    <div class="text-[10px] text-zinc-400 ml-3">Figma Prototype · WayWay Outdoor</div>
+                </div>
+                <div class="p-4 bg-gradient-to-br from-wayway-green/5 to-transparent">
+                    <iframe style="border: 1px solid rgba(0,0,0,0.1); width: 100%; height: 600px; border-radius: 16px;"
+                        src="https://www.figma.com/proto/E4pgAvN6UFpX0Lm1uWwWW5/AMATPREN?node-id=7-67&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=422%3A4496&embed_host=share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Note -->
+        <div class="mt-16 text-center text-[10px] uppercase tracking-widest text-zinc-400">
+            <i class="fa-solid fa-trophy text-sm align-middle" aria-hidden="true"></i> Winner of Creative Labs by Mudeng STT
+            NF 2025 · UI/UX Case Study
+        </div>
+
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="Screen Preview">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer
+        class="max-w-7xl mx-auto px-6 py-12 border-t border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
+        <div class="mb-4 md:mb-0">© 2026 · Muhamad Ihlal · UI/UX Designer · WayWay Outdoor</div>
+        <div class="flex space-x-8">
+            <a class="hover:text-wayway-green transition-colors" href="#">Figma Prototype</a>
+            <a class="hover:text-wayway-green transition-colors" href="https://www.linkedin.com/in/muhamadihlal"
+                target="_blank">LinkedIn</a>
+            <a class="hover:text-wayway-green transition-colors" href="#">Portfolio</a>
+        </div>
+    </footer>
+
+    <script>
+        // SCREENSHOT DATA - GANTI DENGAN GAMBAR ASLI ANDA
+        const screenshots = [
+            { src: "../assets/project/waywayoutdoor/splashscreen.webp", caption: "Splash Screen" },
+            { src: "../assets/project/waywayoutdoor/onboarding-1.webp", caption: "Onboarding 1" },
+            { src: "../assets/project/waywayoutdoor/onboarding-2.webp", caption: "Onboarding 2" },
+            { src: "../assets/project/waywayoutdoor/home.webp", caption: "Home Screen" },
+            { src: "../assets/project/waywayoutdoor/wayai.webp", caption: "Way AI" },
+            { src: "../assets/project/waywayoutdoor/news.webp", caption: "News" },
+            { src: "../assets/project/waywayoutdoor/rental.webp", caption: "Rental Gear" },
+            { src: "../assets/project/waywayoutdoor/profile.webp", caption: "Profile & Wishlist" },
+        ];
+
+        // Render Screenshot Gallery
+        function renderScreenshots() {
+            const container = document.getElementById("screenshotGrid");
+            if (!container) return;
+
+            container.innerHTML = screenshots.map((item, idx) => `
+                <div class="screenshot-item" data-index="${idx}">
+                    <img src="${item.src}" alt="${item.caption}" onerror="this.src='https://placehold.co/400x800/000000/white?text=${item.caption}'">
+                    <div class="p-3 text-center">
+                        <p class="text-[10px] text-zinc-500">${item.caption}</p>
+                    </div>
+                </div>
+            `).join("");
+
+            // Add click event for lightbox
+            document.querySelectorAll('.screenshot-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const idx = parseInt(item.dataset.index);
+                    openLightbox(idx);
+                });
+            });
+        }
+
+        // Lightbox
+        let currentIndex = 0;
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightboxImg");
+
+        function openLightbox(index) {
+            if (screenshots[index]) {
+                currentIndex = index;
+                lightboxImg.src = screenshots[currentIndex].src;
+                lightbox.classList.add("active");
+                document.body.style.overflow = "hidden";
+            }
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderScreenshots();
+
+            // Lightbox close
+            const closeBtn = document.getElementById("lightboxClose");
+            if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (lightbox.classList.contains('active') && e.key === 'Escape') {
+                    closeLightbox();
+                }
+            });
+        });
+
+        // Theme toggle
+        (function () {
+            const html = document.documentElement;
+            const toggleBtn = document.getElementById('theme-toggle');
+
+            if (sessionStorage.theme === 'dark' || (!('theme' in sessionStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+            }
+            if (toggleBtn) {
+                toggleBtn.addEventListener('click', () => {
+                    html.classList.toggle('dark');
+                    sessionStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+                });
+            }
+        })();
+
+        // Style for stat-card
+        const style = document.createElement('style');
+        style.textContent = `
+            .stat-card {
+                transition: all 0.3s;
+            }
+            .stat-card:hover {
+                transform: translateY(-4px);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

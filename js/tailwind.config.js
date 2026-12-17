@@ -8,8 +8,8 @@ tailwind.config = {
                 "background-dark": "#121212",
             },
             fontFamily: {
-                display: ["Playfair Display", "serif"],
-                sans: ["Inter", "sans-serif"],
+                display: ["Montserrat", "sans-serif"],
+                sans: ["Montserrat", "sans-serif"],
             },
         },
     },
