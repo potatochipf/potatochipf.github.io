@@ -39,7 +39,7 @@ button:not([class]) {
 .mobile-panel-back {
     position: absolute;
     top: 1.5rem;
-    left: 1.5rem;
+    right: 1.5rem;
     z-index: 1;
     display: inline-flex;
     align-items: center;
