@@ -15,13 +15,11 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
     <script>
         tailwind.config = {
-            darkMode: "class",
             theme: {
                 extend: {
                     colors: {
                         primary: "#1a1a1a",
                         "background-light": "#ffffff",
-                        "background-dark": "#121212",
                     },
                     fontFamily: {
                         display: ["Montserrat", "sans-serif"],
@@ -58,10 +56,6 @@
             transition: all 0.2s ease;
         }
 
-        .dark .browser-frame {
-            background: #1c1c1e;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
-        }
 
         .browser-bar {
             background: #e4e4e7;
@@ -72,10 +66,6 @@
             border-bottom: 1px solid #d4d4d8;
         }
 
-        .dark .browser-bar {
-            background: #2c2c2e;
-            border-bottom-color: #3a3a3c;
-        }
 
         .browser-dot {
             width: 10px;
@@ -84,9 +74,6 @@
             background: #d4d4d8;
         }
 
-        .dark .browser-dot {
-            background: #48484a;
-        }
 
         .browser-url {
             flex: 1;
@@ -99,10 +86,6 @@
             margin-left: 8px;
         }
 
-        .dark .browser-url {
-            background: #3a3a3c;
-            color: #a1a1aa;
-        }
 
         /* embed placeholder styling */
         .embed-placeholder {
@@ -115,9 +98,6 @@
             transition: background 0.2s;
         }
 
-        .dark .embed-placeholder {
-            background: #141414;
-        }
 
         .embed-note {
             font-family: 'Montserrat', sans-serif;
@@ -132,11 +112,6 @@
             backdrop-filter: blur(2px);
         }
 
-        .dark .embed-note {
-            border-color: #3f3f46;
-            background: rgba(0, 0, 0, 0.4);
-            color: #71717a;
-        }
 
         /* diagram containers */
         .diagram-frame {
@@ -147,28 +122,18 @@
             transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
-        .dark .diagram-frame {
-            border-color: #27272a;
-            background: #18181b;
-        }
 
         .diagram-frame:hover {
             transform: translateY(-8px);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
         }
 
-        .dark .diagram-frame:hover {
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-        }
 
         .pull-quote {
             border-left: 2px solid #18181b;
             padding-left: 1.5rem;
         }
 
-        .dark .pull-quote {
-            border-color: #fafafa;
-        }
 
         @keyframes fadeUp {
             from {
@@ -214,9 +179,6 @@
             transition: all 0.2s;
         }
 
-        .dark .feature-pill {
-            border-color: #3f3f46;
-        }
 
         .feature-pill:hover {
             background: #18181b;
@@ -224,32 +186,20 @@
             border-color: #18181b;
         }
 
-        .dark .feature-pill:hover {
-            background: #fafafa;
-            color: #18181b;
-            border-color: #fafafa;
-        }
     </style>
     <link href="../css/site.css" rel="stylesheet" />
 </head>
 
 <body
-    class="bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-100 transition-colors duration-300 font-sans">
+    class="bg-background-light text-zinc-900 transition-colors duration-300 font-sans">
 
     <nav
-        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-800">
+        class="sticky top-0 z-50 bg-background-light/80 backdrop-blur-md border-b border-zinc-100">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="../index.html" class="site-back-button shrink-0 flex items-center gap-2">
                 <i class="fa-solid fa-arrow-left text-sm" aria-hidden="true"></i>
                 <span class="text-[10px] uppercase tracking-[0.2em] font-bold">Back to Projects</span>
             </a>
-            <div class="flex items-center gap-4">
-                <button class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-                    id="theme-toggle">
-                    <i class="fa-solid fa-moon text-[20px] dark:hidden" aria-hidden="true"></i>
-                    <i class="fa-solid fa-sun text-[20px] hidden dark:block" aria-hidden="true"></i>
-                </button>
-            </div>
         </div>
     </nav>
 
@@ -258,7 +208,7 @@
         <h2 class="text-[10px] uppercase tracking-[0.4em] text-zinc-400 mb-4 fade-up fade-up-1">Analisis & Perancangan
             Sistem Informasi · Kelompok 24</h2>
         <h1 class="font-display italic text-5xl md:text-7xl mb-8 fade-up fade-up-2">Rubionix</h1>
-        <p class="max-w-2xl mx-auto text-zinc-500 dark:text-zinc-400 font-light leading-relaxed fade-up fade-up-3">
+        <p class="max-w-2xl mx-auto text-zinc-500 font-light leading-relaxed fade-up fade-up-3">
             Sistem informasi website game literasi berbasis gamifikasi untuk siswa kelas 1 SD di Yayasan Rubik —
             dirancang agar belajar membaca dan menulis terasa seperti bermain.
         </p>
@@ -290,7 +240,7 @@
 
     <!-- Project Overview -->
     <section
-        class="max-w-5xl mx-auto px-6 mb-32 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-zinc-100 dark:border-zinc-800 pb-20">
+        class="max-w-5xl mx-auto px-6 mb-32 grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-zinc-100 pb-20">
         <div>
             <h3 class="text-[10px] uppercase tracking-widest text-zinc-400 mb-4">Tim</h3>
             <p class="font-display italic text-lg leading-snug">Kelompok 24<br />STT Nurul Fikri</p>
@@ -318,21 +268,21 @@
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
             <div>
-                <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6 text-sm">
+                <p class="text-zinc-600 leading-relaxed mb-6 text-sm">
                     Yayasan Rubik adalah tempat berlindung bagi anak-anak dhuafa dan yatim-piatu. Di sinilah anak-anak
                     kelas 1 SD belajar membaca dan menulis — fondasi paling krusial dalam hidup mereka. Namun ada
                     masalah yang terus berulang: anak-anak mudah kehilangan fokus, metode pembelajaran terlalu satu
                     arah, dan media yang tersedia hanya flashcard fisik serta papan tulis biasa.
                 </p>
-                <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm">
+                <p class="text-zinc-600 leading-relaxed text-sm">
                     Kelompok 24 melihat peluang: bagaimana kalau proses belajar membaca dan menulis dikemas dalam bentuk
-                    game? Lahirlah <strong class="text-zinc-900 dark:text-zinc-100 font-semibold">Rubionix</strong> —
+                    game? Lahirlah <strong class="text-zinc-900 font-semibold">Rubionix</strong> —
                     website literasi interaktif berbasis gamifikasi yang dirancang khusus untuk karakteristik anak usia
                     6–7 tahun.
                 </p>
             </div>
             <div class="pull-quote py-4">
-                <p class="font-display italic text-xl md:text-2xl text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                <p class="font-display italic text-xl md:text-2xl text-zinc-700 leading-relaxed">
                     "Anak-anak sangat mudah terdistraksi oleh sesuatu. Kami butuh media yang bisa menangkap perhatian
                     mereka."
                 </p>
@@ -354,7 +304,7 @@
                 <div class="lg:col-span-4">
                     <span class="step-number">01</span>
                     <h4 class="text-2xl font-medium mb-4 italic">Riset Lapangan & Wawancara</h4>
-                    <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed mb-6">Tim turun langsung ke
+                    <p class="text-zinc-500 text-sm leading-relaxed mb-6">Tim turun langsung ke
                         Yayasan Rubik. Empat responden diwawancarai: Kepala Divisi Pengajar, Penanggung Jawab Kurikulum,
                         Kepala Yayasan, dan Tim Media Kreatif. Hasilnya mengungkap bahwa kebutuhan utama adalah game,
                         kuis, dan kegiatan interaktif.</p>
@@ -364,34 +314,34 @@
                         <div class="text-[10px] uppercase tracking-widest text-zinc-400 mb-6">Ringkasan Temuan Wawancara
                             — 4 Responden</div>
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                            <div class="text-center p-4 border border-zinc-200 dark:border-zinc-700 rounded">
+                            <div class="text-center p-4 border border-zinc-200 rounded">
                                 <div
-                                    class="w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mx-auto mb-3">
-                                    <i class="fa-solid fa-graduation-cap text-sm text-zinc-600 dark:text-zinc-400" aria-hidden="true"></i>
+                                    class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center mx-auto mb-3">
+                                    <i class="fa-solid fa-graduation-cap text-sm text-zinc-600" aria-hidden="true"></i>
                                 </div>
                                 <div class="font-semibold text-xs mb-1">Nur Azizah</div>
                                 <div class="text-[10px] text-zinc-400">Kepala Divisi Pengajar</div>
                             </div>
-                            <div class="text-center p-4 border border-zinc-200 dark:border-zinc-700 rounded">
+                            <div class="text-center p-4 border border-zinc-200 rounded">
                                 <div
-                                    class="w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mx-auto mb-3">
-                                    <i class="fa-solid fa-book-open text-sm text-zinc-600 dark:text-zinc-400" aria-hidden="true"></i>
+                                    class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center mx-auto mb-3">
+                                    <i class="fa-solid fa-book-open text-sm text-zinc-600" aria-hidden="true"></i>
                                 </div>
                                 <div class="font-semibold text-xs mb-1">Andini Ika F.</div>
                                 <div class="text-[10px] text-zinc-400">Penanggung Jawab Kurikulum</div>
                             </div>
-                            <div class="text-center p-4 border border-zinc-200 dark:border-zinc-700 rounded">
+                            <div class="text-center p-4 border border-zinc-200 rounded">
                                 <div
-                                    class="w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mx-auto mb-3">
-                                    <i class="fa-solid fa-landmark text-sm text-zinc-600 dark:text-zinc-400" aria-hidden="true"></i>
+                                    class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center mx-auto mb-3">
+                                    <i class="fa-solid fa-landmark text-sm text-zinc-600" aria-hidden="true"></i>
                                 </div>
                                 <div class="font-semibold text-xs mb-1">Haulia H.</div>
                                 <div class="text-[10px] text-zinc-400">Kepala Yayasan Rubik</div>
                             </div>
-                            <div class="text-center p-4 border border-zinc-200 dark:border-zinc-700 rounded">
+                            <div class="text-center p-4 border border-zinc-200 rounded">
                                 <div
-                                    class="w-10 h-10 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mx-auto mb-3">
-                                    <i class="fa-solid fa-palette text-sm text-zinc-600 dark:text-zinc-400" aria-hidden="true"></i>
+                                    class="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center mx-auto mb-3">
+                                    <i class="fa-solid fa-palette text-sm text-zinc-600" aria-hidden="true"></i>
                                 </div>
                                 <div class="font-semibold text-xs mb-1">Nur Awaliyah</div>
                                 <div class="text-[10px] text-zinc-400">Tim Media Kreatif</div>
@@ -413,7 +363,7 @@
                 </div>
                 <div class="lg:col-span-4 order-1 lg:order-2"><span class="step-number">02</span>
                     <h4 class="text-2xl font-medium mb-4 italic">Mind Map Analisis Masalah</h4>
-                    <p class="text-zinc-500 dark:text-zinc-400 text-sm">Mind map ini memetakan bahwa masalah literasi
+                    <p class="text-zinc-500 text-sm">Mind map ini memetakan bahwa masalah literasi
                         bukan hanya soal anak. Ada lima dimensi yang saling terkait.</p>
                 </div>
             </div>
@@ -422,7 +372,7 @@
                 <div class="lg:col-span-4">
                     <span class="step-number">03</span>
                     <h4 class="text-2xl font-medium mb-4 italic">Use Case Diagram</h4>
-                    <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">
+                    <p class="text-zinc-500 text-sm leading-relaxed">
                         Sistem Rubionix memiliki dua aktor utama: Admin dan Guru.
                     </p>
                 </div>
@@ -449,7 +399,7 @@
                 <div class="lg:col-span-4 order-1 lg:order-2">
                     <span class="step-number">04</span>
                     <h4 class="text-2xl font-medium mb-4 italic">Data Flow Diagram</h4>
-                    <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">
+                    <p class="text-zinc-500 text-sm leading-relaxed">
                         Alur data Rubionix mengalir melalui empat subsistem...
                     </p>
                 </div>
@@ -478,7 +428,7 @@
                                 <div class="text-[10px] uppercase tracking-widest text-zinc-400 mb-3">Admin</div>
                                 <div>
                                     <div class="flex gap-3"><span
-                                            class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded font-sans">A-01</span>
+                                            class="text-[10px] bg-zinc-100 px-2 py-1 rounded font-sans">A-01</span>
                                         <p class="text-xs">Login dan mengelola konten game literasi</p>
                                     </div>
                                 </div>
@@ -487,7 +437,7 @@
                                 <div class="text-[10px] uppercase tracking-widest text-zinc-400 mb-3">Guru</div>
                                 <div>
                                     <div class="flex gap-3"><span
-                                            class="text-[10px] bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded font-sans">G-01</span>
+                                            class="text-[10px] bg-zinc-100 px-2 py-1 rounded font-sans">G-01</span>
                                         <p class="text-xs">Login & akses web game</p>
                                     </div>
                                 </div>
@@ -552,7 +502,7 @@
                 <div class="lg:col-span-4">
                     <span class="step-number">08</span>
                     <h4 class="text-2xl font-medium mb-4 italic">Dashboard Admin</h4>
-                    <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">
+                    <p class="text-zinc-500 text-sm leading-relaxed">
                         Admin mendapatkan overview lengkap: jumlah guru, total game aktif, jumlah konten, dan aktivitas
                         harian.
                         Navigasi sidebar memudahkan manajemen setiap fitur secara terpisah dan terstruktur.
@@ -578,14 +528,14 @@
     </section>
 
     <!-- Bab III (Pengujian) — tidak ada mockup di sini, tetap seperti aslinya -->
-    <section class="bg-zinc-50 dark:bg-zinc-900 py-24 px-6 mb-0">
+    <section class="bg-zinc-50 py-24 px-6 mb-0">
         <div class="max-w-7xl mx-auto">
             <div class="mb-16">
                 <h2 class="text-[10px] uppercase tracking-[0.3em] text-zinc-400 mb-4">Bab III · Pengujian</h2>
                 <h3 class="font-display italic text-3xl md:text-4xl">Diuji, Bukan Hanya Dirancang</h3>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-                <div class="bg-white dark:bg-zinc-950 border p-8 rounded-sm">
+                <div class="bg-white border p-8 rounded-sm">
                     <div class="text-[10px] uppercase tracking-widest text-zinc-400 mb-2">Alpha Testing</div>
                     <h4 class="font-display italic text-xl mb-4">Pengujian Internal</h4>
                     <p class="text-sm text-zinc-500 mb-6">Dilakukan oleh Kelompok 24 dengan Black Box Testing. Seluruh 7
@@ -597,7 +547,7 @@
                                 class="bg-zinc-100 px-2 rounded">Pass <i class="fa-solid fa-check" aria-hidden="true"></i></span></div>
                     </div>
                 </div>
-                <div class="bg-white dark:bg-zinc-950 border p-8 rounded-sm">
+                <div class="bg-white border p-8 rounded-sm">
                     <div class="text-[10px] uppercase tracking-widest text-zinc-400 mb-2">Beta Testing</div>
                     <h4 class="font-display italic text-xl mb-4">Pengujian Eksternal</h4>
                     <p class="text-sm text-zinc-500 mb-6">Bersama Yayasan Rubik. Feedback positif; saran pengembangan.
@@ -608,15 +558,15 @@
                 </div>
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-white dark:bg-zinc-950 p-6"><i class="fa-solid fa-thumbs-up text-zinc-300" aria-hidden="true"></i>
+                <div class="bg-white p-6"><i class="fa-solid fa-thumbs-up text-zinc-300" aria-hidden="true"></i>
                     <h5 class="font-medium text-sm mb-2">Yang Berhasil</h5>
                     <p class="text-xs">Alur navigasi sederhana, tampilan menarik.</p>
                 </div>
-                <div class="bg-white dark:bg-zinc-950 p-6"><i class="fa-solid fa-screwdriver-wrench text-zinc-300" aria-hidden="true"></i>
+                <div class="bg-white p-6"><i class="fa-solid fa-screwdriver-wrench text-zinc-300" aria-hidden="true"></i>
                     <h5 class="font-medium text-sm mb-2">Area Pengembangan</h5>
                     <p class="text-xs">Database di semua game, variasi permainan lebih banyak.</p>
                 </div>
-                <div class="bg-white dark:bg-zinc-950 p-6"><i class="fa-solid fa-music text-zinc-300" aria-hidden="true"></i>
+                <div class="bg-white p-6"><i class="fa-solid fa-music text-zinc-300" aria-hidden="true"></i>
                     <h5 class="font-medium text-sm mb-2">Saran Penambahan</h5>
                     <p class="text-xs">Musik latar, gambar realistis, pengacakan soal.</p>
                 </div>
@@ -640,7 +590,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <!-- Foto 1 - dengan lightbox -->
-                <div class="group cursor-pointer rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 transition-all duration-300 hover:shadow-xl"
+                <div class="group cursor-pointer rounded-xl overflow-hidden bg-zinc-100 transition-all duration-300 hover:shadow-xl"
                     onclick="openLightbox('../assets/project/rubionix/wawancara (3).webp', 'Wawancara dengan Kepala Yayasan Rubik')">
                     <div class="aspect-[4/3] overflow-hidden relative">
                         <img src="../assets/project/rubionix/wawancara (3).webp" alt="Wawancara dengan Kepala Yayasan Rubik"
@@ -652,14 +602,14 @@
                         </div>
                     </div>
                     <div class="p-4">
-                        <p class="text-xs font-medium text-zinc-700 dark:text-zinc-300">Wawancara dengan Kepala Yayasan
+                        <p class="text-xs font-medium text-zinc-700">Wawancara dengan Kepala Yayasan
                             Rubik</p>
                         <p class="text-[10px] text-zinc-400 mt-1">Haulia H. · 5 Oktober 2025</p>
                     </div>
                 </div>
 
                 <!-- Foto 2 -->
-                <div class="group cursor-pointer rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 transition-all duration-300 hover:shadow-xl"
+                <div class="group cursor-pointer rounded-xl overflow-hidden bg-zinc-100 transition-all duration-300 hover:shadow-xl"
                     onclick="openLightbox('../assets/project/rubionix/wawancara (2).jpg', 'Wawancara dengan Tim Pengajar & Kurikulum')">
                     <div class="aspect-[4/3] overflow-hidden relative">
                         <img src="../assets/project/rubionix/wawancara (2).jpg" alt="Wawancara dengan Tim Pengajar"
@@ -671,14 +621,14 @@
                         </div>
                     </div>
                     <div class="p-4">
-                        <p class="text-xs font-medium text-zinc-700 dark:text-zinc-300">Wawancara dengan Tim Pengajar &
+                        <p class="text-xs font-medium text-zinc-700">Wawancara dengan Tim Pengajar &
                             Kurikulum</p>
                         <p class="text-[10px] text-zinc-400 mt-1">Nur Azizah & Andini Ika F. · 5 Oktober 2025</p>
                     </div>
                 </div>
 
                 <!-- Foto 3 -->
-                <div class="group cursor-pointer rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 transition-all duration-300 hover:shadow-xl"
+                <div class="group cursor-pointer rounded-xl overflow-hidden bg-zinc-100 transition-all duration-300 hover:shadow-xl"
                     onclick="openLightbox('../assets/project/rubionix/wawancara (1).webp', 'Observasi proses belajar mengajar')">
                     <div class="aspect-[4/3] overflow-hidden relative">
                         <img src="../assets/project/rubionix/wawancara (1).webp" alt="Observasi kelas bersama anak-anak"
@@ -690,7 +640,7 @@
                         </div>
                     </div>
                     <div class="p-4">
-                        <p class="text-xs font-medium text-zinc-700 dark:text-zinc-300">Observasi proses belajar
+                        <p class="text-xs font-medium text-zinc-700">Observasi proses belajar
                             mengajar</p>
                         <p class="text-[10px] text-zinc-400 mt-1">Bersama anak-anak kelas 1 SD · 5 Oktober 2025</p>
                     </div>
@@ -704,20 +654,20 @@
         <!-- Konten kesimpulan dan tim -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
             <div>
-                <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+                <p class="text-zinc-600 text-sm leading-relaxed">
                     Rubionix berhasil dirancang sesuai kebutuhan pengguna. Seluruh fungsi berjalan baik,
                     respons dari Yayasan Rubik sangat positif — kemampuan sistem meningkatkan minat literasi anak.
                 </p>
-                <p class="text-zinc-500 dark:text-zinc-500 text-sm leading-relaxed mt-4">
+                <p class="text-zinc-500 text-sm leading-relaxed mt-4">
                     Dari riset awal hingga tahap pengujian, tim Kelompok 24 belajar bahwa desain yang baik
                     lahir dari pemahaman mendalam terhadap pengguna. Anak-anak kelas 1 SD membutuhkan
                     pendekatan visual yang kuat, interaksi yang sederhana, dan elemen gamifikasi yang memotivasi.
                 </p>
             </div>
             <div class="space-y-6">
-                <div class="border-t border-zinc-100 dark:border-zinc-800 pt-6">
+                <div class="border-t border-zinc-100 pt-6">
                     <h5 class="text-[10px] uppercase tracking-widest text-zinc-400 mb-2">Tim Kelompok 24</h5>
-                    <div class="text-sm text-zinc-500 dark:text-zinc-400">
+                    <div class="text-sm text-zinc-500">
                         <div>Muhamad Ihlal — 0110124049</div>
                         <div>Khuluqul Mahmudah — 0110124052</div>
                         <div>Zelda Hapsoh — 0110124034</div>
@@ -725,9 +675,9 @@
                         <div>Lisa Rahma Fitri — 0110124190</div>
                     </div>
                 </div>
-                <div class="border-t border-zinc-100 dark:border-zinc-800 pt-6">
+                <div class="border-t border-zinc-100 pt-6">
                     <h5 class="text-[10px] uppercase tracking-widest text-zinc-400 mb-2">Dosen Pengampu</h5>
-                    <div class="text-sm text-zinc-500 dark:text-zinc-400">
+                    <div class="text-sm text-zinc-500">
                         <div>Misna Azqia · 2026</div>
                     </div>
                 </div>
@@ -791,18 +741,12 @@
     </script>
 
     <footer
-        class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400 border-t border-zinc-100 dark:border-zinc-800">
+        class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400 border-t border-zinc-100">
         <div><i class="fa-solid fa-copyright mr-1" aria-hidden="true"></i> 2026 / Rubionix — Kelompok 24</div>
         <div class="flex space-x-8 mt-4 md:mt-0"><a class="site-back-button" href="../index.html">Back to Portfolio</a>
         </div>
     </footer>
 
-    <script>
-        const html = document.documentElement;
-        const toggle = document.getElementById('theme-toggle');
-        if (sessionStorage.theme === 'dark' || (!('theme' in sessionStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) html.classList.add('dark');
-        toggle.addEventListener('click', () => { html.classList.toggle('dark'); sessionStorage.theme = html.classList.contains('dark') ? 'dark' : 'light'; });
-    </script>
 </body>
 
 </html>

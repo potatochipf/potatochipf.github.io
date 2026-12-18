@@ -15,13 +15,11 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
     <script>
         tailwind.config = {
-            darkMode: "class",
             theme: {
                 extend: {
                     colors: {
                         primary: "#1a1a1a",
                         "background-light": "#ffffff",
-                        "background-dark": "#121212",
                     },
                     fontFamily: {
                         display: ["Montserrat", "sans-serif"],
@@ -86,9 +84,6 @@
             transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
-        .dark .mobile-panel {
-            background: #121212;
-        }
 
         .mobile-panel.open {
             opacity: 1;
@@ -105,9 +100,6 @@
             letter-spacing: 0.04em;
         }
 
-        .dark .mobile-panel a.mobile-link {
-            color: #e4e4e7;
-        }
 
         .milestone-row {
             transition: all 0.4s ease;
@@ -158,10 +150,6 @@
             background: rgba(254, 249, 195, 0.4);
         }
 
-        .dark .achievement-badge.gold {
-            color: #eab308;
-            background: rgba(113, 63, 18, 0.2);
-        }
 
         /* Skill tag */
         .skill-tag {
@@ -181,42 +169,33 @@
             color: #3f3f46;
         }
 
-        .dark .skill-tag:hover {
-            color: #e4e4e7;
-        }
     </style>
     <link href="../css/site.css" rel="stylesheet" />
 </head>
 
 <body
-    class="bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-100 transition-colors duration-300 font-sans">
+    class="bg-background-light text-zinc-900 transition-colors duration-300 font-sans">
 
     <!-- ── Nav ── -->
     <nav
-        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-800">
+        class="sticky top-0 z-50 bg-background-light/80 backdrop-blur-md border-b border-zinc-100">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="../index.html" class="shrink-0 text-sm font-semibold tracking-wide">MUHAMAD IHLAL</a>
             <div class="hidden md:flex space-x-12 text-[11px] uppercase tracking-[0.2em] font-medium">
-                <a class="hover:text-primary/60 dark:hover:text-white/60 transition-colors"
+                <a class="hover:text-primary/60 transition-colors"
                     href="../index.html">Projects</a>
-                <a class="hover:text-primary/60 dark:hover:text-white/60 transition-colors" href="about.html">About</a>
-                <a class="text-zinc-400 dark:text-zinc-500 cursor-default" href="milestones.html">Milestones</a>
+                <a class="hover:text-primary/60 transition-colors" href="about.html">About</a>
+                <a class="text-zinc-400 cursor-default" href="milestones.html">Milestones</a>
             </div>
             <!-- Right Section -->
             <div class="flex items-center gap-3">
                 <!-- WhatsApp Button with Text -->
                 <a href="https://wa.me/6287891964595?text=Halo%2C%20saya%20tertarik%20dengan%20portofolio%20Anda.%20Boleh%20saya%20bertanya%3F" target="_blank"
-                    class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[10px] uppercase tracking-widest font-medium transition hover:opacity-80">
+                    class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 text-white text-[10px] uppercase tracking-widest font-medium transition hover:opacity-80">
                     Contact Me
                 </a>
                 <div class="flex items-center gap-2">
-                    <button
-                        class="hidden md:flex p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-                        id="theme-toggle">
-                        <i class="fa-solid fa-moon text-[20px] dark:hidden" aria-hidden="true"></i>
-                        <i class="fa-solid fa-sun text-[20px] hidden dark:block" aria-hidden="true"></i>
-                    </button>
-                    <button class="hamburger md:hidden text-zinc-800 dark:text-zinc-200" id="hamburger">
+                    <button class="hamburger md:hidden text-zinc-800" id="hamburger">
                         <span></span><span></span><span></span>
                     </button>
                 </div>
@@ -239,7 +218,7 @@
         <!-- Hero -->
         <header class="max-w-3xl mb-24">
             <h2 class="text-[10px] uppercase tracking-[0.3em] text-zinc-400 mb-6">Journey & Achievements</h2>
-            <h1 class="font-display italic text-4xl md:text-6xl text-zinc-800 dark:text-zinc-100 leading-tight">
+            <h1 class="font-display italic text-4xl md:text-6xl text-zinc-800 leading-tight">
                 A collection of leadership experiences and recognized excellence.
             </h1>
         </header>
@@ -258,7 +237,7 @@
 
                         <!-- Item 1: Creative Labs 1st Winner -->
                         <div class="w-[350px] md:w-[450px] shrink-0 group">
-                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                            <div class="overflow-hidden bg-zinc-100 mb-6 rounded-sm aspect-[16/10]">
                                 <img src="../assets/image/achievement/mufest.jpg" alt="1st Winner Creative Labs"
                                     class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
                             </div>
@@ -268,7 +247,7 @@
                             </div>
                             <h4 class="text-xl font-medium mb-3 group-hover:italic transition-all whitespace-normal">1st
                                 Winner Creative Labs</h4>
-                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                            <p class="text-zinc-500 text-sm leading-relaxed whitespace-normal">
                                 Menjuarai kompetisi Creative Labs oleh Mudeng STT-NF bersama tim AmatPren. Berhasil
                                 mengintegrasikan solusi desain yang berfokus pada pengalaman pengguna yang inklusif.
                             </p>
@@ -276,7 +255,7 @@
 
                         <!-- Item 2: Debate Campus 1st Winner 2025 -->
                         <div class="w-[350px] md:w-[450px] shrink-0 group">
-                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                            <div class="overflow-hidden bg-zinc-100 mb-6 rounded-sm aspect-[16/10]">
                                 <img src="../assets/image/achievement/debat.jpg" alt="1st Winner Debate Campus 2025"
                                     class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
                             </div>
@@ -286,7 +265,7 @@
                             </div>
                             <h4 class="text-xl font-medium mb-3 group-hover:italic transition-all whitespace-normal">1st
                                 Winner Debate Campus</h4>
-                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                            <p class="text-zinc-500 text-sm leading-relaxed whitespace-normal">
                                 Meraih Juara 1 dalam kompetisi debat tingkat kampus yang diselenggarakan oleh BEM
                                 STT-NF. Sebelumnya juga meraih Juara 3 pada tahun 2024.
                             </p>
@@ -294,7 +273,7 @@
 
                         <!-- Item 3: Malaysia Delegate -->
                         <div class="w-[350px] md:w-[450px] shrink-0 group">
-                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                            <div class="overflow-hidden bg-zinc-100 mb-6 rounded-sm aspect-[16/10]">
                                 <img src="../assets/image/achievement/delegate.jpg" alt="Malaysia Delegate"
                                     class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
                             </div>
@@ -304,7 +283,7 @@
                             </div>
                             <h4 class="text-xl font-medium mb-3 group-hover:italic transition-all whitespace-normal">
                                 Malaysia Delegate</h4>
-                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                            <p class="text-zinc-500 text-sm leading-relaxed whitespace-normal">
                                 Terpilih sebagai delegasi fully funded melalui program Sekolah Entrepreneur Tohaga 2024,
                                 mewakili pemuda Indonesia dalam kolaborasi kewirausahaan internasional di Malaysia.
                             </p>
@@ -312,7 +291,7 @@
 
                         <!-- Item 4: Awardee Bersekolah -->
                         <div class="w-[350px] md:w-[450px] shrink-0 group">
-                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                            <div class="overflow-hidden bg-zinc-100 mb-6 rounded-sm aspect-[16/10]">
                                 <img src="../assets/image/achievement/bersekolah.jpg" alt="Awardee Bersekolah"
                                     class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700">
                             </div>
@@ -322,7 +301,7 @@
                             </div>
                             <h4 class="text-xl font-medium mb-3 group-hover:italic transition-all whitespace-normal">
                                 Awardee Bersekolah</h4>
-                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                            <p class="text-zinc-500 text-sm leading-relaxed whitespace-normal">
                                 Terpilih sebagai Awardee Bersekolah Scholarship Program 2024 sebagai bentuk apresiasi
                                 atas dedikasi di bidang pendidikan dan kepemimpinan.
                             </p>
@@ -330,7 +309,7 @@
 
                         <!-- DUPLICATES FOR LOOP -->
                         <div class="w-[350px] md:w-[450px] shrink-0 group">
-                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                            <div class="overflow-hidden bg-zinc-100 mb-6 rounded-sm aspect-[16/10]">
                                 <img src="../assets/image/achievement/mufest.jpg"
                                     class="w-full h-full object-cover transition-all duration-700">
                             </div>
@@ -339,11 +318,11 @@
                                 <span class="achievement-badge"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>November 2025</span>
                             </div>
                             <h4 class="text-xl font-medium mb-3 whitespace-normal">1st Winner Creative Labs</h4>
-                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                            <p class="text-zinc-500 text-sm leading-relaxed whitespace-normal">
                                 Menjuarai kompetisi Creative Labs oleh Mudeng STT-NF bersama tim AmatPren.</p>
                         </div>
                         <div class="w-[350px] md:w-[450px] shrink-0 group">
-                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                            <div class="overflow-hidden bg-zinc-100 mb-6 rounded-sm aspect-[16/10]">
                                 <img src="../assets/image/achievement/debat.jpg"
                                     class="w-full h-full object-cover transition-all duration-700">
                             </div>
@@ -352,11 +331,11 @@
                                 <span class="achievement-badge"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Januari 2025</span>
                             </div>
                             <h4 class="text-xl font-medium mb-3 whitespace-normal">1st Winner Debate Campus</h4>
-                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">Meraih
+                            <p class="text-zinc-500 text-sm leading-relaxed whitespace-normal">Meraih
                                 Juara 1 dalam kompetisi debat tingkat kampus BEM STT-NF.</p>
                         </div>
                         <div class="w-[350px] md:w-[450px] shrink-0 group">
-                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                            <div class="overflow-hidden bg-zinc-100 mb-6 rounded-sm aspect-[16/10]">
                                 <img src="../assets/image/achievement/delegate.jpg"
                                     class="w-full h-full object-cover transition-all duration-700">
                             </div>
@@ -365,11 +344,11 @@
                                 <span class="achievement-badge"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>2024</span>
                             </div>
                             <h4 class="text-xl font-medium mb-3 whitespace-normal">Malaysia Delegate</h4>
-                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                            <p class="text-zinc-500 text-sm leading-relaxed whitespace-normal">
                                 Delegasi fully funded program Entrepreneur Tohaga 2024 di Malaysia.</p>
                         </div>
                         <div class="w-[350px] md:w-[450px] shrink-0 group">
-                            <div class="overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-6 rounded-sm aspect-[16/10]">
+                            <div class="overflow-hidden bg-zinc-100 mb-6 rounded-sm aspect-[16/10]">
                                 <img src="../assets/image/achievement/bersekolah.jpg"
                                     class="w-full h-full object-cover transition-all duration-700">
                             </div>
@@ -378,7 +357,7 @@
                                 <span class="achievement-badge"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>2024</span>
                             </div>
                             <h4 class="text-xl font-medium mb-3 whitespace-normal">Awardee Bersekolah</h4>
-                            <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed whitespace-normal">
+                            <p class="text-zinc-500 text-sm leading-relaxed whitespace-normal">
                                 Terpilih sebagai Awardee dalam program Bersekolah 2024.</p>
                         </div>
 
@@ -407,7 +386,7 @@
                             </div>
                             <span class="achievement-badge mt-2 md:mt-0"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Maret 2026 sampai sekarang</span>
                         </div>
-                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                        <p class="text-zinc-500 text-sm leading-relaxed max-w-2xl">
                             Mendirikan komunitas literasi untuk membangun kebiasaan membaca melalui kampanye digital.
                             Mengembangkan identitas visual lengkap dan strategi media sosial yang menghasilkan 15K views
                             serta 20 anggota dalam 30 hari pertama.
@@ -426,7 +405,7 @@
                             </div>
                             <span class="achievement-badge mt-2 md:mt-0"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Maret 2025 sampai Februari 2026</span>
                         </div>
-                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                        <p class="text-zinc-500 text-sm leading-relaxed max-w-2xl">
                             Merancang konten visual kreatif menggunakan Canva, Adobe Photoshop, CapCut, dan Figma untuk
                             memperkuat branding HIMASI. Berkontribusi pada pertumbuhan followers dan engagement
                             Instagram melalui perencanaan konten yang konsisten.
@@ -444,7 +423,7 @@
                             </div>
                             <span class="achievement-badge mt-2 md:mt-0"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Februari 2026 sampai sekarang</span>
                         </div>
-                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                        <p class="text-zinc-500 text-sm leading-relaxed max-w-2xl">
                             Mendukung tugas administrasi dan operasional berbagai proyek pengabdian masyarakat, serta
                             berkontribusi pada persiapan laporan riset dan pengumpulan data primer melalui survei dan
                             wawancara.
@@ -463,7 +442,7 @@
                             </div>
                             <span class="achievement-badge mt-2 md:mt-0"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Maret 2026 sampai sekarang</span>
                         </div>
-                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                        <p class="text-zinc-500 text-sm leading-relaxed max-w-2xl">
                             Mendesain aset digital informatif termasuk poster acara, infografis, dan pengumuman jurusan.
                             Berperan sebagai talent dan juru bicara untuk konten video promosi dan edukasi di media
                             sosial.
@@ -483,7 +462,7 @@
                             </div>
                             <span class="achievement-badge mt-2 md:mt-0"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Agustus sampai September 2025</span>
                         </div>
-                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                        <p class="text-zinc-500 text-sm leading-relaxed max-w-2xl">
                             Mengelola produksi aset digital dan konten media sosial untuk menjangkau 250+ mahasiswa baru
                             selama orientasi jurusan. Memastikan konsistensi visual di seluruh materi promosi.
                         </p>
@@ -501,7 +480,7 @@
                             </div>
                             <span class="achievement-badge mt-2 md:mt-0"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Januari sampai November 2024</span>
                         </div>
-                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                        <p class="text-zinc-500 text-sm leading-relaxed max-w-2xl">
                             Mengkoordinasikan program keagamaan antar sekolah, termasuk event Ramadan dan peringatan
                             hari besar Islam. Memimpin perencanaan kegiatan rohani yang melibatkan puluhan sekolah dan
                             ratusan peserta.
@@ -521,7 +500,7 @@
                             </div>
                             <span class="achievement-badge mt-2 md:mt-0"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Januari sampai November 2024</span>
                         </div>
-                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed max-w-2xl">
+                        <p class="text-zinc-500 text-sm leading-relaxed max-w-2xl">
                             Mendesain poster dan materi promosi untuk acara OSIS. Mendokumentasikan kegiatan melalui
                             fotografi dan videografi, serta membantu proses video editing.
                         </p>
@@ -605,26 +584,26 @@
                 </div>
 
                 <div
-                    class="grid md:grid-cols-3 gap-px bg-zinc-100 dark:bg-zinc-800 border border-zinc-100 dark:border-zinc-800">
-                    <div class="bg-background-light dark:bg-background-dark p-8">
+                    class="grid md:grid-cols-3 gap-px bg-zinc-100 border border-zinc-100">
+                    <div class="bg-background-light p-8">
                         <span class="achievement-badge mb-4"><i class="fa-solid fa-mountain" aria-hidden="true"></i>Survival & Resilience</span>
                         <h5 class="font-display italic text-xl mb-3">20-Day Survival Camp, Bali</h5>
-                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">Menjalani camp survival
+                        <p class="text-zinc-500 text-sm leading-relaxed">Menjalani camp survival
                             selama 20 hari di Bali tanpa uang, membangun ketangguhan, adaptabilitas, dan keterampilan
                             kerja tim yang kuat.</p>
                     </div>
-                    <div class="bg-background-light dark:bg-background-dark p-8">
+                    <div class="bg-background-light p-8">
                         <span class="achievement-badge mb-4"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Scholarship</span>
                         <h5 class="font-display italic text-xl mb-3">Sekolah Entrepreneur Tohaga 2024</h5>
-                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">Awardee beasiswa yang
+                        <p class="text-zinc-500 text-sm leading-relaxed">Awardee beasiswa yang
                             berfokus pada kepemimpinan pemuda, kewirausahaan, dan pemberdayaan komunitas di tingkat
                             nasional.</p>
                     </div>
-                    <div class="bg-background-light dark:bg-background-dark p-8">
+                    <div class="bg-background-light p-8">
                         <span class="achievement-badge mb-4"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>Academic</span>
                         <h5 class="font-display italic text-xl mb-3">GPA 3.90</h5>
                         <span class="achievement-badge mb-3">Information Systems</span>
-                        <p class="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">Mempertahankan GPA 3.90 di
+                        <p class="text-zinc-500 text-sm leading-relaxed">Mempertahankan GPA 3.90 di
                             STT Terpadu Nurul Fikri sejak September 2024, sembari aktif berorganisasi dan menjalankan
                             proyek kreatif.</p>
                     </div>
@@ -636,22 +615,22 @@
 
     <!-- ── Footer ── -->
     <footer id="contact"
-        class="max-w-7xl mx-auto px-6 py-12 border-t border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
+        class="max-w-7xl mx-auto px-6 py-12 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
         <div class="mb-4 md:mb-0"><i class="fa-solid fa-copyright mr-1" aria-hidden="true"></i> 2026 / Muhamad Ihlal</div>
         <div class="flex space-x-8">
-            <a class="inline-flex items-center gap-2 normal-case hover:text-primary dark:hover:text-zinc-100 transition-colors"
+            <a class="inline-flex items-center gap-2 normal-case hover:text-primary transition-colors"
                 href="https://instagram.com/potatochipf" aria-label="Instagram: potatochipf">
                 <i class="fa-brands fa-instagram" aria-hidden="true"></i>potatochipf
             </a>
-            <a class="inline-flex items-center gap-2 normal-case hover:text-primary dark:hover:text-zinc-100 transition-colors"
+            <a class="inline-flex items-center gap-2 normal-case hover:text-primary transition-colors"
                 href="https://linkedin.com/in/muhamadihlal" aria-label="LinkedIn: muhamadihlal">
                 <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>muhamadihlal
             </a>
-            <a class="inline-flex items-center gap-2 normal-case hover:text-primary dark:hover:text-zinc-100 transition-colors"
+            <a class="inline-flex items-center gap-2 normal-case hover:text-primary transition-colors"
                 href="https://pinterest.com/potatohipf" aria-label="Pinterest: potatohipf">
                 <i class="fa-brands fa-pinterest-p" aria-hidden="true"></i>potatohipf
             </a>
-            <a class="inline-flex items-center gap-2 normal-case hover:text-primary dark:hover:text-zinc-100 transition-colors"
+            <a class="inline-flex items-center gap-2 normal-case hover:text-primary transition-colors"
                 href="https://tiktok.com/@potatochipfaja" aria-label="TikTok: potatochipfaja">
                 <i class="fa-brands fa-tiktok" aria-hidden="true"></i>potatochipfaja
             </a>
@@ -660,20 +639,8 @@
 
     <script>
         (function () {
-            const html = document.documentElement;
             const hamburger = document.getElementById('hamburger');
             const panel = document.getElementById('mobilePanel');
-            const toggleDesk = document.getElementById('theme-toggle');
-
-            if (sessionStorage.theme === 'dark' || (!('theme' in sessionStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                html.classList.add('dark');
-            }
-
-            function toggleDark() {
-                html.classList.toggle('dark');
-                sessionStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-            }
-            toggleDesk.addEventListener('click', toggleDark);
 
             hamburger.addEventListener('click', () => {
                 const isOpen = panel.classList.toggle('open');

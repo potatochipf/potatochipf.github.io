@@ -15,13 +15,11 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
     <script>
         tailwind.config = {
-            darkMode: "class",
             theme: {
                 extend: {
                     colors: {
                         primary: "#1a1a1a",
                         "background-light": "#ffffff",
-                        "background-dark": "#121212",
                         "suara-red": "#000000",
                         "suara-orange": "#FF6D00",
                         "suara-yellow": "#FFB300",
@@ -86,9 +84,6 @@
             flex-shrink: 0;
         }
 
-        .dark .step-number-bisnis {
-            background: #27272a;
-        }
 
         /* Feature card */
         .feature-card {
@@ -125,9 +120,6 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         }
 
-        .dark .mockup-frame {
-            background: #1f1f22;
-        }
 
         .mockup-header {
             background: #e4e4e7;
@@ -137,9 +129,6 @@
             gap: 8px;
         }
 
-        .dark .mockup-header {
-            background: #2a2a2e;
-        }
 
         .mockup-dot {
             width: 10px;
@@ -157,9 +146,6 @@
             justify-content: center;
         }
 
-        .dark .embed-container {
-            background: #0a0a0a;
-        }
 
         .embed-placeholder {
             text-align: center;
@@ -262,9 +248,6 @@
             transition: all 0.3s;
         }
 
-        .dark .stat-card {
-            background: #1f1f22;
-        }
 
         .stat-card:hover {
             transform: translateY(-4px);
@@ -308,9 +291,6 @@
             background: #f4f4f5;
         }
 
-        .dark .persona-card {
-            background: #1f1f22;
-        }
 
         /* Platform badge */
         .platform-badge {
@@ -328,23 +308,16 @@
 </head>
 
 <body
-    class="bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-100 transition-colors duration-300 font-sans">
+    class="bg-background-light text-zinc-900 transition-colors duration-300 font-sans">
 
     <!-- Navigation -->
     <nav
-        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-800">
+        class="sticky top-0 z-50 bg-background-light/80 backdrop-blur-md border-b border-zinc-100">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="../index.html" class="site-back-button shrink-0 flex items-center gap-2">
                 <i class="fa-solid fa-arrow-left text-sm" aria-hidden="true"></i>
                 <span class="text-[10px] uppercase tracking-[0.2em] font-bold">Back to Projects</span>
             </a>
-            <div class="flex items-center gap-4">
-                <button class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-                    id="theme-toggle">
-                    <i class="fa-solid fa-moon text-[20px] dark:hidden" aria-hidden="true"></i>
-                    <i class="fa-solid fa-sun text-[20px] hidden dark:block" aria-hidden="true"></i>
-                </button>
-            </div>
         </div>
     </nav>
 
@@ -361,7 +334,7 @@
                         <span class="role-badge"><i class="fa-solid fa-pen-ruler text-sm" aria-hidden="true"></i> UI/UX
                             Prototype</span>
                     </div>
-                    <h1 class="font-display italic text-5xl md:text-7xl text-zinc-800 dark:text-zinc-100">
+                    <h1 class="font-display italic text-5xl md:text-7xl text-zinc-800">
                         Suara Kita
                     </h1>
                     <p class="text-lg text-zinc-500 mt-4 max-w-xl">Platform donasi online untuk berbagai campaign sosial
@@ -376,12 +349,12 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
                 <div class="lg:col-span-2">
-                    <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-base">
-                        <strong class="text-zinc-800 dark:text-zinc-200">Suara Kita</strong> adalah web aplikasi donasi
+                    <p class="text-zinc-600 leading-relaxed text-base">
+                        <strong class="text-zinc-800">Suara Kita</strong> adalah web aplikasi donasi
                         yang menghubungkan
                         para donatur dengan campaign sosial yang membutuhkan bantuan.
                     </p>
-                    <p class="text-zinc-500 dark:text-zinc-500 text-sm mt-3">
+                    <p class="text-zinc-500 text-sm mt-3">
                         <strong class="font-semibold">Project Mata Kuliah Desain Grafis</strong> — Fokus pada
                         perancangan UI/UX,
                         design system, dan alur bisnis donasi. Belum diimplementasikan ke kode (prototype only).
@@ -538,7 +511,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Color Palette -->
-                <div class="p-6 border border-zinc-200 dark:border-zinc-700 rounded-2xl">
+                <div class="p-6 border border-zinc-200 rounded-2xl">
                     <h3 class="font-semibold mb-4 flex items-center gap-2">
                         <span class="text-lg"></span> Color Palette
                     </h3>
@@ -546,15 +519,15 @@
                         <div>
                             <div class="color-swatch"
                                 style="background: #FFFFFF; border-radius: 16px; border: 1px solid #e0e0e0;"></div>
-                            <p class="text-[10px] mt-2 text-zinc-600 dark:text-zinc-400">White<br>#FFFFFF</p>
+                            <p class="text-[10px] mt-2 text-zinc-600">White<br>#FFFFFF</p>
                         </div>
                         <div>
                             <div class="color-swatch" style="background: #007BFF; border-radius: 16px;"></div>
-                            <p class="text-[10px] mt-2 text-zinc-600 dark:text-zinc-400">Vibrant Blue<br>#007BFF</p>
+                            <p class="text-[10px] mt-2 text-zinc-600">Vibrant Blue<br>#007BFF</p>
                         </div>
                         <div>
                             <div class="color-swatch" style="background: #FFF57E; border-radius: 16px;"></div>
-                            <p class="text-[10px] mt-2 text-zinc-600 dark:text-zinc-400">Sunny Yellow<br>#FFF57E</p>
+                            <p class="text-[10px] mt-2 text-zinc-600">Sunny Yellow<br>#FFF57E</p>
                         </div>
                     </div>
                     <p class="text-xs text-zinc-500 mt-5">Warna putih sebagai base, biru untuk aksen CTA, kuning untuk
@@ -562,16 +535,16 @@
                 </div>
 
                 <!-- Typography - Full Montserrat -->
-                <div class="p-6 border border-zinc-200 dark:border-zinc-700 rounded-2xl">
+                <div class="p-6 border border-zinc-200 rounded-2xl">
                     <h3 class="font-semibold mb-4 flex items-center gap-2">
                         <span class="text-lg"></span> Typography
                     </h3>
                     <div class="space-y-4">
-                        <div class="pb-3 border-b border-zinc-100 dark:border-zinc-800">
+                        <div class="pb-3 border-b border-zinc-100">
                             <p class="text-2xl font-bold" style="font-family: 'Montserrat', sans-serif;">Montserrat Bold</p>
                             <p class="text-[9px] text-zinc-400 mt-1">Untuk heading utama & judul</p>
                         </div>
-                        <div class="pb-3 border-b border-zinc-100 dark:border-zinc-800">
+                        <div class="pb-3 border-b border-zinc-100">
                             <p class="text-xl font-semibold" style="font-family: 'Montserrat', sans-serif;">Montserrat SemiBold
                             </p>
                             <p class="text-[9px] text-zinc-400 mt-1">Untuk subheading & navigasi</p>
@@ -620,7 +593,7 @@
 
     <!-- Footer -->
     <footer
-        class="max-w-7xl mx-auto px-6 py-12 border-t border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
+        class="max-w-7xl mx-auto px-6 py-12 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
         <div class="mb-4 md:mb-0"><i class="fa-solid fa-copyright mr-1" aria-hidden="true"></i> 2026 · Muhamad Ihlal · UI/UX Designer · Suara Kita Donation Platform</div>
         <div class="flex space-x-8">
             <a class="hover:text-suara-red transition-colors" href="#">Mobile Prototype</a>
@@ -649,7 +622,7 @@
             if (!container) return;
 
             container.innerHTML = screenshots.map((item, idx) => `
-                <div class="cursor-pointer rounded-xl overflow-hidden border border-zinc-100 dark:border-zinc-800 hover:border-suara-red transition-all hover:scale-105" data-index="${idx}">
+                <div class="cursor-pointer rounded-xl overflow-hidden border border-zinc-100 hover:border-suara-red transition-all hover:scale-105" data-index="${idx}">
                     <img src="${item.src}" alt="${item.caption}" class="w-full h-auto" onerror="this.src='https://placehold.co/300x500/000000/white?text=${item.caption}'">
                     <div class="p-2 text-center text-[9px] text-zinc-500">${item.caption}</div>
                 </div>
@@ -696,20 +669,6 @@
             });
         });
 
-        // Theme toggle
-        (function () {
-            const html = document.documentElement;
-            const toggleBtn = document.getElementById('theme-toggle');
-            if (sessionStorage.theme === 'dark' || (!('theme' in sessionStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                html.classList.add('dark');
-            }
-            if (toggleBtn) {
-                toggleBtn.addEventListener('click', () => {
-                    html.classList.toggle('dark');
-                    sessionStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-                });
-            }
-        })();
     </script>
 </body>
 

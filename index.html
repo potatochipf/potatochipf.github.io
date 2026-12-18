@@ -19,11 +19,11 @@
 </head>
 
 <body
-    class="bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-100 transition-colors duration-300 font-sans">
+    class="bg-background-light text-zinc-900 transition-colors duration-300 font-sans">
 
     <!-- Navigation -->
     <nav
-        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-800">
+        class="sticky top-0 z-50 bg-background-light/80 backdrop-blur-md border-b border-zinc-100">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="index.html" class="text-sm font-semibold tracking-wide hover:opacity-70 transition">
                 MUHAMAD IHLAL
@@ -40,20 +40,12 @@
             <div class="flex items-center gap-3">
                 <!-- WhatsApp Button with Text -->
                 <a href="https://wa.me/6287891964595?text=Halo%2C%20saya%20tertarik%20dengan%20portofolio%20Anda.%20Boleh%20saya%20bertanya%3F" target="_blank"
-                    class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-[10px] uppercase tracking-widest font-medium transition hover:opacity-80">
+                    class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 text-white text-[10px] uppercase tracking-widest font-medium transition hover:opacity-80">
                     Contact Me
                 </a>
 
-                <!-- Dark Mode Toggle -->
-                <button
-                    class="hidden md:flex p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-                    id="theme-toggle">
-                    <i class="fa-solid fa-moon text-[20px] dark:hidden" aria-hidden="true"></i>
-                    <i class="fa-solid fa-sun text-[20px] hidden dark:block" aria-hidden="true"></i>
-                </button>
-
                 <!-- Hamburger Mobile -->
-                <button class="hamburger md:hidden text-zinc-800 dark:text-zinc-200" id="hamburger">
+                <button class="hamburger md:hidden text-zinc-800" id="hamburger">
                     <span></span><span></span><span></span>
                 </button>
             </div>
@@ -75,13 +67,6 @@
             Contact Me
         </a>
 
-        <div class="flex items-center gap-3 mt-4">
-            <button id="theme-toggle-mobile" class="p-2 rounded-full bg-zinc-100 dark:bg-zinc-800">
-                <i class="fa-solid fa-moon text-[18px] dark:hidden" aria-hidden="true"></i>
-                <i class="fa-solid fa-sun text-[18px] hidden dark:block" aria-hidden="true"></i>
-            </button>
-            <span class="text-[10px] uppercase tracking-wider text-zinc-500">Dark mode</span>
-        </div>
     </div>
 
     <!-- Main Content -->
@@ -90,13 +75,13 @@
         <!-- Hero Section -->
         <div class="max-w-3xl mx-auto text-center mb-20">
             <h1
-                class="font-display text-4xl md:text-6xl lg:text-7xl text-zinc-800 dark:text-zinc-100 mb-6 min-h-[120px] flex items-center justify-center">
+                class="font-display text-4xl md:text-6xl lg:text-7xl text-zinc-800 mb-6 min-h-[120px] flex items-center justify-center">
                 <span id="dynamic-text">Muhamad Ihlal</span>
             </h1>
             <div class="flex justify-center mb-5">
-                <div class="w-12 h-px bg-zinc-400 dark:bg-zinc-500"></div>
+                <div class="w-12 h-px bg-zinc-400"></div>
             </div>
-            <p class="text-[11px] tracking-[0.3em] text-zinc-500 dark:text-zinc-400 uppercase max-w-xl mx-auto">
+            <p class="text-[11px] tracking-[0.3em] text-zinc-500 uppercase max-w-xl mx-auto">
                 Designing digital experiences that feel intuitive, look striking, and leave a lasting impression.
             </p>
         </div>
@@ -198,24 +183,24 @@
 
     <!-- Footer -->
     <footer id="contact"
-        class="max-w-7xl mx-auto px-6 py-12 border-t border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
+        class="max-w-7xl mx-auto px-6 py-12 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
         <div class="mb-4 md:mb-0"><i class="fa-solid fa-copyright mr-1" aria-hidden="true"></i> 2026 / Muhamad Ihlal</div>
         <div class="flex space-x-8">
-            <a class="inline-flex items-center gap-2 normal-case hover:text-primary dark:hover:text-zinc-100 transition-colors"
+            <a class="inline-flex items-center gap-2 normal-case hover:text-primary transition-colors"
                 href="https://instagram.com/potatochipf" aria-label="Instagram: potatochipf">
-                <i class="fa-brands fa-instagram" aria-hidden="true"></i>potatochipf
+                <i class="fa-brands fa-square-instagram" aria-hidden="true"></i>potatochipf
             </a>
-            <a class="inline-flex items-center gap-2 normal-case hover:text-primary dark:hover:text-zinc-100 transition-colors"
+            <a class="inline-flex items-center gap-2 normal-case hover:text-primary transition-colors"
                 href="https://linkedin.com/in/muhamadihlal" aria-label="LinkedIn: muhamadihlal">
-                <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>muhamadihlal
+                <i class="fa-brands fa-linkedin" aria-hidden="true"></i>muhamadihlal
             </a>
-            <a class="inline-flex items-center gap-2 normal-case hover:text-primary dark:hover:text-zinc-100 transition-colors"
+            <a class="inline-flex items-center gap-2 normal-case hover:text-primary transition-colors"
                 href="https://pinterest.com/potatohipf" aria-label="Pinterest: potatohipf">
-                <i class="fa-brands fa-pinterest-p" aria-hidden="true"></i>potatohipf
+                <i class="fa-brands fa-square-pinterest" aria-hidden="true"></i>potatohipf
             </a>
-            <a class="inline-flex items-center gap-2 normal-case hover:text-primary dark:hover:text-zinc-100 transition-colors"
+            <a class="inline-flex items-center gap-2 normal-case hover:text-primary transition-colors"
                 href="https://tiktok.com/@potatochipfaja" aria-label="TikTok: potatochipfaja">
-                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>potatochipfaja
+                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>potatochipfaja    
             </a>
         </div>
     </footer>

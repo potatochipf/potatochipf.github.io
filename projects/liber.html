@@ -15,13 +15,11 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
     <script>
         tailwind.config = {
-            darkMode: "class",
             theme: {
                 extend: {
                     colors: {
                         primary: "#1a1a1a",
                         "background-light": "#ffffff",
-                        "background-dark": "#121212",
                         "liber-purple": "#000000",
                         "liber-pink": "#FF6584",
                         "liber-cream": "#FFF8E7",
@@ -85,9 +83,6 @@
             flex-shrink: 0;
         }
 
-        .dark .step-number {
-            background: #27272a;
-        }
 
         /* Feature card */
         .feature-card {
@@ -124,9 +119,6 @@
             box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
         }
 
-        .dark .mockup-frame {
-            background: #1f1f22;
-        }
 
         .mockup-header {
             background: #e4e4e7;
@@ -136,9 +128,6 @@
             gap: 8px;
         }
 
-        .dark .mockup-header {
-            background: #2a2a2e;
-        }
 
         .mockup-dot {
             width: 10px;
@@ -163,9 +152,6 @@
             background: #f9f9f9;
         }
 
-        .dark .screenshot-item {
-            background: #1a1a1a;
-        }
 
         .screenshot-item:hover {
             transform: translateY(-6px);
@@ -285,9 +271,6 @@
             transition: all 0.3s;
         }
 
-        .dark .stat-card {
-            background: #1f1f22;
-        }
 
         .stat-card:hover {
             transform: translateY(-4px);
@@ -297,23 +280,16 @@
 </head>
 
 <body
-    class="bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-100 transition-colors duration-300 font-sans">
+    class="bg-background-light text-zinc-900 transition-colors duration-300 font-sans">
 
     <!-- Navigation -->
     <nav
-        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-800">
+        class="sticky top-0 z-50 bg-background-light/80 backdrop-blur-md border-b border-zinc-100">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="../index.html" class="site-back-button shrink-0 flex items-center gap-2">
                 <i class="fa-solid fa-arrow-left text-sm" aria-hidden="true"></i>
                 <span class="text-[10px] uppercase tracking-[0.2em] font-bold">Back to Projects</span>
             </a>
-            <div class="flex items-center gap-4">
-                <button class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-                    id="theme-toggle">
-                    <i class="fa-solid fa-moon text-[20px] dark:hidden" aria-hidden="true"></i>
-                    <i class="fa-solid fa-sun text-[20px] hidden dark:block" aria-hidden="true"></i>
-                </button>
-            </div>
         </div>
     </nav>
 
@@ -329,7 +305,7 @@
                             UI/UX</span>
                         <span class="role-badge"><i class="fa-solid fa-paintbrush text-sm" aria-hidden="true"></i> UI/UX Designer</span>
                     </div>
-                    <h1 class="font-display italic text-5xl md:text-7xl text-zinc-800 dark:text-zinc-100">
+                    <h1 class="font-display italic text-5xl md:text-7xl text-zinc-800">
                         LIBER
                     </h1>
                     <p class="text-lg text-zinc-500 mt-4 max-w-xl">Aplikasi baca buku digital & komunitas penulis</p>
@@ -343,8 +319,8 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
                 <div class="lg:col-span-2">
-                    <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-base">
-                        <strong class="text-zinc-800 dark:text-zinc-200">LIBER</strong> adalah
+                    <p class="text-zinc-600 leading-relaxed text-base">
+                        <strong class="text-zinc-800">LIBER</strong> adalah
                         aplikasi mobile yang memungkinkan pengguna membaca buku digital, menulis cerita sendiri,
                         dan terhubung dengan komunitas pembaca & penulis. Terinspirasi dari Wattpad, namun dengan
                         pendekatan UI/UX yang lebih modern dan personal.
@@ -373,7 +349,7 @@
                 <div>
                     <p class="text-[10px] uppercase tracking-[0.35em] text-liber-purple mb-2">Problem Statement</p>
                     <h2 class="font-display italic text-3xl md:text-4xl mb-4">Mengapa LIBER?</h2>
-                    <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                    <p class="text-zinc-600 leading-relaxed">
                         Banyak aplikasi baca buku yang tersedia, namun sebagian besar memiliki antarmuka yang rumit,
                         rekomendasi yang kurang personal, dan minimnya fitur komunitas. <strong
                             class="font-semibold">Pembaca muda</strong>
@@ -453,7 +429,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <!-- Color Palette -->
-                <div class="p-6 border border-zinc-100 dark:border-zinc-800 rounded-2xl">
+                <div class="p-6 border border-zinc-100 rounded-2xl">
                     <h3 class="font-semibold mb-4">Color Palette</h3>
                     <div class="flex flex-wrap gap-5">
                         <div>
@@ -479,7 +455,7 @@
                 </div>
 
                 <!-- Typography -->
-                <div class="p-6 border border-zinc-100 dark:border-zinc-800 rounded-2xl">
+                <div class="p-6 border border-zinc-100 rounded-2xl">
                     <h3 class="font-semibold mb-4">Typography</h3>
                     <div class="space-y-4">
                         <div>
@@ -558,7 +534,7 @@
                     <div class="mockup-dot"></div>
                     <div class="text-[10px] text-zinc-400 ml-3">Figma Prototype · LIBER App</div>
                 </div>
-                <div class="p-4 bg-black/5 dark:bg-white/5">
+                <div class="p-4 bg-black/5">
                     <iframe style="border: 1px solid rgba(0,0,0,0.1); width: 100%; height: 600px; border-radius: 16px;"
                         src="https://www.figma.com/proto/9v0T65HNJJ7F346LqBomM8/KELOMPOK-7-UIUX?node-id=1461-9976&p=f&t=Q5uyJP2IWzBtqut2-1&scaling=scale-down&content-scaling=fixed&page-id=287%3A21&starting-point-node-id=1215%3A7117&embed_host=share"
                         allowfullscreen>
@@ -585,7 +561,7 @@
 
     <!-- Footer -->
     <footer
-        class="max-w-7xl mx-auto px-6 py-12 border-t border-zinc-100 dark:border-zinc-800 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
+        class="max-w-7xl mx-auto px-6 py-12 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
         <div class="mb-4 md:mb-0"><i class="fa-solid fa-copyright mr-1" aria-hidden="true"></i> 2026 · Muhamad Ihlal · UI/UX Designer · LIBER App</div>
         <div class="flex space-x-8">
             <a class="hover:text-liber-purple transition-colors" href="#">Figma Prototype</a>
@@ -673,21 +649,6 @@
             });
         });
 
-        // Theme toggle
-        (function () {
-            const html = document.documentElement;
-            const toggleBtn = document.getElementById('theme-toggle');
-
-            if (sessionStorage.theme === 'dark' || (!('theme' in sessionStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                html.classList.add('dark');
-            }
-            if (toggleBtn) {
-                toggleBtn.addEventListener('click', () => {
-                    html.classList.toggle('dark');
-                    sessionStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-                });
-            }
-        })();
     </script>
 </body>
 

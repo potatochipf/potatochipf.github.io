@@ -28,9 +28,6 @@
     transition: all 0.4s ease;
 }
 
-.dark .project-card {
-    background: #1f1f22;
-}
 
 .project-card img {
     width: 100%;
@@ -138,9 +135,6 @@
     transition: all 0.4s ease;
 }
 
-.dark .mobile-panel {
-    background: #121212;
-}
 
 .mobile-panel.open {
     opacity: 1;
@@ -156,9 +150,6 @@
     text-decoration: none;
 }
 
-.dark .mobile-panel a.mobile-link {
-    color: #e5e5e5;
-}
 
 .mobile-panel a.mobile-link:hover {
     opacity: 0.6;

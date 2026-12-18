@@ -15,13 +15,11 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
     <script>
         tailwind.config = {
-            darkMode: "class",
             theme: {
                 extend: {
                     colors: {
                         primary: "#1a1a1a",
                         "background-light": "#ffffff",
-                        "background-dark": "#121212",
                     },
                     fontFamily: {
                         display: ["Montserrat", "sans-serif"],
@@ -49,10 +47,6 @@
             color: #1a1a1a;
         }
 
-        .dark .role-badge {
-            border-color: rgba(255, 255, 255, 0.2);
-            color: #e5e5e5;
-        }
 
         .role-badge:hover {
             border-color: #1a1a1a;
@@ -60,11 +54,6 @@
             color: white;
         }
 
-        .dark .role-badge:hover {
-            border-color: #e5e5e5;
-            background: #e5e5e5;
-            color: #1a1a1a;
-        }
 
         /* Logo showcase */
         .logo-wrapper {
@@ -75,10 +64,6 @@
             border: 1px solid #e5e5e5;
         }
 
-        .dark .logo-wrapper {
-            background: #1a1a1a;
-            border-color: #2a2a2a;
-        }
 
         .logo-box {
             display: inline-block;
@@ -88,9 +73,6 @@
             box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.15);
         }
 
-        .dark .logo-box {
-            background: #e5e5e5;
-        }
 
         /* Instagram grid */
         .ig-grid {
@@ -109,19 +91,12 @@
             border: 1px solid rgba(0, 0, 0, 0.1);
         }
 
-        .dark .ig-item {
-            background: #27272a;
-            border-color: rgba(255, 255, 255, 0.1);
-        }
 
         .ig-item:hover {
             transform: translateY(-4px);
             border-color: #1a1a1a;
         }
 
-        .dark .ig-item:hover {
-            border-color: #e5e5e5;
-        }
 
         .ig-item img {
             width: 100%;
@@ -145,19 +120,12 @@
             background: #f9f9f9;
         }
 
-        .dark .poster-item {
-            background: #1a1a1a;
-            border-color: rgba(255, 255, 255, 0.1);
-        }
 
         .poster-item:hover {
             transform: translateY(-4px);
             border-color: #1a1a1a;
         }
 
-        .dark .poster-item:hover {
-            border-color: #e5e5e5;
-        }
 
         .poster-item img {
             width: 100%;
@@ -252,9 +220,6 @@
             text-align: center;
         }
 
-        .dark .stat-card {
-            background: #1f1f22;
-        }
 
         /* Embed container */
         .embed-container {
@@ -265,10 +230,6 @@
             border: 1px solid #e5e5e5;
         }
 
-        .dark .embed-container {
-            background: #1f1f22;
-            border-color: #2a2a2a;
-        }
 
         .embed-header {
             background: #e4e4e7;
@@ -279,10 +240,6 @@
             border-bottom: 1px solid #d4d4d8;
         }
 
-        .dark .embed-header {
-            background: #2a2a2e;
-            border-bottom-color: #3a3a3c;
-        }
 
         .embed-dot {
             width: 10px;
@@ -296,9 +253,6 @@
             background: #ffffff;
         }
 
-        .dark .embed-content {
-            background: #0a0a0a;
-        }
 
         iframe {
             width: 100%;
@@ -310,23 +264,16 @@
 </head>
 
 <body
-    class="bg-background-light dark:bg-background-dark text-zinc-900 dark:text-zinc-100 transition-colors duration-300 font-sans">
+    class="bg-background-light text-zinc-900 transition-colors duration-300 font-sans">
 
     <!-- Navigation -->
     <nav
-        class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-zinc-100 dark:border-zinc-800">
+        class="sticky top-0 z-50 bg-background-light/80 backdrop-blur-md border-b border-zinc-100">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="../index.html" class="site-back-button shrink-0 flex items-center gap-2">
                 <i class="fa-solid fa-arrow-left text-sm" aria-hidden="true"></i>
                 <span class="text-[10px] uppercase tracking-[0.2em] font-bold">Back to Projects</span>
             </a>
-            <div class="flex items-center gap-4">
-                <button class="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-                    id="theme-toggle">
-                    <i class="fa-solid fa-moon text-[20px] dark:hidden" aria-hidden="true"></i>
-                    <i class="fa-solid fa-sun text-[20px] hidden dark:block" aria-hidden="true"></i>
-                </button>
-            </div>
         </div>
     </nav>
 
@@ -341,7 +288,7 @@
                         <span class="role-badge"><i class="fa-solid fa-palette mr-1" aria-hidden="true"></i>Mata Kuliah Komunikasi Visual</span>
                         <span class="role-badge"><i class="fa-solid fa-wand-magic-sparkles mr-1" aria-hidden="true"></i>Rebranding</span>
                     </div>
-                    <h1 class="font-display italic text-5xl md:text-7xl text-zinc-800 dark:text-zinc-100">
+                    <h1 class="font-display italic text-5xl md:text-7xl text-zinc-800">
                         Elsha Corndog
                     </h1>
                     <p class="text-lg text-zinc-500 mt-4 max-w-xl">Rebranding Logo & Visual Identity</p>
@@ -354,8 +301,8 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
                 <div class="lg:col-span-2">
-                    <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed text-base">
-                        Project <strong class="text-zinc-800 dark:text-zinc-200">Elsha Corndog</strong> adalah tugas
+                    <p class="text-zinc-600 leading-relaxed text-base">
+                        Project <strong class="text-zinc-800">Elsha Corndog</strong> adalah tugas
                         mata kuliah
                         Presentasi Komunikasi Visual. Kami melakukan <strong class="font-semibold">redesign
                             logo</strong> dan
@@ -403,7 +350,7 @@
         <!-- ========== GRAPHIC STANDARD MANUAL (EMBED) ========== -->
         <div class="mb-20 fade-up d3">
             <div class="text-center mb-10">
-                <div class="inline-flex items-center gap-2 bg-black/5 dark:bg-white/10 px-4 py-1.5 rounded-full mb-3">
+                <div class="inline-flex items-center gap-2 bg-black/5 px-4 py-1.5 rounded-full mb-3">
                     <i class="fa-solid fa-book text-sm" aria-hidden="true"></i>
                     <span class="text-[10px] uppercase tracking-wider text-zinc-500">Graphic Standard Manual</span>
                 </div>
@@ -423,9 +370,9 @@
                     <iframe
                         src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7394103300612120576?collapsed=1"
                         height="627" width="504" frameborder="0" allowfullscreen="" title="Posting tersemat"></iframe>
-                    <div class="text-center py-4 px-4 w-full bg-zinc-50 dark:bg-zinc-900/50">
+                    <div class="text-center py-4 px-4 w-full bg-zinc-50">
                         <p class="text-[11px] text-zinc-500"><i class="fa-solid fa-file-lines mr-1" aria-hidden="true"></i>Jika tidak bisa melihat,
-                            <a href="#" target="_blank" class="text-black dark:text-white hover:underline">klik di
+                            <a href="#" target="_blank" class="text-black hover:underline">klik di
                                 sini</a> untuk melihat GSM
                         </p>
                     </div>
@@ -435,7 +382,7 @@
         <!-- ========== MENU BOOK (EMBED DARI CANVA) - UKURAN KECIL ========== -->
         <div class="mb-20 fade-up d4">
             <div class="text-center mb-8">
-                <div class="inline-flex items-center gap-2 bg-black/5 dark:bg-white/10 px-4 py-1.5 rounded-full mb-3">
+                <div class="inline-flex items-center gap-2 bg-black/5 px-4 py-1.5 rounded-full mb-3">
                     <i class="fa-solid fa-book-open text-sm" aria-hidden="true"></i>
                     <span class="text-[10px] uppercase tracking-wider text-zinc-500">Menu Book</span>
                 </div>
@@ -455,7 +402,7 @@
                 <div class="text-center mt-3">
                     <a href="https://www.canva.com/design/DAG3hZ7u_QM/sN7zlLNbXfTCu4MjHVviSQ/view?utm_content=DAG3hZ7u_QM&utm_campaign=designshare&utm_medium=embeds&utm_source=link"
                         target="_blank" rel="noopener"
-                        class="text-[9px] text-zinc-500 hover:text-black dark:hover:text-white transition">
+                        class="text-[9px] text-zinc-500 hover:text-black transition">
                         <i class="fa-solid fa-file-lines mr-1" aria-hidden="true"></i>MENU TERBARU CORN ELSHA · by Khuluqul Mahmudah
                     </a>
                 </div>
@@ -465,7 +412,7 @@
         <!-- ========== INSTAGRAM FEED ========== -->
         <div class="mb-20 fade-up d4">
             <div class="text-center mb-10">
-                <div class="inline-flex items-center gap-2 bg-black/5 dark:bg-white/10 px-4 py-1.5 rounded-full mb-3">
+                <div class="inline-flex items-center gap-2 bg-black/5 px-4 py-1.5 rounded-full mb-3">
                     <i class="fa-solid fa-mobile-screen text-sm" aria-hidden="true"></i>
                     <span class="text-[10px] uppercase tracking-wider text-zinc-500">Instagram Feed</span>
                 </div>
@@ -480,14 +427,14 @@
 
         <!-- Footer -->
         <footer
-            class="max-w-7xl mx-auto px-6 py-12 border-t border-black/10 dark:border-white/10 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
+            class="max-w-7xl mx-auto px-6 py-12 border-t border-black/10 flex flex-col md:flex-row justify-between items-center text-[10px] uppercase tracking-widest text-zinc-400">
             <div class="mb-4 md:mb-0"><i class="fa-solid fa-copyright mr-1" aria-hidden="true"></i> 2026 · Muhamad Ihlal · Rebranding Elsha Corndog</div>
             <div class="flex space-x-8">
-                <a class="inline-flex items-center gap-2 normal-case hover:text-black dark:hover:text-white transition-colors"
+                <a class="inline-flex items-center gap-2 normal-case hover:text-black transition-colors"
                     href="https://linkedin.com/in/muhamadihlal" target="_blank" aria-label="LinkedIn: muhamadihlal">
                     <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>muhamadihlal
                 </a>
-                <a class="inline-flex items-center gap-2 normal-case hover:text-black dark:hover:text-white transition-colors"
+                <a class="inline-flex items-center gap-2 normal-case hover:text-black transition-colors"
                     href="https://instagram.com/potatochipf" aria-label="Instagram: potatochipf">
                     <i class="fa-brands fa-instagram" aria-hidden="true"></i>potatochipf
                 </a>
@@ -577,20 +524,6 @@
                 });
             });
 
-            // Theme toggle
-            (function () {
-                const html = document.documentElement;
-                const toggleBtn = document.getElementById('theme-toggle');
-                if (sessionStorage.theme === 'dark' || (!('theme' in sessionStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                    html.classList.add('dark');
-                }
-                if (toggleBtn) {
-                    toggleBtn.addEventListener('click', () => {
-                        html.classList.toggle('dark');
-                        sessionStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-                    });
-                }
-            })();
         </script>
 </body>
 

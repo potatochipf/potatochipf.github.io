@@ -26,15 +26,7 @@ button:not([class]) {
     transform: translateX(-2px);
 }
 
-.dark .site-back-button {
-    border-color: #3f3f46;
-    background: #27272a;
-    color: #f4f4f5;
-}
 
-.dark .site-back-button:hover {
-    background: #3f3f46;
-}
 
 .mobile-panel-back {
     position: absolute;
@@ -53,11 +45,6 @@ button:not([class]) {
     cursor: pointer;
 }
 
-.dark .mobile-panel-back {
-    border-color: #3f3f46;
-    background: #27272a;
-    color: #f4f4f5;
-}
 
 .mobile-panel-back:focus-visible,
 .site-back-button:focus-visible,

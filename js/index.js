@@ -1,22 +1,5 @@
-const html = document.documentElement;
 const hamburger = document.getElementById("hamburger");
 const panel = document.getElementById("mobilePanel");
-const toggleDesk = document.getElementById("theme-toggle");
-const toggleMobile = document.getElementById("theme-toggle-mobile");
-
-if (
-    sessionStorage.theme === "dark" ||
-    (!("theme" in sessionStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)
-) {
-    html.classList.add("dark");
-}
-function toggleDark() {
-    html.classList.toggle("dark");
-    sessionStorage.theme = html.classList.contains("dark") ? "dark" : "light";
-}
-
-if (toggleDesk) toggleDesk.addEventListener("click", toggleDark);
-if (toggleMobile) toggleMobile.addEventListener("click", toggleDark);
 
 function closeMobile() {
     if (hamburger) hamburger.classList.remove("open");
