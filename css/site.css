@@ -184,11 +184,6 @@ body * {
     align-items: center;
 }
 
-.site-footer-email {
-    font-size: 0;
-    text-decoration: none;
-}
-
 .site-footer-socials {
     display: flex;
     flex-wrap: wrap;
