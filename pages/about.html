@@ -323,8 +323,7 @@
     <link href="../css/site.css" rel="stylesheet" />
 </head>
 
-<body
-    class="bg-background-light text-zinc-900 transition-colors duration-300 font-sans">
+<body class="min-h-screen flex flex-col bg-background-light text-zinc-900 transition-colors duration-300 font-sans">
 
     <!-- Navigation -->
     <nav
@@ -369,7 +368,7 @@
     </div>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 pb-16 sm:pb-24">
+    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12 pb-16 sm:pb-24">
 
 
         <!-- Bento Grid - Responsif di semua ukuran -->
@@ -385,7 +384,9 @@
 
             <!-- Bio Card -->
             <div class="bento-card bio-card fade-up delay-3">
-                <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-3 sm:mb-5">Tentang Saya</p>
+                <h1 class="portfolio-hero-title text-3xl leading-tight text-zinc-900 mb-3 sm:mb-5 sm:text-4xl">
+                    Tentang Saya
+                </h1>
                 <p class="text-zinc-600 text-xs sm:text-sm leading-relaxed">
                     Mahasiswa Sistem Informasi yang percaya desain yang baik lahir dari riset, bukan sekadar estetika.
                     Saya menghubungkan logika teknis dengan pengalaman
@@ -413,6 +414,24 @@
                     <span class="skill-tag text-[10px] sm:text-[11px]">Copywriting</span>
                 </div>
             </div>
+
+            <!-- CraftedByPotato Service Card -->
+            <section class="bento-card fade-up delay-4" aria-labelledby="crafted-by-potato-title">
+                <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-3">Layanan Kreatif</p>
+                <h2 id="crafted-by-potato-title" class="font-display text-xl sm:text-2xl text-zinc-800 mb-2">
+                    CraftedByPotato
+                </h2>
+                <p class="text-zinc-600 text-xs sm:text-sm leading-relaxed mb-5">
+                    Jasa pembuatan scrapbook digital. Lihat layanan dan kabar terbaru di Instagram.
+                </p>
+                <a class="inline-flex items-center gap-2 text-sm text-zinc-800 hover:text-primary transition-colors"
+                    href="https://www.instagram.com/craftedbypotato" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    Kunjungi Instagram
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
+                </a>
+            </section>
+
             <!-- Spotify Embed Card -->
                     <iframe data-testid="embed-iframe" style="border-radius:12px"
                         src="https://open.spotify.com/embed/track/1fDFHXcykq4iw8Gg7s5hG9?utm_source=generator&theme=0"

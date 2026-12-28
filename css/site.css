@@ -1,3 +1,16 @@
+@font-face {
+    font-family: "Morela";
+    src: url("../font/morela.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+.portfolio-hero-title {
+    font-family: "Morela", serif;
+    font-weight: 400;
+}
+
 button[class],
 button:not([class]) {
     border-radius: 9999px;

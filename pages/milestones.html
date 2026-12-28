@@ -71,7 +71,7 @@
 
     <main class="mx-auto max-w-7xl px-6 pb-20 pt-12 sm:pb-24 sm:pt-20">
         <header class="mb-16 max-w-4xl sm:mb-20">
-            <h1 class="font-display text-4xl font-medium leading-[1.14] tracking-tight text-zinc-900 sm:text-5xl lg:text-7xl">
+            <h1 class="portfolio-hero-title text-4xl leading-[1.14] tracking-tight text-zinc-900 sm:text-5xl lg:text-7xl">
                 Perjalanan yang membentuk saya.
             </h1>
             <p class="mt-6 max-w-2xl text-base leading-7 text-zinc-500 sm:mt-8 sm:text-lg sm:leading-8">
@@ -102,8 +102,14 @@
                     tabindex="0">
                     <article class="achievement-card group">
                         <div class="mb-5 aspect-[16/10] overflow-hidden bg-zinc-100">
-                            <img src="../assets/image/achievement/mufest.jpg" alt="Momen Creative Labs bersama tim AmatPren"
-                                class="h-full w-full object-cover" loading="lazy" decoding="async">
+                            <picture class="block h-full w-full">
+                                <source type="image/webp"
+                                    srcset="../assets/image/achievement/optimized/mufest-480.webp 480w, ../assets/image/achievement/optimized/mufest-960.webp 960w"
+                                    sizes="(min-width: 1024px) 30rem, (min-width: 640px) 42vw, 86vw">
+                                <img src="../assets/image/achievement/mufest.jpg" alt="Momen Creative Labs bersama tim AmatPren"
+                                    class="h-full w-full object-cover" width="960" height="600" loading="eager"
+                                    fetchpriority="high" decoding="async">
+                            </picture>
                         </div>
                         <div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-zinc-500">
                             <span class="text-zinc-900">Juara 1</span><span aria-hidden="true">/</span><span>November 2025</span>
@@ -118,8 +124,14 @@
 
                     <article class="achievement-card group">
                         <div class="mb-5 aspect-[16/10] overflow-hidden bg-zinc-100">
-                            <img src="../assets/image/achievement/debat.jpg" alt="Kompetisi Debate Campus"
-                                class="h-full w-full object-cover" loading="lazy" decoding="async">
+                            <picture class="block h-full w-full">
+                                <source type="image/webp"
+                                    srcset="../assets/image/achievement/optimized/debat-480.webp 480w, ../assets/image/achievement/optimized/debat-960.webp 960w"
+                                    sizes="(min-width: 1024px) 30rem, (min-width: 640px) 42vw, 86vw">
+                                <img src="../assets/image/achievement/debat.jpg" alt="Kompetisi Debate Campus"
+                                    class="h-full w-full object-cover" width="960" height="600" loading="eager"
+                                    fetchpriority="low" decoding="async">
+                            </picture>
                         </div>
                         <div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-zinc-500">
                             <span class="text-zinc-900">Juara 1</span><span aria-hidden="true">/</span><span>Januari 2025</span>
@@ -134,8 +146,14 @@
 
                     <article class="achievement-card group">
                         <div class="mb-5 aspect-[16/10] overflow-hidden bg-zinc-100">
-                            <img src="../assets/image/achievement/delegate.jpg" alt="Pengalaman sebagai delegasi di Malaysia"
-                                class="h-full w-full object-cover" loading="lazy" decoding="async">
+                            <picture class="block h-full w-full">
+                                <source type="image/webp"
+                                    srcset="../assets/image/achievement/optimized/delegate-480.webp 480w, ../assets/image/achievement/optimized/delegate-960.webp 960w"
+                                    sizes="(min-width: 1024px) 30rem, (min-width: 640px) 42vw, 86vw">
+                                <img src="../assets/image/achievement/delegate.jpg" alt="Pengalaman sebagai delegasi di Malaysia"
+                                    class="h-full w-full object-cover" width="960" height="600" loading="eager"
+                                    fetchpriority="low" decoding="async">
+                            </picture>
                         </div>
                         <div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-zinc-500">
                             <span class="text-zinc-900">Delegasi</span><span aria-hidden="true">/</span><span>2024</span>
@@ -150,8 +168,14 @@
 
                     <article class="achievement-card group">
                         <div class="mb-5 aspect-[16/10] overflow-hidden bg-zinc-100">
-                            <img src="../assets/image/achievement/bersekolah.jpg" alt="Dokumentasi Awardee Bersekolah"
-                                class="h-full w-full object-cover" loading="lazy" decoding="async">
+                            <picture class="block h-full w-full">
+                                <source type="image/webp"
+                                    srcset="../assets/image/achievement/optimized/bersekolah-480.webp 480w, ../assets/image/achievement/optimized/bersekolah-960.webp 960w"
+                                    sizes="(min-width: 1024px) 30rem, (min-width: 640px) 42vw, 86vw">
+                                <img src="../assets/image/achievement/bersekolah.jpg" alt="Dokumentasi Awardee Bersekolah"
+                                    class="h-full w-full object-cover" width="960" height="600" loading="eager"
+                                    fetchpriority="low" decoding="async">
+                            </picture>
                         </div>
                         <div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-zinc-500">
                             <span class="text-zinc-900">Awardee</span><span aria-hidden="true">/</span><span>2024</span>
