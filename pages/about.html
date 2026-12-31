@@ -30,297 +30,8 @@
             },
         };
     </script>
-    <style>
-        /* Hamburger Menu */
-        .hamburger {
-            width: 38px;
-            height: 38px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            gap: 5px;
-            cursor: pointer;
-            z-index: 60;
-            background: none;
-            border: none;
-            padding: 0;
-        }
-
-        .hamburger span {
-            display: block;
-            width: 24px;
-            height: 2px;
-            background: currentColor;
-            border-radius: 2px;
-            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
-        }
-
-        .hamburger.open span:nth-child(1) {
-            transform: translateY(7px) rotate(45deg);
-        }
-
-        .hamburger.open span:nth-child(2) {
-            opacity: 0;
-        }
-
-        .hamburger.open span:nth-child(3) {
-            transform: translateY(-7px) rotate(-45deg);
-        }
-
-        .mobile-panel {
-            position: fixed;
-            inset: 0;
-            z-index: 50;
-            background: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 2rem;
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(-6px);
-            transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-        }
-
-
-        .mobile-panel.open {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0);
-        }
-
-        .mobile-panel a.mobile-link {
-            font-size: 1.5rem;
-            font-family: "Montserrat", sans-serif;
-            font-style: italic;
-            color: #18181b;
-            text-decoration: none;
-            letter-spacing: 0.04em;
-        }
-
-
-        /* Bento Grid Styles - Responsive Grid */
-        .bento {
-            display: grid;
-            gap: 20px;
-        }
-
-        /* Default: Mobile (1 kolom) */
-        .bento {
-            grid-template-columns: 1fr;
-        }
-
-        /* Tablet (2 kolom) */
-        @media (min-width: 768px) {
-            .bento {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        /* Laptop (3 kolom) */
-        @media (min-width: 1024px) {
-            .bento {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        /* Desktop besar (4 kolom) */
-        @media (min-width: 1280px) {
-            .bento {
-                grid-template-columns: repeat(4, 1fr);
-            }
-        }
-
-        /* Card Styles */
-        .bento-card {
-            background: transparent;
-            border: 1px solid rgba(0, 0, 0, 0.15);
-            transition: all 0.3s ease;
-            overflow: hidden;
-            padding: 24px;
-        }
-
-
-        .bento-card:hover {
-            border-color: rgba(0, 0, 0, 0.4);
-        }
-
-
-        /* Span classes untuk layout yang lebih variatif */
-        .span-2 {
-            grid-column: span 1;
-        }
-
-        @media (min-width: 768px) {
-            .span-2 {
-                grid-column: span 2;
-            }
-        }
-
-        /* Photo Card khusus */
-        .photo-card {
-            padding: 0;
-            position: relative;
-            min-height: 320px;
-        }
-
-        @media (min-width: 768px) {
-            .photo-card {
-                min-height: 380px;
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .photo-card {
-                min-height: 420px;
-            }
-        }
-
-        .photo-card img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center 20%;
-            transition: transform 0.6s ease;
-            min-height: 320px;
-        }
-
-        @media (min-width: 768px) {
-            .photo-card img {
-                min-height: 380px;
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .photo-card img {
-                min-height: 420px;
-            }
-        }
-
-        .photo-card:hover img {
-            transform: scale(1.02);
-        }
-
-        .photo-overlay {
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            padding: 20px;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
-        }
-
-        /* Skill tags */
-        .skill-tag {
-            display: inline-flex;
-            padding: 6px 14px;
-            border-radius: 100px;
-            border: 1px solid rgba(0, 0, 0, 0.2);
-            font-size: 11px;
-            font-weight: 500;
-            letter-spacing: 0.03em;
-            color: #1a1a1a;
-            transition: all 0.25s ease;
-            background: transparent;
-        }
-
-
-        .skill-tag:hover {
-            border-color: #1a1a1a;
-            background: #1a1a1a;
-            color: white;
-        }
-
-
-        /* Download arrow animation */
-        @keyframes bounce {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-6px);
-            }
-        }
-
-        .bounce-arrow {
-            animation: bounce 2s ease-in-out infinite;
-            display: inline-block;
-        }
-
-        /* Fade animations */
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(24px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-up {
-            animation: fadeUp 0.6s ease both;
-        }
-
-        .delay-1 {
-            animation-delay: 0.05s;
-        }
-
-        .delay-2 {
-            animation-delay: 0.15s;
-        }
-
-        .delay-3 {
-            animation-delay: 0.25s;
-        }
-
-        .delay-4 {
-            animation-delay: 0.35s;
-        }
-
-        /* CV Card */
-        .cv-card {
-            cursor: pointer;
-            display: flex;
-            flex-direction: row;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .cv-card>div:first-child {
-            flex: 1;
-        }
-
-        /* Desktop besar span layout */
-        @media (min-width: 1024px) {
-            .photo-card {
-                grid-row: span 2;
-                grid-column: span 1;
-            }
-
-            .bio-card {
-                grid-column: span 1;
-            }
-
-            .skills-card {
-                grid-column: span 2;
-            }
-
-            .cv-card {
-                grid-column: span 1;
-            }
-        }
-    </style>
     <link href="../css/site.css" rel="stylesheet" />
+    <link href="../css/about.css" rel="stylesheet" />
 </head>
 
 <body class="min-h-screen flex flex-col bg-background-light text-zinc-900 transition-colors duration-300 font-sans">
@@ -376,25 +87,29 @@
 
             <!-- Photo Card -->
             <div class="bento-card photo-card fade-up delay-1">
-                <img src="../assets/image/profil/profil.JPG" alt="Muhamad Ihlal Portrait" />
-                <div class="photo-overlay">
-                    <p class="font-display italic text-white text-lg sm:text-xl tracking-wide">Muhamad Ihlal</p>
-                </div>
+                <picture>
+                    <source type="image/webp"
+                        srcset="../assets/image/profil/optimized/profil-480.webp 480w, ../assets/image/profil/optimized/profil-960.webp 960w"
+                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw">
+                    <img src="../assets/image/profil/optimized/profil-960.jpg"
+                        alt="Potret Muhamad Ihlal" width="960" height="640"
+                        loading="eager" fetchpriority="high" decoding="async" />
+                </picture>
             </div>
 
             <!-- Bio Card -->
             <div class="bento-card bio-card fade-up delay-3">
-                <h1 class="portfolio-hero-title text-3xl leading-tight text-zinc-900 mb-3 sm:mb-5 sm:text-4xl">
-                    Tentang Saya
+                <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-2">Tentang Saya</p>
+                <h1 class="portfolio-hero-title text-3xl leading-tight text-zinc-900 mb-3 sm:mb-4 sm:text-4xl">
+                    Muhamad Ihlal
                 </h1>
                 <p class="text-zinc-600 text-xs sm:text-sm leading-relaxed">
-                    Mahasiswa Sistem Informasi yang percaya desain yang baik lahir dari riset, bukan sekadar estetika.
-                    Saya menghubungkan logika teknis dengan pengalaman
-                    pengguna — dan membuktikannya lewat komunitas nyata.
+                    Mahasiswa Sistem Informasi yang berfokus pada UI/UX Design dan pengembangan produk digital berbasis riset.
+                    Saya menjembatani kebutuhan pengguna dengan solusi teknis yang terstruktur, fungsional, dan berdampak.
                 </p>
                 <p class="text-zinc-500 text-xs sm:text-sm leading-relaxed mt-3">
                     Founder <strong class="text-zinc-700 font-medium">KataBuku Community</strong> ·
-                    Awardee Sekolah Entrepreneur Tohaga · Delegasi Malaysia 2024.
+                    Awardee Sekolah Entrepreneur Tohaga · Delegasi Indonesia di Malaysia 2024.
                 </p>
             </div>
 
@@ -440,21 +155,22 @@
                         loading="lazy"></iframe>
 
             <!-- CV Download Card -->
-            <div class="bento-card cv-card fade-up delay-4" onclick="downloadCV()">
+            <section class="bento-card cv-card fade-up delay-4" aria-labelledby="cv-card-title">
                 <div>
                     <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-2 sm:mb-3">Resume / CV</p>
-                    <p
-                        class="font-display text-lg sm:text-xl lg:text-2xl text-zinc-800 leading-snug">
-                        Download
-                        My<br>Curriculum Vitae</p>
+                    <h2 id="cv-card-title" class="font-display text-xl sm:text-2xl text-zinc-800 leading-snug mb-2">
+                        Curriculum Vitae
+                    </h2>
+                    <p class="text-zinc-500 text-xs sm:text-sm leading-relaxed">
+                        Ringkasan pengalaman, pendidikan, dan proyek terbaru dalam format PDF (2026).
+                    </p>
                 </div>
-                <div class="mt-0 sm:mt-6 text-right sm:text-left">
-                    <div class="bounce-arrow mb-1 sm:mb-2">
-                        <i class="fa-solid fa-arrow-down text-zinc-800 text-2xl sm:text-3xl" aria-hidden="true"></i>
-                    </div>
-                    <p class="text-[9px] uppercase tracking-widest text-zinc-400">PDF · 2026</p>
-                </div>
-            </div>
+                <a href="../assets/upload/Muhamad_Ihlal_CV.pdf" download="Muhamad_Ihlal_CV.pdf"
+                    class="cv-download-btn">
+                    <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
+                    <span>Unduh CV</span>
+                </a>
+            </section>
 
         </div>
     </main>
@@ -528,13 +244,6 @@
                 if (hamburger) hamburger.classList.remove('open');
             };
         })();
-
-        function downloadCV() {
-            const link = document.createElement('a');
-            link.href = '../assets/upload/Muhamad_Ihlal_CV.pdf';
-            link.download = 'Muhamad_Ihlal_CV.pdf';
-            link.click();
-        }
     </script>
 </body>
 
