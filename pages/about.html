@@ -85,16 +85,136 @@
         <!-- Bento Grid - Responsif di semua ukuran -->
         <div class="bento">
 
-            <!-- Photo Card -->
-            <div class="bento-card photo-card fade-up delay-1">
-                <picture>
-                    <source type="image/webp"
-                        srcset="../assets/image/profil/optimized/profil-480.webp 480w, ../assets/image/profil/optimized/profil-960.webp 960w"
-                        sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw">
-                    <img src="../assets/image/profil/optimized/profil-960.jpg"
-                        alt="Potret Muhamad Ihlal" width="960" height="640"
-                        loading="eager" fetchpriority="high" decoding="async" />
-                </picture>
+            <!-- Photo ID Card -->
+            <div class="photo-card fade-up delay-1" id="idCardStage">
+                <div class="id-card-rig">
+                    <div class="id-lanyard-strap" aria-hidden="true">
+                        <svg class="id-lanyard-svg" viewBox="0 0 96 130" preserveAspectRatio="none">
+                            <defs>
+                                <linearGradient id="lanyardLeftGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#18181b" />
+                                    <stop offset="100%" stop-color="#27272a" />
+                                </linearGradient>
+                                <linearGradient id="lanyardRightGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#27272a" />
+                                    <stop offset="55%" stop-color="#18181b" />
+                                    <stop offset="100%" stop-color="#27272a" />
+                                </linearGradient>
+                                <radialGradient id="rivetGrad" cx="35%" cy="35%" r="65%">
+                                    <stop offset="0%" stop-color="#f4f4f5" />
+                                    <stop offset="55%" stop-color="#a1a1aa" />
+                                    <stop offset="100%" stop-color="#52525b" />
+                                </radialGradient>
+                            </defs>
+                            <path d="M10,0 C15,44 27,76 41,102 L55,102 C44,72 34,40 29,0 Z" fill="url(#lanyardLeftGrad)" />
+                            <path d="M67,0 C62,40 52,72 41,102 L55,102 C69,76 81,44 86,0 Z" fill="url(#lanyardRightGrad)" />
+                            <rect x="35" y="92" width="26" height="36" rx="6" fill="#27272a" stroke="#3f3f46" stroke-width="1" />
+                            <line x1="39" y1="101" x2="57" y2="101" stroke="#52525b" stroke-width="1" stroke-dasharray="2 2" />
+                            <circle cx="48" cy="115" r="4.5" fill="url(#rivetGrad)" />
+                        </svg>
+                    </div>
+                    <div class="id-lanyard-clip" aria-hidden="true">
+                        <span class="id-lanyard-ring"></span>
+                        <span class="id-lanyard-hook"></span>
+                    </div>
+                    <div class="id-card-assembly" tabindex="0" aria-pressed="false"
+                        aria-label="ID card Muhamad Ihlal, klik untuk melihat kontak singkat">
+                        <div class="id-card-flipper">
+                            <div class="id-card-front">
+                                <div class="id-card-glare" aria-hidden="true"></div>
+                                <div class="id-card-slot" aria-hidden="true"></div>
+                                <div class="id-card-photo">
+                                    <picture>
+                                        <source type="image/webp"
+                                            srcset="../assets/image/profil/optimized/profil-480.webp 480w, ../assets/image/profil/optimized/profil-960.webp 960w"
+                                            sizes="208px">
+                                        <img src="../assets/image/profil/optimized/profil-960.jpg"
+                                            alt="Potret Muhamad Ihlal" width="960" height="640"
+                                            loading="eager" fetchpriority="high" decoding="async" />
+                                    </picture>
+                                </div>
+                                <div class="id-card-body">
+                                    <p class="portfolio-hero-title id-card-name">Muhamad Ihlal</p>
+                                    <div class="id-card-divider" aria-hidden="true"></div>
+                                    <span class="id-card-role">UIUX Designer</span>
+                                </div>
+                            </div>
+                            <div class="id-card-back">
+                                <div class="id-card-glare" aria-hidden="true"></div>
+                                <div class="id-card-slot" aria-hidden="true"></div>
+                                <div class="id-back-header">
+                                    <p class="id-back-kicker">Quick Connect</p>
+                                    <p class="portfolio-hero-title id-back-title">Muhamad Ihlal</p>
+                                </div>
+                                <div class="id-back-contacts">
+                                    <a class="id-back-link" href="mailto:ihlalkuliah@gmail.com">
+                                        <i class="fa-regular fa-envelope text-xs shrink-0" aria-hidden="true"></i>
+                                        <span>ihlalkuliah@gmail.com</span>
+                                    </a>
+                                    <a class="id-back-link" href="https://linkedin.com/in/muhamadihlal" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class="fa-brands fa-linkedin-in text-xs shrink-0" aria-hidden="true"></i>
+                                        <span>Muhamad Ihlal</span>
+                                    </a>
+                                    <a class="id-back-link" href="https://instagram.com/potatochipf" target="_blank"
+                                        rel="noopener noreferrer">
+                                        <i class="fa-brands fa-instagram text-xs shrink-0" aria-hidden="true"></i>
+                                        <span>Potatochipf</span>
+                                    </a>
+                                    <a class="id-back-link"
+                                        href="https://wa.me/6287891964595?text=Halo%2C%20saya%20tertarik%20dengan%20portofolio%20Anda.%20Boleh%20saya%20bertanya%3F"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <i class="fa-brands fa-whatsapp text-xs shrink-0" aria-hidden="true"></i>
+                                        <span>+62 878 9196 4595</span>
+                                    </a>
+                                </div>
+                                <div class="id-back-barcode">
+                                    <svg class="id-barcode-svg" viewBox="0 0 180 30" preserveAspectRatio="none"
+                                        aria-hidden="true">
+                                        <rect x="0" y="0" width="3" height="30" fill="#18181b" />
+                                        <rect x="5" y="0" width="1.5" height="30" fill="#18181b" />
+                                        <rect x="9" y="0" width="4" height="30" fill="#18181b" />
+                                        <rect x="16" y="0" width="2" height="30" fill="#18181b" />
+                                        <rect x="20" y="0" width="1.5" height="30" fill="#18181b" />
+                                        <rect x="24" y="0" width="5" height="30" fill="#18181b" />
+                                        <rect x="32" y="0" width="2" height="30" fill="#18181b" />
+                                        <rect x="36" y="0" width="3" height="30" fill="#18181b" />
+                                        <rect x="42" y="0" width="1.5" height="30" fill="#18181b" />
+                                        <rect x="46" y="0" width="4" height="30" fill="#18181b" />
+                                        <rect x="53" y="0" width="2" height="30" fill="#18181b" />
+                                        <rect x="58" y="0" width="1.5" height="30" fill="#18181b" />
+                                        <rect x="62" y="0" width="4.5" height="30" fill="#18181b" />
+                                        <rect x="69" y="0" width="2" height="30" fill="#18181b" />
+                                        <rect x="74" y="0" width="3" height="30" fill="#18181b" />
+                                        <rect x="80" y="0" width="1.5" height="30" fill="#18181b" />
+                                        <rect x="84" y="0" width="5" height="30" fill="#18181b" />
+                                        <rect x="92" y="0" width="2" height="30" fill="#18181b" />
+                                        <rect x="96" y="0" width="1.5" height="30" fill="#18181b" />
+                                        <rect x="100" y="0" width="4" height="30" fill="#18181b" />
+                                        <rect x="107" y="0" width="2.5" height="30" fill="#18181b" />
+                                        <rect x="112" y="0" width="1.5" height="30" fill="#18181b" />
+                                        <rect x="116" y="0" width="4.5" height="30" fill="#18181b" />
+                                        <rect x="123" y="0" width="2" height="30" fill="#18181b" />
+                                        <rect x="128" y="0" width="3" height="30" fill="#18181b" />
+                                        <rect x="134" y="0" width="1.5" height="30" fill="#18181b" />
+                                        <rect x="138" y="0" width="4" height="30" fill="#18181b" />
+                                        <rect x="145" y="0" width="2" height="30" fill="#18181b" />
+                                        <rect x="149" y="0" width="5" height="30" fill="#18181b" />
+                                        <rect x="157" y="0" width="1.5" height="30" fill="#18181b" />
+                                        <rect x="161" y="0" width="3" height="30" fill="#18181b" />
+                                        <rect x="167" y="0" width="2" height="30" fill="#18181b" />
+                                        <rect x="172" y="0" width="4" height="30" fill="#18181b" />
+                                        <rect x="178" y="0" width="2" height="30" fill="#18181b" />
+                                    </svg>
+                                    <div class="id-barcode-caption">
+                                        <span>UIUX Designer</span>
+                                        <span>2026</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Bio Card -->
@@ -106,10 +226,6 @@
                 <p class="text-zinc-600 text-xs sm:text-sm leading-relaxed">
                     Mahasiswa Sistem Informasi yang berfokus pada UI/UX Design dan pengembangan produk digital berbasis riset.
                     Saya menjembatani kebutuhan pengguna dengan solusi teknis yang terstruktur, fungsional, dan berdampak.
-                </p>
-                <p class="text-zinc-500 text-xs sm:text-sm leading-relaxed mt-3">
-                    Founder <strong class="text-zinc-700 font-medium">KataBuku Community</strong> ·
-                    Awardee Sekolah Entrepreneur Tohaga · Delegasi Indonesia di Malaysia 2024.
                 </p>
             </div>
 
@@ -131,34 +247,28 @@
             </div>
 
             <!-- CraftedByPotato Service Card -->
-            <section class="bento-card fade-up delay-4" aria-labelledby="crafted-by-potato-title">
-                <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-3">Layanan Kreatif</p>
-                <h2 id="crafted-by-potato-title" class="font-display text-xl sm:text-2xl text-zinc-800 mb-2">
-                    CraftedByPotato
-                </h2>
-                <p class="text-zinc-600 text-xs sm:text-sm leading-relaxed mb-5">
-                    Jasa pembuatan scrapbook digital. Lihat layanan dan kabar terbaru di Instagram.
-                </p>
-                <a class="inline-flex items-center gap-2 text-sm text-zinc-800 hover:text-primary transition-colors"
+            <section class="bento-card action-card fade-up delay-4" aria-labelledby="crafted-by-potato-title">
+                <div>
+                    <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-3">Layanan Kreatif</p>
+                    <h2 id="crafted-by-potato-title" class="portfolio-hero-title text-2xl sm:text-3xl text-zinc-800 mb-2">
+                        CraftedByPotato
+                    </h2>
+                    <p class="text-zinc-600 text-xs sm:text-sm leading-relaxed">
+                        Jasa pembuatan scrapbook digital. Lihat layanan dan kabar terbaru di Instagram.
+                    </p>
+                </div>
+                <a class="card-action-btn"
                     href="https://www.instagram.com/craftedbypotato" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-                    Kunjungi Instagram
-                    <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
+                    <i class="fa-brands fa-instagram text-xs" aria-hidden="true"></i>
+                    <span>Kunjungi Instagram</span>
                 </a>
             </section>
-
-            <!-- Spotify Embed Card -->
-                    <iframe data-testid="embed-iframe" style="border-radius:12px"
-                        src="https://open.spotify.com/embed/track/1fDFHXcykq4iw8Gg7s5hG9?utm_source=generator&theme=0"
-                        width="100%" height="152" frameBorder="0" allowfullscreen=""
-                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                        loading="lazy"></iframe>
 
             <!-- CV Download Card -->
             <section class="bento-card cv-card fade-up delay-4" aria-labelledby="cv-card-title">
                 <div>
                     <p class="text-[10px] uppercase tracking-widest text-zinc-400 mb-2 sm:mb-3">Resume / CV</p>
-                    <h2 id="cv-card-title" class="font-display text-xl sm:text-2xl text-zinc-800 leading-snug mb-2">
+                    <h2 id="cv-card-title" class="portfolio-hero-title text-2xl sm:text-3xl text-zinc-800 leading-snug mb-2">
                         Curriculum Vitae
                     </h2>
                     <p class="text-zinc-500 text-xs sm:text-sm leading-relaxed">
@@ -173,6 +283,180 @@
             </section>
 
         </div>
+
+        <!-- Favorite Music Section -->
+        <section class="music-section fade-up delay-4" aria-labelledby="music-section-title">
+            <header class="music-section-header">
+                <p class="text-[10px] uppercase tracking-widest text-zinc-400">On Repeat</p>
+                <h2 id="music-section-title" class="portfolio-hero-title text-3xl sm:text-4xl text-zinc-900">
+                    Lagu Favorit
+                </h2>
+            </header>
+
+            <div class="music-cards-grid">
+                <!-- Card 1: About You -->
+                <div class="song-card-wrap">
+                    <div class="song-card" tabindex="0" aria-pressed="false"
+                        aria-label="Kartu lagu About You oleh The 1975, klik untuk membalik">
+                        <div class="song-card-inner">
+                            <div class="song-card-front">
+                                <div class="song-card-bg"
+                                    style="background-image: url('https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e021f44db452a68e229650a302c');">
+                                </div>
+                                <div class="song-card-front-content">
+                                    <div class="song-main-row">
+                                        <img class="song-cover-thumb"
+                                            src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e021f44db452a68e229650a302c"
+                                            alt="Cover album About You - The 1975" width="68" height="68" loading="lazy" decoding="async" />
+                                        <div class="song-text-group">
+                                            <p class="song-kicker">On Repeat</p>
+                                            <h3 class="song-name">About You</h3>
+                                            <p class="song-artist">The 1975</p>
+                                        </div>
+                                    </div>
+                                    <div class="song-card-actions">
+                                        <a class="song-open-pill"
+                                            href="https://open.spotify.com/track/1fDFHXcykq4iw8Gg7s5hG9"
+                                            target="_blank" rel="noopener noreferrer">
+                                            <span>Open Song</span>
+                                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="song-card-back">
+                                <img class="song-card-back-art"
+                                    src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e021f44db452a68e229650a302c"
+                                    alt="Artwork About You - The 1975" loading="lazy" decoding="async" />
+                                <div class="song-card-back-content">
+                                    <div>
+                                        <h3 class="song-name">About You</h3>
+                                        <p class="song-artist">The 1975 · Being Funny in a Foreign Language</p>
+                                        <p class="song-note">Nuansa shoegaze yang hangat dan nostalgik untuk menemani sesi desain.</p>
+                                    </div>
+                                    <div class="song-card-actions">
+                                        <a class="song-open-pill"
+                                            href="https://open.spotify.com/track/1fDFHXcykq4iw8Gg7s5hG9"
+                                            target="_blank" rel="noopener noreferrer">
+                                            <span>Open Song</span>
+                                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Merry Christmas, i miss you -->
+                <div class="song-card-wrap">
+                    <div class="song-card" tabindex="0" aria-pressed="false"
+                        aria-label="Kartu lagu Merry Christmas, i miss you oleh Alex Crichton, klik untuk membalik">
+                        <div class="song-card-inner">
+                            <div class="song-card-front">
+                                <div class="song-card-bg"
+                                    style="background-image: url('https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024e1b8d87456fbc12abdc1a7b');">
+                                </div>
+                                <div class="song-card-front-content">
+                                    <div class="song-main-row">
+                                        <img class="song-cover-thumb"
+                                            src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024e1b8d87456fbc12abdc1a7b"
+                                            alt="Cover lagu Merry Christmas, i miss you - Alex Crichton" width="68" height="68" loading="lazy" decoding="async" />
+                                        <div class="song-text-group">
+                                            <p class="song-kicker">On Repeat</p>
+                                            <h3 class="song-name">Merry Christmas, i miss you</h3>
+                                            <p class="song-artist">Alex Crichton</p>
+                                        </div>
+                                    </div>
+                                    <div class="song-card-actions">
+                                        <a class="song-open-pill"
+                                            href="https://open.spotify.com/track/2GFrDW0pEXpjbNrKvFYI8k"
+                                            target="_blank" rel="noopener noreferrer">
+                                            <span>Open Song</span>
+                                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="song-card-back">
+                                <img class="song-card-back-art"
+                                    src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e024e1b8d87456fbc12abdc1a7b"
+                                    alt="Artwork Merry Christmas, i miss you - Alex Crichton" loading="lazy" decoding="async" />
+                                <div class="song-card-back-content">
+                                    <div>
+                                        <h3 class="song-name">Merry Christmas, i miss you</h3>
+                                        <p class="song-artist">Alex Crichton</p>
+                                        <p class="song-note">Tenang dan melankolis, pas untuk jeda sejenak di penghujung hari.</p>
+                                    </div>
+                                    <div class="song-card-actions">
+                                        <a class="song-open-pill"
+                                            href="https://open.spotify.com/track/2GFrDW0pEXpjbNrKvFYI8k"
+                                            target="_blank" rel="noopener noreferrer">
+                                            <span>Open Song</span>
+                                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Sweet -->
+                <div class="song-card-wrap">
+                    <div class="song-card" tabindex="0" aria-pressed="false"
+                        aria-label="Kartu lagu Sweet oleh Cigarettes After Sex, klik untuk membalik">
+                        <div class="song-card-inner">
+                            <div class="song-card-front">
+                                <div class="song-card-bg"
+                                    style="background-image: url('https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02030234caa8b2d0e92e69db78');">
+                                </div>
+                                <div class="song-card-front-content">
+                                    <div class="song-main-row">
+                                        <img class="song-cover-thumb"
+                                            src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02030234caa8b2d0e92e69db78"
+                                            alt="Cover album Sweet - Cigarettes After Sex" width="68" height="68" loading="lazy" decoding="async" />
+                                        <div class="song-text-group">
+                                            <p class="song-kicker">On Repeat</p>
+                                            <h3 class="song-name">Sweet</h3>
+                                            <p class="song-artist">Cigarettes After Sex</p>
+                                        </div>
+                                    </div>
+                                    <div class="song-card-actions">
+                                        <a class="song-open-pill"
+                                            href="https://open.spotify.com/track/7JdfWas5VbGpmmLYRBhbgt"
+                                            target="_blank" rel="noopener noreferrer">
+                                            <span>Open Song</span>
+                                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="song-card-back">
+                                <img class="song-card-back-art"
+                                    src="https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02030234caa8b2d0e92e69db78"
+                                    alt="Artwork Sweet - Cigarettes After Sex" loading="lazy" decoding="async" />
+                                <div class="song-card-back-content">
+                                    <div>
+                                        <h3 class="song-name">Sweet</h3>
+                                        <p class="song-artist">Cigarettes After Sex</p>
+                                        <p class="song-note">Dream pop lembut dengan tempo santai untuk fokus dan eksplorasi ide.</p>
+                                    </div>
+                                    <div class="song-card-actions">
+                                        <a class="song-open-pill"
+                                            href="https://open.spotify.com/track/7JdfWas5VbGpmmLYRBhbgt"
+                                            target="_blank" rel="noopener noreferrer">
+                                            <span>Open Song</span>
+                                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]" aria-hidden="true"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
@@ -220,7 +504,7 @@
                 </section>
             </div>
             <div class="site-footer-bottom">
-                <span>© 2026 Muhamad Ihlal</span>
+                <span>© <span data-copyright-year>2026</span> Muhamad Ihlal</span>
                 <span>All rights reserved.</span>
             </div>
         </div>
@@ -243,8 +527,141 @@
                 if (panel) panel.classList.remove('open');
                 if (hamburger) hamburger.classList.remove('open');
             };
+
+            const idCardStage = document.getElementById('idCardStage');
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (idCardStage && !prefersReducedMotion) {
+                const state = {
+                    cx: 0, cy: 0, cz: 0, cstrap: 0,
+                    vx: 0, vy: 0, vz: 0, vstrap: 0,
+                    tx: 0, ty: 0, tz: 0, tstrap: 0,
+                    gx: 50, gy: 30,
+                    rafId: null
+                };
+
+                const stepSpring = () => {
+                    const stiffness = 0.085;
+                    const damping = 0.78;
+
+                    state.vx = (state.vx + (state.tx - state.cx) * stiffness) * damping;
+                    state.vy = (state.vy + (state.ty - state.cy) * stiffness) * damping;
+                    state.vz = (state.vz + (state.tz - state.cz) * stiffness) * damping;
+                    state.vstrap = (state.vstrap + (state.tstrap - state.cstrap) * stiffness) * damping;
+
+                    state.cx += state.vx;
+                    state.cy += state.vy;
+                    state.cz += state.vz;
+                    state.cstrap += state.vstrap;
+
+                    idCardStage.style.setProperty('--tilt-x', `${state.cx.toFixed(3)}deg`);
+                    idCardStage.style.setProperty('--tilt-y', `${state.cy.toFixed(3)}deg`);
+                    idCardStage.style.setProperty('--swing-z', `${(state.cz + state.vy * 0.35).toFixed(3)}deg`);
+                    idCardStage.style.setProperty('--strap-swing', `${state.cstrap.toFixed(3)}deg`);
+                    idCardStage.style.setProperty('--glare-x', `${state.gx.toFixed(1)}%`);
+                    idCardStage.style.setProperty('--glare-y', `${state.gy.toFixed(1)}%`);
+
+                    const settled =
+                        Math.abs(state.tx - state.cx) < 0.01 &&
+                        Math.abs(state.ty - state.cy) < 0.01 &&
+                        Math.abs(state.tz - state.cz) < 0.01 &&
+                        Math.abs(state.vx) < 0.01 &&
+                        Math.abs(state.vy) < 0.01 &&
+                        Math.abs(state.vz) < 0.01;
+
+                    if (settled) {
+                        state.rafId = null;
+                        return;
+                    }
+                    state.rafId = requestAnimationFrame(stepSpring);
+                };
+
+                const ensureLoop = () => {
+                    if (state.rafId === null) {
+                        state.rafId = requestAnimationFrame(stepSpring);
+                    }
+                };
+
+                const resetCardTilt = () => {
+                    state.tx = 0;
+                    state.ty = 0;
+                    state.tz = 0;
+                    state.tstrap = 0;
+                    idCardStage.style.setProperty('--glare-opacity', '0');
+                    ensureLoop();
+                };
+
+                idCardStage.addEventListener('pointermove', (event) => {
+                    if (event.pointerType === 'touch') return;
+                    const rect = idCardStage.getBoundingClientRect();
+                    const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+                    const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+                    const nx = (px - 0.5) * 2;
+                    const ny = (py - 0.5) * 2;
+
+                    state.tx = -ny * 7.5;
+                    state.ty = nx * 10;
+                    state.tz = nx * 3.2;
+                    state.tstrap = -nx * 1.6;
+                    state.gx = px * 100;
+                    state.gy = py * 100;
+                    idCardStage.style.setProperty('--glare-opacity', '1');
+                    ensureLoop();
+                });
+
+                idCardStage.addEventListener('pointerleave', resetCardTilt);
+                idCardStage.addEventListener('pointercancel', resetCardTilt);
+            }
+
+            if (idCardStage) {
+                const idCardAssembly = idCardStage.querySelector('.id-card-assembly');
+                if (idCardAssembly) {
+                    const toggleIdFlip = () => {
+                        const flipped = idCardStage.classList.toggle('is-flipped');
+                        idCardAssembly.setAttribute('aria-pressed', String(flipped));
+                    };
+
+                    idCardAssembly.addEventListener('click', (event) => {
+                        if (event.target.closest('a')) return;
+                        toggleIdFlip();
+                    });
+
+                    idCardAssembly.addEventListener('keydown', (event) => {
+                        if (event.target.closest('a')) return;
+                        if (event.key === 'Enter' || event.key === ' ') {
+                            event.preventDefault();
+                            toggleIdFlip();
+                        }
+                    });
+                }
+            }
+
+            const songCards = document.querySelectorAll('.song-card-wrap');
+            songCards.forEach((wrap) => {
+                const card = wrap.querySelector('.song-card');
+                if (!card) return;
+
+                const toggleFlip = () => {
+                    const flipped = wrap.classList.toggle('is-flipped');
+                    card.setAttribute('aria-pressed', String(flipped));
+                };
+
+                card.addEventListener('click', (event) => {
+                    if (event.target.closest('a')) return;
+                    toggleFlip();
+                });
+
+                card.addEventListener('keydown', (event) => {
+                    if (event.target.closest('a')) return;
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        toggleFlip();
+                    }
+                });
+            });
         })();
     </script>
+    <script src="../js/site.js"></script>
 </body>
 
 </html>

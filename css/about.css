@@ -118,55 +118,343 @@
     }
 }
 
-/* Photo Card khusus */
+/* Photo ID Card Stage */
 .photo-card {
-    padding: 0;
+    padding: 0 12px 24px;
     position: relative;
-    min-height: 320px;
-    background: #f4f4f5;
+    min-height: 410px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --swing-z: 0deg;
+    --strap-swing: 0deg;
+    --glare-x: 50%;
+    --glare-y: 30%;
+    --glare-opacity: 0;
 }
 
 @media (min-width: 768px) {
     .photo-card {
-        min-height: 380px;
+        min-height: 440px;
     }
 }
 
 @media (min-width: 1024px) {
     .photo-card {
-        min-height: 420px;
+        min-height: 470px;
     }
 }
 
-.photo-card picture {
+.id-card-rig {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 208px;
+    margin-top: -32px;
+    perspective: 1100px;
+}
+
+@media (min-width: 640px) {
+    .id-card-rig {
+        margin-top: -48px;
+    }
+}
+
+.id-lanyard-strap {
+    position: relative;
+    width: 96px;
+    height: 114px;
+    z-index: 3;
+    pointer-events: none;
+    transform-origin: 50% 0%;
+    transform: rotate(var(--strap-swing));
+    filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.14));
+    will-change: transform;
+}
+
+@media (min-width: 640px) {
+    .id-lanyard-strap {
+        height: 132px;
+    }
+}
+
+.id-lanyard-svg {
     display: block;
     width: 100%;
     height: 100%;
 }
 
-.photo-card img {
+.id-lanyard-clip {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    margin-top: -6px;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+    transform: rotate(calc(var(--swing-z) * 0.55));
+    transform-origin: 50% 0%;
+    will-change: transform;
+}
+
+.id-lanyard-ring {
+    width: 22px;
+    height: 11px;
+    border: 2.5px solid #a1a1aa;
+    border-radius: 9999px;
+    background: transparent;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.id-lanyard-hook {
+    width: 10px;
+    height: 22px;
+    margin-top: -4px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #e4e4e7 0%, #a1a1aa 55%, #71717a 100%);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.24);
+}
+
+.id-card-assembly {
+    position: relative;
+    width: 100%;
+    margin-top: -15px;
+    transform-style: preserve-3d;
+    transform-origin: 50% 16px;
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) rotateZ(var(--swing-z));
+    cursor: pointer;
+    outline: none;
+    will-change: transform;
+}
+
+.id-card-assembly:focus-visible .id-card-front,
+.id-card-assembly:focus-visible .id-card-back {
+    outline: 2px solid #18181b;
+    outline-offset: 3px;
+}
+
+.id-card-flipper {
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-card.is-flipped .id-card-flipper {
+    transform: rotateY(180deg);
+}
+
+.id-card-front,
+.id-card-back {
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid rgba(24, 24, 27, 0.14);
+    padding: 14px 14px 20px;
+    box-shadow: 0 22px 42px -16px rgba(0, 0, 0, 0.22), 0 6px 16px -6px rgba(0, 0, 0, 0.08);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.id-card-front {
+    position: relative;
+    transform: rotateY(0deg) translateZ(1px);
+    pointer-events: auto;
+}
+
+.id-card-back {
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg) translateZ(1px);
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.photo-card.is-flipped .id-card-front {
+    pointer-events: none;
+}
+
+.photo-card.is-flipped .id-card-back {
+    pointer-events: auto;
+}
+
+.id-back-header {
+    position: relative;
+    z-index: 2;
+}
+
+.id-back-kicker {
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #a1a1aa;
+    margin-bottom: 4px;
+}
+
+.id-back-title {
+    font-size: 20px;
+    line-height: 1.15;
+    color: #18181b;
+}
+
+.id-back-contacts {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(24, 24, 27, 0.1);
+}
+
+.id-back-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 2px;
+    border-bottom: 1px solid rgba(24, 24, 27, 0.1);
+    color: #27272a;
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.id-back-link span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.id-back-link:hover {
+    color: #18181b;
+    transform: translateX(2px);
+}
+
+.id-back-barcode {
+    position: relative;
+    z-index: 2;
+    padding-top: 4px;
+}
+
+.id-barcode-svg {
+    display: block;
+    width: 100%;
+    height: 30px;
+}
+
+.id-barcode-caption {
+    margin-top: 5px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #71717a;
+}
+
+.id-card-glare {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at var(--glare-x) var(--glare-y), rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 60%);
+    opacity: var(--glare-opacity);
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.id-card-slot {
+    width: 32px;
+    height: 6px;
+    margin: 0 auto 12px;
+    border-radius: 9999px;
+    background: #e4e4e7;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+
+.id-card-photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 3.4;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f4f4f5;
+    border: 1px solid rgba(24, 24, 27, 0.08);
+}
+
+.id-card-photo picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.id-card-photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: center 20%;
-    transition: transform 0.6s ease;
-    min-height: 320px;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (min-width: 768px) {
-    .photo-card img {
-        min-height: 380px;
+.photo-card:hover .id-card-photo img {
+    transform: scale(1.03);
+}
+
+.id-card-body {
+    margin-top: 16px;
+    position: relative;
+    z-index: 2;
+}
+
+.id-card-name {
+    font-size: 21px;
+    line-height: 1.15;
+    color: #18181b;
+    margin: 0;
+}
+
+.id-card-divider {
+    width: 28px;
+    height: 1.5px;
+    background: #18181b;
+    margin: 8px 0 10px;
+}
+
+.id-card-role {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    border: 1px solid rgba(24, 24, 27, 0.18);
+    background: #fafafa;
+    color: #27272a;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .id-card-assembly,
+    .id-lanyard-clip,
+    .id-card-photo img {
+        transition: none;
+        transform: none;
     }
-}
 
-@media (min-width: 1024px) {
-    .photo-card img {
-        min-height: 420px;
+    .id-card-flipper {
+        transition: none;
     }
-}
 
-.photo-card:hover img {
-    transform: scale(1.02);
+    .id-card-glare {
+        display: none;
+    }
 }
 
 /* Skill tags */
@@ -222,7 +510,8 @@
     animation-delay: 0.35s;
 }
 
-/* CV Card */
+/* Action Cards (CraftedByPotato & CV) */
+.action-card,
 .cv-card {
     display: flex;
     flex-direction: column;
@@ -230,6 +519,7 @@
     gap: 20px;
 }
 
+.card-action-btn,
 .cv-download-btn {
     display: inline-flex;
     align-items: center;
@@ -248,17 +538,25 @@
     transition: background-color 0.25s ease, transform 0.25s ease;
 }
 
+.card-action-btn:hover,
 .cv-download-btn:hover {
     background: #3f3f46;
     transform: translateY(-1px);
 }
 
+.card-action-btn:focus-visible,
 .cv-download-btn:focus-visible {
     outline: 2px solid #18181b;
     outline-offset: 3px;
 }
 
-/* Desktop besar span layout */
+/* Tablet & Desktop bento span layout */
+@media (min-width: 768px) {
+    .skills-card {
+        grid-column: span 2;
+    }
+}
+
 @media (min-width: 1024px) {
     .photo-card {
         grid-row: span 2;
@@ -266,7 +564,7 @@
     }
 
     .bio-card {
-        grid-column: span 1;
+        grid-column: span 2;
     }
 
     .skills-card {
@@ -274,6 +572,252 @@
     }
 
     .cv-card {
+        grid-column: span 2;
+    }
+}
+
+@media (min-width: 1280px) {
+    .bio-card {
         grid-column: span 1;
     }
+}
+
+/* Favorite Music Section (3D Flip Preview Cards) */
+.music-section {
+    margin-top: 48px;
+}
+
+@media (min-width: 640px) {
+    .music-section {
+        margin-top: 64px;
+    }
+}
+
+.music-section-header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.music-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+@media (min-width: 768px) {
+    .music-cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .music-cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.song-card-wrap {
+    position: relative;
+}
+
+.song-card {
+    position: relative;
+    perspective: 1200px;
+    height: 204px;
+    cursor: pointer;
+    outline: none;
+}
+
+.song-card:focus-visible .song-card-front,
+.song-card:focus-visible .song-card-back {
+    outline: 2px solid #18181b;
+    outline-offset: 3px;
+}
+
+.song-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.song-card-wrap.is-flipped .song-card-inner {
+    transform: rotateY(180deg);
+}
+
+.song-card-front,
+.song-card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.35);
+}
+
+.song-card-front {
+    transform: rotateY(0deg);
+    pointer-events: auto;
+}
+
+.song-card-back {
+    transform: rotateY(180deg);
+    pointer-events: none;
+    background: #18181b;
+}
+
+.song-card-wrap.is-flipped .song-card-front {
+    pointer-events: none;
+}
+
+.song-card-wrap.is-flipped .song-card-back {
+    pointer-events: auto;
+}
+
+.song-card-bg {
+    position: absolute;
+    inset: -24px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(28px) saturate(1.1);
+    transform: scale(1.15);
+    z-index: 0;
+}
+
+.song-card-front::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(155deg, rgba(64, 64, 68, 0.76) 0%, rgba(34, 34, 38, 0.92) 100%);
+    z-index: 1;
+}
+
+.song-card-front-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+}
+
+.song-main-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.song-cover-thumb {
+    width: 68px;
+    height: 68px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+.song-text-group {
+    min-width: 0;
+}
+
+.song-kicker {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+    margin-bottom: 3px;
+}
+
+.song-name {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.song-artist {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.song-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.song-open-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: #18181b;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.song-open-pill:hover {
+    background: #f4f4f5;
+    transform: translateY(-1px);
+}
+
+/* Back Face */
+.song-card-back-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.song-card-wrap.is-flipped:hover .song-card-back-art {
+    transform: scale(1.04);
+}
+
+.song-card-back::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(14, 14, 16, 0.96) 0%, rgba(14, 14, 16, 0.68) 55%, rgba(14, 14, 16, 0.25) 100%);
+    z-index: 1;
+}
+
+.song-card-back-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+}
+
+.song-note {
+    font-size: 12px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 6px;
 }
