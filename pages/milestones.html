@@ -11,7 +11,6 @@
         href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/devicon.min.css" />
     <link rel="icon" type="image/png" href="../assets/image/profil/logo.png">
     <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
     <script>
@@ -36,13 +35,14 @@
 </head>
 
 <body class="bg-background-light text-zinc-900 font-sans">
-    <nav class="sticky top-0 z-50 border-b border-zinc-100 bg-white/90 backdrop-blur-md">
+    <nav class="sticky top-0 z-50 border-b border-zinc-100 bg-background-light/85 backdrop-blur-md">
         <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 sm:h-20">
-            <a href="../index.html" class="shrink-0 text-xs font-semibold tracking-wide sm:text-sm">MUHAMAD IHLAL</a>
+            <a href="../index.html" class="shrink-0 text-xs font-semibold tracking-wide hover:opacity-70 transition sm:text-sm">MUHAMAD IHLAL</a>
             <div class="hidden space-x-8 text-[11px] font-medium uppercase tracking-[0.2em] md:flex lg:space-x-12">
                 <a class="transition-colors hover:text-zinc-500" href="../index.html">Projects</a>
                 <a class="transition-colors hover:text-zinc-500" href="about.html">About</a>
                 <a class="cursor-default text-zinc-400" aria-current="page" href="milestones.html">Milestones</a>
+                <a class="transition-colors hover:text-zinc-500" href="journal.html">Journal</a>
             </div>
             <div class="flex items-center gap-3">
                 <a href="https://wa.me/6287891964595?text=Halo%2C%20saya%20tertarik%20dengan%20portofolio%20Anda.%20Boleh%20saya%20bertanya%3F"
@@ -65,6 +65,7 @@
         <a href="../index.html" class="mobile-link" onclick="closeMobile()">Projects</a>
         <a href="about.html" class="mobile-link" onclick="closeMobile()">About</a>
         <a href="milestones.html" class="mobile-link" onclick="closeMobile()">Milestones</a>
+        <a href="journal.html" class="mobile-link" onclick="closeMobile()">Journal</a>
         <a href="https://wa.me/6287891964595?text=Halo%2C%20saya%20tertarik%20dengan%20portofolio%20Anda.%20Boleh%20saya%20bertanya%3F"
             target="_blank" rel="noopener noreferrer" class="mobile-link text-base flex items-center justify-center gap-2 mt-2" onclick="closeMobile()">Contact Me</a>
     </div>
@@ -84,10 +85,6 @@
             <section aria-labelledby="achievement-title">
                 <h2 id="achievement-title" class="sr-only">Pencapaian utama</h2>
                 <div class="mb-4 flex justify-end gap-2 sm:mb-6">
-                    <button class="slider-control" id="achievementAutoplay" type="button"
-                        aria-label="Jeda slider pencapaian" aria-pressed="true" aria-controls="achievementSlider">
-                        <i class="fa-solid fa-pause" aria-hidden="true"></i>
-                    </button>
                     <button class="slider-control" type="button" data-slider-direction="-1"
                         aria-label="Pencapaian sebelumnya" aria-controls="achievementSlider">
                         <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
@@ -287,77 +284,6 @@
                 </div>
             </section>
 
-            <section aria-labelledby="skills-title">
-                <div class="mb-8 sm:mb-10">
-                    <h2 id="skills-title" class="font-display text-2xl font-medium sm:text-3xl">Keahlian & minat</h2>
-                </div>
-                <div class="grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:gap-x-20">
-                    <div class="skill-group">
-                        <h3 class="mb-3 text-sm font-medium">Keahlian teknis</h3>
-                        <ul class="technical-skills-grid">
-                            <li class="technical-skill">
-                                <img class="technical-skill-icon" src="../assets/icons/figma.svg" alt=""><span>Figma</span>
-                            </li>
-                            <li class="technical-skill">
-                                <img class="technical-skill-icon" src="../assets/icons/adobe-photoshop.svg" alt=""><span>Adobe Photoshop</span>
-                            </li>
-                            <li class="technical-skill">
-                                <img class="technical-skill-icon" src="../assets/icons/canva.svg" alt=""><span>Canva</span>
-                            </li>
-                            <li class="technical-skill">
-                                <img class="technical-skill-icon" src="../assets/icons/capcut.svg" alt=""><span>CapCut</span>
-                            </li>
-                            <li class="technical-skill">
-                                <span class="technical-skill-icons" aria-hidden="true">
-                                    <i class="devicon devicon-html5-plain colored"></i>
-                                    <i class="devicon devicon-css3-plain colored"></i>
-                                </span>
-                                <span>HTML & CSS</span>
-                            </li>
-                            <li class="technical-skill">
-                                <i class="devicon devicon-php-plain colored" aria-hidden="true"></i><span>PHP (Basic)</span>
-                            </li>
-                            <li class="technical-skill">
-                                <i class="devicon devicon-mysql-plain colored" aria-hidden="true"></i><span>MySQL</span>
-                            </li>
-                            <li class="technical-skill">
-                                <img class="technical-skill-icon" src="../assets/icons/notion.svg" alt=""><span>Notion</span>
-                            </li>
-                            <li class="technical-skill">
-                                <img class="technical-skill-icon" src="../assets/icons/microsoft-word.svg" alt=""><span>Microsoft Word</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="skill-group">
-                        <h3 class="mb-3 text-sm font-medium">Keahlian profesional</h3>
-                        <ul class="professional-skill-list">
-                            <li>Public Speaking</li>
-                            <li>Creative Thinking</li>
-                            <li>Leadership</li>
-                            <li>Teamwork</li>
-                            <li>Time Management</li>
-                            <li>Communication</li>
-                            <li>Problem Solving</li>
-                            <li>Adaptability</li>
-                        </ul>
-                    </div>
-                    <div class="skill-group">
-                        <h3 class="mb-3 text-sm font-medium">Personal & minat</h3>
-                        <p class="text-sm leading-7 text-zinc-500">
-                            UI/UX Design <span aria-hidden="true">·</span> Content Creation <span aria-hidden="true">·</span>
-                            Community Development <span aria-hidden="true">·</span> Tech for Social Impact
-                        </p>
-                    </div>
-                    <div class="skill-group">
-                        <h3 class="mb-3 text-sm font-medium">Bahasa</h3>
-                        <dl class="space-y-2 text-sm">
-                            <div class="flex justify-between gap-4"><dt class="text-zinc-700">Bahasa Indonesia</dt><dd class="text-zinc-500">Penutur asli</dd></div>
-                            <div class="flex justify-between gap-4"><dt class="text-zinc-700">Bahasa Inggris</dt><dd class="text-zinc-500">Menengah</dd></div>
-                        </dl>
-                    </div>
-                </div>
-            </section>
-
             <section aria-labelledby="highlights-title">
                 <div class="mb-8 sm:mb-10">
                     <h2 id="highlights-title" class="font-display text-2xl font-medium sm:text-3xl">Pengalaman & apresiasi</h2>
@@ -463,21 +389,9 @@
 
             const achievementSlider = document.getElementById('achievementSlider');
             const achievementSection = document.querySelector('[aria-labelledby="achievement-title"]');
-            const autoplayButton = document.getElementById('achievementAutoplay');
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-            let autoplayEnabled = !reducedMotion.matches;
+            const autoplayEnabled = !reducedMotion.matches;
             let isInteracting = false;
-
-            const updateAutoplayButton = () => {
-                autoplayButton.setAttribute('aria-pressed', String(autoplayEnabled));
-                autoplayButton.setAttribute(
-                    'aria-label',
-                    autoplayEnabled ? 'Jeda slider pencapaian' : 'Putar otomatis slider pencapaian'
-                );
-                autoplayButton.querySelector('i').className = autoplayEnabled
-                    ? 'fa-solid fa-pause'
-                    : 'fa-solid fa-play';
-            };
 
             const moveSlider = (direction) => {
                 const card = achievementSlider.querySelector('.achievement-card');
@@ -495,12 +409,6 @@
 
                 achievementSlider.scrollTo({ left: nextScroll, behavior });
             };
-
-            updateAutoplayButton();
-            autoplayButton.addEventListener('click', () => {
-                autoplayEnabled = !autoplayEnabled;
-                updateAutoplayButton();
-            });
 
             achievementSection.addEventListener('pointerenter', () => {
                 isInteracting = true;

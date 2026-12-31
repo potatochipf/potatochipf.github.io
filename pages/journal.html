@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <title>Journal | Muhamad Ihlal</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="icon" type="image/png" href="../assets/image/profil/logo.png">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1a1a1a",
+                        "background-light": "#ffffff",
+                    },
+                    fontFamily: {
+                        display: ["Montserrat", "sans-serif"],
+                        sans: ["Montserrat", "sans-serif"],
+                    },
+                },
+            },
+        };
+    </script>
+    <link href="../css/site.css" rel="stylesheet" />
+    <link href="../css/journal.css" rel="stylesheet" />
+</head>
+
+<body class="min-h-screen flex flex-col bg-background-light text-zinc-900 font-sans">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-background-light/85 backdrop-blur-md border-b border-zinc-100">
+        <div class="max-w-7xl mx-auto px-6 h-16 sm:h-20 flex items-center justify-between">
+            <a href="../index.html"
+                class="shrink-0 text-xs sm:text-sm font-semibold tracking-wide hover:opacity-70 transition">
+                MUHAMAD IHLAL
+            </a>
+            <div class="hidden md:flex space-x-8 lg:space-x-12 text-[11px] uppercase tracking-[0.2em] font-medium">
+                <a class="hover:text-zinc-500 transition-colors" href="../index.html">Projects</a>
+                <a class="hover:text-zinc-500 transition-colors" href="about.html">About</a>
+                <a class="hover:text-zinc-500 transition-colors" href="milestones.html">Milestones</a>
+                <a class="text-zinc-400 cursor-default" aria-current="page" href="journal.html">Journal</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/6287891964595?text=Halo%2C%20saya%20tertarik%20dengan%20portofolio%20Anda.%20Boleh%20saya%20bertanya%3F"
+                    target="_blank" rel="noopener noreferrer"
+                    class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 text-white text-[10px] uppercase tracking-widest font-medium transition hover:opacity-80">
+                    Contact Me
+                </a>
+                <button class="hamburger md:hidden text-zinc-800" id="hamburger" type="button"
+                    aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobilePanel">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Panel -->
+    <div class="mobile-panel" id="mobilePanel" aria-hidden="true">
+        <button class="mobile-panel-back" type="button" aria-label="Tutup menu" onclick="closeMobile()">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <a href="../index.html" class="mobile-link" onclick="closeMobile()">Projects</a>
+        <a href="about.html" class="mobile-link" onclick="closeMobile()">About</a>
+        <a href="milestones.html" class="mobile-link" onclick="closeMobile()">Milestones</a>
+        <a href="journal.html" class="mobile-link" onclick="closeMobile()">Journal</a>
+        <a href="https://wa.me/6287891964595?text=Halo%2C%20saya%20tertarik%20dengan%20portofolio%20Anda.%20Boleh%20saya%20bertanya%3F"
+            target="_blank" rel="noopener noreferrer"
+            class="mobile-link text-base flex items-center justify-center gap-2 mt-2" onclick="closeMobile()">
+            Contact Me
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-6 pb-20 pt-12 sm:pb-24 sm:pt-20">
+        <!-- List View -->
+        <div id="journalListView">
+            <header class="mb-12 max-w-3xl sm:mb-16 fade-up">
+                <h1 class="portfolio-hero-title text-4xl leading-[1.14] text-zinc-900 sm:text-5xl lg:text-7xl">
+                    My Journal
+                </h1>
+                <p class="mt-6 max-w-2xl text-base leading-7 text-zinc-500 sm:mt-8 sm:text-lg sm:leading-8">
+                    Kumpulan pikiran acak seputar desain, buku, pengamatan sehari-hari, dan hal-hal kecil yang sempat
+                    terpikirkan.
+                </p>
+            </header>
+
+            <section aria-labelledby="journal-list-heading" class="fade-up">
+                <h2 id="journal-list-heading" class="sr-only">Daftar tulisan journal</h2>
+
+                <div class="journal-toolbar">
+                    <div class="journal-filters" id="journalFilters" role="group" aria-label="Filter kategori tulisan">
+                    </div>
+                    <span class="journal-count" id="journalCount">0 tulisan</span>
+                </div>
+
+                <div class="journal-grid" id="journalGrid" hidden></div>
+
+                <div class="journal-empty" id="journalEmpty">
+                    <p class="journal-empty-kicker">Journal · Empty</p>
+                    <h3 class="journal-empty-title">Belum ada tulisan di sini.</h3>
+                    <p class="journal-empty-desc">
+                        Halaman ini sudah siap menampung catatan atau artikel baru. Tulisan yang ditambahkan nantinya
+                        akan otomatis tampil di grid ini.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Inline Article Reader View (Single-Page Navigation) -->
+        <article id="journalArticleView" class="journal-article-view" hidden aria-labelledby="journalArticleTitle">
+            <div class="journal-article-shell fade-up">
+                <button type="button" class="journal-back-btn" id="journalBackBtn">
+                    <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+                    <span>Back to Journal</span>
+                </button>
+
+                <header class="journal-article-header">
+                    <p class="journal-article-meta" id="journalArticleMeta"></p>
+                    <h1 class="portfolio-hero-title journal-article-title" id="journalArticleTitle"></h1>
+                    <p class="journal-article-subtitle" id="journalArticleSubtitle" hidden></p>
+                </header>
+
+                <figure class="journal-article-cover" id="journalArticleCover" hidden>
+                    <img id="journalArticleCoverImg" src="" alt="" decoding="async" />
+                </figure>
+
+                <div class="journal-article-body" id="journalArticleBody"></div>
+
+                <footer class="journal-article-footer">
+                    <button type="button" class="journal-back-pill" id="journalBottomBackBtn">
+                        <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+                        <span>Kembali ke semua tulisan</span>
+                    </button>
+                </footer>
+            </div>
+        </article>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-intro">
+                <h2 class="site-footer-heading">Mari ngobrol &amp; bikin karya bareng!</h2>
+                <p class="site-footer-description">
+                    Terbuka untuk peluang baru, kolaborasi, atau diskusi seputar desain dan proyek. Silakan hubungi saya
+                    lewat kanal yang paling nyaman.
+                </p>
+            </div>
+            <div class="site-footer-columns">
+                <section class="site-footer-column" aria-labelledby="site-footer-contact-heading">
+                    <h3 id="site-footer-contact-heading" class="site-footer-column-heading">Hubungi Saya</h3>
+                    <div class="site-footer-contact-list">
+                        <a class="site-footer-contact-link"
+                            href="https://wa.me/6287891964595?text=Halo%2C%20saya%20tertarik%20dengan%20portofolio%20Anda.%20Boleh%20saya%20bertanya%3F"
+                            target="_blank" rel="noopener noreferrer">
+                            <span class="site-footer-action-icon"><img src="../assets/icons/whatsapp.svg" alt=""
+                                    width="20" height="20" aria-hidden="true"></span>
+                            <span>Chat via WhatsApp</span>
+                        </a>
+                        <a class="site-footer-contact-link site-footer-email-row" href="mailto:ihlalkuliah@gmail.com"
+                            aria-label="ihlalkuliah@gmail.com">
+                            <span class="site-footer-action-icon"><img src="../assets/icons/email.svg" alt="" width="20"
+                                    height="20" aria-hidden="true"></span>
+                            <span>ihlalkuliah@gmail.com</span>
+                        </a>
+                    </div>
+                </section>
+                <section class="site-footer-column" aria-labelledby="site-footer-social-heading">
+                    <h3 id="site-footer-social-heading" class="site-footer-column-heading">Media Sosial</h3>
+                    <nav class="site-footer-socials" aria-label="Media sosial">
+                        <a class="site-footer-social-link" href="https://linkedin.com/in/muhamadihlal" target="_blank"
+                            rel="noopener noreferrer">
+                            <img src="../assets/icons/linkedin.svg" alt="" width="18" height="18"
+                                aria-hidden="true">LinkedIn
+                        </a>
+                        <a class="site-footer-social-link" href="https://instagram.com/potatochipf" target="_blank"
+                            rel="noopener noreferrer">
+                            <img src="../assets/icons/instagram.svg" alt="" width="18" height="18"
+                                aria-hidden="true">Instagram
+                        </a>
+                        <a class="site-footer-social-link" href="https://github.com/potatochipf" target="_blank"
+                            rel="noopener noreferrer">
+                            <img src="../assets/icons/github.svg" alt="" width="18" height="18"
+                                aria-hidden="true">GitHub
+                        </a>
+                        <a class="site-footer-social-link" href="https://pinterest.com/potatohipf" target="_blank"
+                            rel="noopener noreferrer">
+                            <img src="../assets/icons/pinterest.svg" alt="" width="18" height="18"
+                                aria-hidden="true">Pinterest
+                        </a>
+                        <a class="site-footer-social-link" href="https://tiktok.com/@potatochipfaja" target="_blank"
+                            rel="noopener noreferrer">
+                            <img src="../assets/icons/tiktok.svg" alt="" width="18" height="18"
+                                aria-hidden="true">TikTok
+                        </a>
+                    </nav>
+                </section>
+            </div>
+            <div class="site-footer-bottom">
+                <span>© <span data-copyright-year>2026</span> Muhamad Ihlal</span>
+                <span>All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/site.js"></script>
+    <script src="../js/journal-data.js"></script>
+    <script src="../js/journal.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,421 @@
+/* Journal Page - Loose Notes Grid & Reading Modal */
+
+/* Mobile Navigation */
+.hamburger {
+    position: relative;
+    z-index: 60;
+    display: flex;
+    width: 38px;
+    height: 38px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+}
+
+.hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.25s ease;
+}
+
+.hamburger.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.open span:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    background: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition: opacity 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.mobile-panel.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.mobile-panel a.mobile-link {
+    font-size: 1.5rem;
+    font-family: "Montserrat", sans-serif;
+    font-style: italic;
+    color: #18181b;
+    text-decoration: none;
+}
+
+/* Filter Bar */
+.journal-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #e4e4e7;
+}
+
+.journal-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.journal-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 15px;
+    border-radius: 9999px;
+    border: 1px solid rgba(24, 24, 27, 0.16);
+    background: transparent;
+    color: #52525b;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.journal-filter-btn:hover {
+    border-color: #18181b;
+    color: #18181b;
+}
+
+.journal-filter-btn.is-active {
+    background: #18181b;
+    border-color: #18181b;
+    color: #ffffff;
+}
+
+.journal-count {
+    font-size: 11px;
+    color: #71717a;
+}
+
+/* Loose Notes Grid (Visual 2) */
+.journal-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    .journal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .journal-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.note-card {
+    border: 1px solid rgba(24, 24, 27, 0.14);
+    background: #ffffff;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 240px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.note-card.has-cover {
+    padding: 0;
+    gap: 0;
+}
+
+.note-card-cover {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #f4f4f5;
+    border-bottom: 1px solid rgba(24, 24, 27, 0.08);
+}
+
+.note-card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.note-card:hover .note-card-cover img {
+    transform: scale(1.03);
+}
+
+.note-card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    flex: 1;
+}
+
+.note-card.has-cover .note-card-body {
+    padding: 22px 24px 24px;
+}
+
+.note-card:hover {
+    border-color: #18181b;
+    transform: translateY(-2px);
+}
+
+.note-card:focus-visible {
+    outline: 2px solid #18181b;
+    outline-offset: 3px;
+}
+
+.note-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11px;
+    color: #71717a;
+}
+
+.note-card-tag {
+    font-weight: 600;
+    color: #52525b;
+}
+
+.note-card-num {
+    font-variant-numeric: tabular-nums;
+    color: #a1a1aa;
+}
+
+.note-card-title {
+    margin-top: 14px;
+    font-family: "Morela", serif;
+    font-weight: 400;
+    font-size: 1.55rem;
+    line-height: 1.25;
+    color: #18181b;
+}
+
+.note-card-excerpt {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: #52525b;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.note-card-footer {
+    padding-top: 14px;
+    border-top: 1px solid #f4f4f5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 11px;
+    color: #71717a;
+}
+
+.note-card-read {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: #18181b;
+}
+
+/* Empty State */
+.journal-empty {
+    border: 1px dashed rgba(24, 24, 27, 0.22);
+    background: #fafafa;
+    padding: 64px 24px;
+    text-align: center;
+}
+
+.journal-empty-kicker {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #a1a1aa;
+    margin-bottom: 10px;
+}
+
+.journal-empty-title {
+    font-family: "Morela", serif;
+    font-weight: 400;
+    font-size: 1.75rem;
+    color: #18181b;
+}
+
+.journal-empty-desc {
+    margin: 10px auto 0;
+    max-width: 28rem;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: #71717a;
+}
+
+/* Inline Article Reader View */
+.journal-article-shell {
+    max-width: 46rem;
+    margin-inline: auto;
+}
+
+.journal-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #71717a;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-bottom: 28px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.journal-back-btn:hover {
+    color: #18181b;
+    transform: translateX(-2px);
+}
+
+.journal-article-header {
+    padding-bottom: 28px;
+    border-bottom: 1px solid #e4e4e7;
+}
+
+.journal-article-meta {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #71717a;
+    margin-bottom: 14px;
+}
+
+.journal-article-title {
+    font-size: clamp(2rem, 5vw, 3.35rem);
+    line-height: 1.15;
+    color: #18181b;
+}
+
+.journal-article-subtitle {
+    margin-top: 12px;
+    font-size: 1.0625rem;
+    font-style: italic;
+    color: #71717a;
+}
+
+.journal-article-cover {
+    margin-top: 32px;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #f4f4f5;
+    border: 1px solid rgba(24, 24, 27, 0.1);
+}
+
+.journal-article-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.journal-article-body {
+    margin-top: 36px;
+    font-size: 1.03125rem;
+    line-height: 1.9;
+    color: #27272a;
+}
+
+.journal-article-body p + p {
+    margin-top: 20px;
+}
+
+.journal-article-body blockquote {
+    margin: 28px 0;
+    padding: 4px 0 4px 20px;
+    border-left: 2px solid #18181b;
+    font-family: "Morela", serif;
+    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+    line-height: 1.45;
+    color: #18181b;
+}
+
+.journal-article-footer {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid #e4e4e7;
+}
+
+.journal-back-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 9999px;
+    border: 1px solid rgba(24, 24, 27, 0.18);
+    background: transparent;
+    color: #18181b;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.journal-back-pill:hover {
+    background: #18181b;
+    border-color: #18181b;
+    color: #ffffff;
+}
+
+/* Fade animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-up {
+    animation: fadeUp 0.6s ease both;
+}

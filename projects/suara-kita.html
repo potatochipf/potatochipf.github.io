@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Suara Kita</title>
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <title>Suara Kita | Muhamad Ihlal</title>
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="icon" type="image/png" href="../assets/image/profil/logo.png">
@@ -20,10 +19,6 @@
                     colors: {
                         primary: "#1a1a1a",
                         "background-light": "#ffffff",
-                        "suara-red": "#000000",
-                        "suara-orange": "#FF6D00",
-                        "suara-yellow": "#FFB300",
-                        "suara-navy": "#1A237E",
                     },
                     fontFamily: {
                         display: ["Montserrat", "sans-serif"],
@@ -33,559 +28,273 @@
             },
         };
     </script>
-    <style>
-        /* Role badges */
-        .role-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 20px;
-            border-radius: 100px;
-            border: 1px solid rgba(161, 161, 170, 0.3);
-            font-size: 12px;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            transition: all 0.3s;
-        }
-
-        .role-badge:hover {
-            border-color: #000000;
-            background: #000000;
-            color: white;
-        }
-
-        /* Business process step */
-        .business-step {
-            display: flex;
-            gap: 20px;
-            padding: 24px;
-            border: 1px solid rgba(161, 161, 170, 0.15);
-            border-radius: 20px;
-            transition: all 0.3s;
-        }
-
-        .business-step:hover {
-            border-color: rgba(0, 0, 0, 0.4);
-            transform: translateX(8px);
-        }
-
-        .step-number-bisnis {
-            width: 48px;
-            height: 48px;
-            background: #f4f4f5;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: "Montserrat", sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-            color: #000000;
-            flex-shrink: 0;
-        }
-
-
-        /* Feature card */
-        .feature-card {
-            padding: 24px 20px;
-            border: 1px solid rgba(161, 161, 170, 0.15);
-            border-radius: 20px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .feature-card:hover {
-            border-color: #000000;
-            background: rgba(229, 57, 53, 0.03);
-            transform: translateY(-6px);
-        }
-
-        /* Color swatch */
-        .color-swatch {
-            width: 70px;
-            height: 70px;
-            border-radius: 16px;
-            transition: transform 0.3s;
-        }
-
-        .color-swatch:hover {
-            transform: scale(1.05);
-        }
-
-        /* Mockup frame untuk embed */
-        .mockup-frame {
-            background: #f4f4f5;
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        }
-
-
-        .mockup-header {
-            background: #e4e4e7;
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-
-        .mockup-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #d4d4d8;
-        }
-
-        /* Embed container */
-        .embed-container {
-            background: #ffffff;
-            min-height: 500px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-
-        .embed-placeholder {
-            text-align: center;
-            padding: 40px;
-            border: 2px dashed rgba(161, 161, 170, 0.3);
-            border-radius: 16px;
-            margin: 20px;
-            width: calc(100% - 40px);
-        }
-
-        /* Lightbox */
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .lightbox.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .lightbox-content {
-            max-width: 90vw;
-            max-height: 90vh;
-        }
-
-        .lightbox-content img {
-            max-width: 100%;
-            max-height: 90vh;
-            object-fit: contain;
-            border-radius: 12px;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            color: white;
-            cursor: pointer;
-            font-size: 40px;
-            background: none;
-            border: none;
-        }
-
-        /* Fade animations */
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(24px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-up {
-            animation: fadeUp 0.6s ease both;
-        }
-
-        .d1 {
-            animation-delay: 0.05s;
-        }
-
-        .d2 {
-            animation-delay: 0.15s;
-        }
-
-        .d3 {
-            animation-delay: 0.25s;
-        }
-
-        .d4 {
-            animation-delay: 0.35s;
-        }
-
-        .d5 {
-            animation-delay: 0.45s;
-        }
-
-        .d6 {
-            animation-delay: 0.55s;
-        }
-
-        /* Stat card */
-        .stat-card {
-            background: #f4f4f5;
-            padding: 20px;
-            border-radius: 20px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-
-        .stat-card:hover {
-            transform: translateY(-4px);
-        }
-
-        /* Flow arrow */
-        .flow-arrow-down {
-            display: flex;
-            justify-content: center;
-            padding: 12px 0;
-        }
-
-        .flow-arrow-down .fa-solid {
-            color: #000000;
-            animation: bounceDown 1.5s ease-in-out infinite;
-        }
-
-        @keyframes bounceDown {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(6px);
-            }
-        }
-
-        /* Business flow container */
-        .business-flow {
-            background: rgba(229, 57, 53, 0.03);
-            border-radius: 24px;
-            padding: 24px;
-        }
-
-        /* User persona card */
-        .persona-card {
-            padding: 20px;
-            border-radius: 16px;
-            background: #f4f4f5;
-        }
-
-
-        /* Platform badge */
-        .platform-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: rgba(229, 57, 53, 0.1);
-            padding: 4px 12px;
-            border-radius: 100px;
-            font-size: 10px;
-            font-weight: 500;
-        }
-    </style>
     <link href="../css/site.css" rel="stylesheet" />
+    <link href="../css/project.css" rel="stylesheet" />
 </head>
 
-<body
-    class="bg-background-light text-zinc-900 transition-colors duration-300 font-sans">
+<body class="bg-background-light text-zinc-900 font-sans">
 
-    <!-- Navigation -->
-    <nav
-        class="sticky top-0 z-50 bg-background-light/80 backdrop-blur-md border-b border-zinc-100">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="../index.html" class="site-back-button shrink-0 flex items-center gap-2">
-                <i class="fa-solid fa-arrow-left text-sm" aria-hidden="true"></i>
-                <span class="text-[10px] uppercase tracking-[0.2em] font-bold">Back to Projects</span>
+    <!-- Global Navigation -->
+    <nav class="sticky top-0 z-50 bg-background-light/85 backdrop-blur-md border-b border-zinc-100">
+        <div class="max-w-7xl mx-auto px-6 h-16 sm:h-20 flex items-center justify-between">
+            <a href="../index.html" class="shrink-0 text-xs sm:text-sm font-semibold tracking-wide hover:opacity-70 transition">
+                MUHAMAD IHLAL
             </a>
+            <div class="hidden md:flex space-x-8 lg:space-x-12 text-[11px] uppercase tracking-[0.2em] font-medium">
+                <a class="hover:text-zinc-500 transition-colors" href="../index.html">Projects</a>
+                <a class="hover:text-zinc-500 transition-colors" href="../pages/about.html">About</a>
+                <a class="hover:text-zinc-500 transition-colors" href="../pages/milestones.html">Milestones</a>
+                <a class="hover:text-zinc-500 transition-colors" href="../pages/journal.html">Journal</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/6287891964595?text=Halo%2C%20saya%20tertarik%20dengan%20portofolio%20Anda.%20Boleh%20saya%20bertanya%3F"
+                    target="_blank" rel="noopener noreferrer"
+                    class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 text-white text-[10px] uppercase tracking-widest font-medium transition hover:opacity-80">
+                    Contact Me
+                </a>
+                <button class="hamburger md:hidden text-zinc-800" id="hamburger" type="button"
+                    aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobilePanel">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
+    <!-- Mobile Menu Panel -->
+    <div class="mobile-panel" id="mobilePanel" aria-hidden="true">
+        <button class="mobile-panel-back" type="button" aria-label="Tutup menu" onclick="closeMobile()">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <a href="../index.html" class="mobile-link" onclick="closeMobile()">Projects</a>
+        <a href="../pages/about.html" class="mobile-link" onclick="closeMobile()">About</a>
+        <a href="../pages/milestones.html" class="mobile-link" onclick="closeMobile()">Milestones</a>
+        <a href="../pages/journal.html" class="mobile-link" onclick="closeMobile()">Journal</a>
+        <a href="https://wa.me/6287891964595?text=Halo%2C%20saya%20tertarik%20dengan%20portofolio%20Anda.%20Boleh%20saya%20bertanya%3F"
+            target="_blank" rel="noopener noreferrer"
+            class="mobile-link text-base flex items-center justify-center gap-2 mt-2" onclick="closeMobile()">
+            Contact Me
+        </a>
+    </div>
+
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-6 py-12 pb-24">
+    <main class="max-w-7xl mx-auto px-6 pt-10 sm:pt-14 pb-24">
 
         <!-- Hero Section -->
-        <div class="mb-16 fade-up">
-            <div class="flex flex-wrap items-start justify-between gap-6 mb-6">
-                <div>
-                    <div class="flex flex-wrap gap-3 mb-4">
-                        <span class="role-badge"><i class="fa-solid fa-paintbrush text-sm" aria-hidden="true"></i> Mata Kuliah Desain
-                            Grafis</span>
-                        <span class="role-badge"><i class="fa-solid fa-pen-ruler text-sm" aria-hidden="true"></i> UI/UX
-                            Prototype</span>
-                    </div>
-                    <h1 class="font-display italic text-5xl md:text-7xl text-zinc-800">
-                        Suara Kita
-                    </h1>
-                    <p class="text-lg text-zinc-500 mt-4 max-w-xl">Platform donasi online untuk berbagai campaign sosial
-                    </p>
-                </div>
-                <div class="flex gap-3">
-                    <span class="role-badge"><i class="fa-solid fa-hand-holding-heart text-sm" aria-hidden="true"></i> Donation
-                        Platform</span>
-                    <span class="role-badge"><i class="fa-solid fa-store text-sm" aria-hidden="true"></i> UMKM Donation</span>
-                </div>
-            </div>
+        <header class="project-hero fade-up">
+            <a href="../index.html" class="project-back-link mb-6">
+                <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+                <span>Back to Projects</span>
+            </a>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
-                <div class="lg:col-span-2">
-                    <p class="text-zinc-600 leading-relaxed text-base">
-                        <strong class="text-zinc-800">Suara Kita</strong> adalah web aplikasi donasi
-                        yang menghubungkan
-                        para donatur dengan campaign sosial yang membutuhkan bantuan.
-                    </p>
-                    <p class="text-zinc-500 text-sm mt-3">
-                        <strong class="font-semibold">Project Mata Kuliah Desain Grafis</strong> — Fokus pada
-                        perancangan UI/UX,
-                        design system, dan alur bisnis donasi. Belum diimplementasikan ke kode (prototype only).
-                    </p>
-                </div>
-                <div class="grid grid-cols-3 gap-3">
-                    <div class="stat-card">
-                        <div class="font-display italic text-2xl text-suara-red">14+</div>
-                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">Screens</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="font-display italic text-2xl text-suara-red">4</div>
-                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">User Flows</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="font-display italic text-2xl text-suara-red">100%</div>
-                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">Hi-Fi Prototype</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <p class="project-kicker mb-3">UI/UX Prototype Ã‚Â· Donation Platform</p>
+            <h1 class="project-title text-4xl sm:text-6xl lg:text-7xl">Suara Kita</h1>
+            <p class="project-subtitle mt-4 max-w-2xl">
+                Platform donasi online untuk berbagai campaign sosial
+            </p>
 
-        <!-- ========== EMBED PROTOTYPE: APPS (Mobile/User) ========== -->
-        <div class="mb-20 fade-up d2">
-            <div class="text-center mb-6">
-                <div class="inline-flex items-center gap-2 bg-suara-red/10 px-4 py-1.5 rounded-full mb-3">
-                    <i class="fa-solid fa-mobile-screen text-sm text-suara-red" aria-hidden="true"></i>
-                    <span class="text-[10px] uppercase tracking-wider text-suara-red">Interactive Prototype</span>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-start">
+                <div class="lg:col-span-7 space-y-3">
+                    <p class="text-zinc-600 leading-relaxed text-sm sm:text-base">
+                        <strong class="text-zinc-900 font-medium">Suara Kita</strong> adalah platform donasi digital
+                        yang menghubungkan para donatur dengan campaign sosial yang membutuhkan bantuan secara
+                        transparan.
+                    </p>
+                    <p class="text-zinc-500 text-xs sm:text-sm leading-relaxed">
+                        Proyek mata kuliah Desain Grafis yang berfokus pada perancangan UI/UX, design system, serta alur
+                        bisnis donasi (prototype only).
+                    </p>
                 </div>
-                <h2 class="font-display italic text-3xl md:text-4xl">Aplikasi User (Mobile)</h2>
-                <p class="text-zinc-500 mt-2 max-w-2xl mx-auto">Tampilan untuk donatur — cari campaign, donasi, pantau
-                    progress</p>
+                <div class="lg:col-span-5 project-meta-strip">
+                    <div class="project-meta-cell">
+                        <div class="project-meta-value">14+</div>
+                        <div class="project-meta-label">Screens</div>
+                    </div>
+                    <div class="project-meta-cell">
+                        <div class="project-meta-value">4</div>
+                        <div class="project-meta-label">User Flows</div>
+                    </div>
+                    <div class="project-meta-cell">
+                        <div class="project-meta-value">Hi-Fi</div>
+                        <div class="project-meta-label">Prototype</div>
+                    </div>
+                </div>
             </div>
+        </header>
+
+        <!-- Prototype Mobile -->
+        <section class="project-section fade-up d2" aria-labelledby="suarakita-mobile-title">
+            <header class="project-section-header">
+                <p class="project-section-kicker">Interactive Prototype</p>
+                <h2 id="suarakita-mobile-title" class="project-section-title">Aplikasi User (Mobile)</h2>
+                <p class="project-section-desc">Tampilan untuk donatur Ã¢â‚¬â€ telusuri campaign, berdonasi, dan pantau
+                    progress secara langsung.</p>
+            </header>
 
             <div class="mockup-frame">
                 <div class="mockup-header">
                     <div class="mockup-dot"></div>
                     <div class="mockup-dot"></div>
                     <div class="mockup-dot"></div>
-                    <div class="text-[10px] text-zinc-400 ml-3">Figma Prototype · Suara Kita Mobile App</div>
-                    <div class="ml-auto">
-                        <span class="platform-badge"><i class="fa-solid fa-mobile-screen-button text-[12px]" aria-hidden="true"></i> Mobile
-                            · User Side</span>
-                    </div>
+                    <span class="text-[11px] text-zinc-500 ml-3">Figma Prototype Ã‚Â· Suara Kita Mobile App</span>
                 </div>
-                <div class="embed-container" style="min-height: 600px; padding: 0;">
-                    <!-- Embed Figma Prototype -->
+                <div class="embed-container" style="min-height: 600px;">
                     <iframe style="border: none; width: 100%; height: 600px; display: block;"
                         src="https://www.figma.com/proto/K63jBaRG8p4wbPEFg0Nc1E/Suara-Kita--Design-Grafis----Kelompok-Bahagia?node-id=900-13174&scaling=scale-down&content-scaling=fixed&page-id=167%3A9&starting-point-node-id=900%3A12994&embed_host=share"
-                        allowfullscreen>
+                        title="Suara Kita Mobile Prototype" allowfullscreen>
                     </iframe>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- ========== EMBED PROTOTYPE: DASHBOARD (Admin/Web) ========== -->
-        <div class="mb-20 fade-up d3">
-            <div class="text-center mb-6">
-                <div class="inline-flex items-center gap-2 bg-suara-red/10 px-4 py-1.5 rounded-full mb-3">
-                    <i class="fa-solid fa-table-columns text-sm text-suara-red" aria-hidden="true"></i>
-                    <span class="text-[10px] uppercase tracking-wider text-suara-red">Admin Dashboard</span>
-                </div>
-                <h2 class="font-display italic text-3xl md:text-4xl">Dashboard Admin</h2>
-                <p class="text-zinc-500 mt-2 max-w-2xl mx-auto">Kelola campaign, verifikasi donasi, pantau transparansi
-                    dana</p>
-            </div>
+        <!-- Prototype Admin Dashboard -->
+        <section class="project-section fade-up d3" aria-labelledby="suarakita-admin-title">
+            <header class="project-section-header">
+                <p class="project-section-kicker">Admin Dashboard</p>
+                <h2 id="suarakita-admin-title" class="project-section-title">Dashboard Admin</h2>
+                <p class="project-section-desc">Panel pengelolaan campaign, verifikasi donasi, dan transparansi
+                    penyaluran dana.</p>
+            </header>
 
             <div class="mockup-frame">
                 <div class="mockup-header">
                     <div class="mockup-dot"></div>
                     <div class="mockup-dot"></div>
                     <div class="mockup-dot"></div>
-                    <div class="text-[10px] text-zinc-400 ml-3">Figma Prototype · Suara Kita Admin Dashboard</div>
-                    <div class="ml-auto">
-                        <span class="platform-badge"><i class="fa-solid fa-desktop text-[12px]" aria-hidden="true"></i> Web ·
-                            Admin Side</span>
-                    </div>
+                    <span class="text-[11px] text-zinc-500 ml-3">Figma Prototype Ã‚Â· Suara Kita Admin Dashboard</span>
                 </div>
-                <div class="embed-container" style="min-height: 550px; padding: 0;">
-                    <!-- Embed Figma Prototype -->
+                <div class="embed-container" style="min-height: 550px;">
                     <iframe style="border: none; width: 100%; height: 550px; display: block;"
                         src="https://www.figma.com/proto/K63jBaRG8p4wbPEFg0Nc1E/Suara-Kita--Design-Grafis----Kelompok-Bahagia?node-id=634-3677&scaling=scale-down&content-scaling=fixed&page-id=136%3A2&starting-point-node-id=634%3A3672&embed_host=share"
-                        allowfullscreen>
+                        title="Suara Kita Admin Dashboard Prototype" allowfullscreen>
                     </iframe>
                 </div>
             </div>
-        </div>
-        <!-- ========== BUSINESS FLOW / ALUR BISNIS ========== -->
-        <div class="mb-20 fade-up d4">
-            <div class="text-center mb-10">
-                <p class="text-[10px] uppercase tracking-[0.35em] text-suara-red mb-2">Business Flow</p>
-                <h2 class="font-display italic text-3xl md:text-4xl">Alur Bisnis Suara Kita</h2>
-            </div>
+        </section>
+
+        <!-- Business Flow -->
+        <section class="project-section fade-up d4" aria-labelledby="suarakita-flow-title">
+            <header class="project-section-header">
+                <p class="project-section-kicker">Business Flow</p>
+                <h2 id="suarakita-flow-title" class="project-section-title">Alur Bisnis Suara Kita</h2>
+            </header>
 
             <div class="business-flow">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div class="business-step">
-                        <div class="step-number-bisnis">1</div>
+                        <div class="step-number-bisnis">01</div>
                         <div>
-                            <h3 class="font-semibold text-lg mb-2">Donatur (User App)</h3>
-                            <p class="text-sm text-zinc-500">Registrasi → Login → Jelajahi campaign → Pilih campaign →
-                                Input nominal donasi → Pilih metode pembayaran → Konfirmasi donasi → Terima e-receipt
+                            <h3 class="font-semibold text-base text-zinc-900 mb-1.5">Donatur (User App)</h3>
+                            <p class="text-sm text-zinc-500 leading-relaxed">Registrasi Ã¢â€ â€™ Login Ã¢â€ â€™ Jelajahi campaign Ã¢â€ â€™
+                                Pilih campaign Ã¢â€ â€™ Input nominal Ã¢â€ â€™ Pilih metode pembayaran Ã¢â€ â€™ Konfirmasi Ã¢â€ â€™ Terima e-receipt.
                             </p>
                         </div>
                     </div>
 
                     <div class="business-step">
-                        <div class="step-number-bisnis">2</div>
+                        <div class="step-number-bisnis">02</div>
                         <div>
-                            <h3 class="font-semibold text-lg mb-2">Campaign Creator</h3>
-                            <p class="text-sm text-zinc-500">Registrasi → Verifikasi identitas → Buat campaign → Upload
-                                detail & target donasi → Submit review → Campaign aktif → Pantau progress</p>
+                            <h3 class="font-semibold text-base text-zinc-900 mb-1.5">Campaign Creator</h3>
+                            <p class="text-sm text-zinc-500 leading-relaxed">Registrasi Ã¢â€ â€™ Verifikasi identitas Ã¢â€ â€™ Buat
+                                campaign Ã¢â€ â€™ Upload detail &amp; target donasi Ã¢â€ â€™ Submit review Ã¢â€ â€™ Campaign aktif Ã¢â€ â€™ Pantau
+                                progress.</p>
                         </div>
                     </div>
 
                     <div class="business-step">
-                        <div class="step-number-bisnis">3</div>
+                        <div class="step-number-bisnis">03</div>
                         <div>
-                            <h3 class="font-semibold text-lg mb-2">Admin (Dashboard)</h3>
-                            <p class="text-sm text-zinc-500">Login admin → Verifikasi campaign → Pantau donasi masuk →
-                                Proses pencairan dana → Update laporan transparansi → Kelola user</p>
+                            <h3 class="font-semibold text-base text-zinc-900 mb-1.5">Admin (Dashboard)</h3>
+                            <p class="text-sm text-zinc-500 leading-relaxed">Login admin Ã¢â€ â€™ Verifikasi campaign Ã¢â€ â€™ Pantau
+                                donasi masuk Ã¢â€ â€™ Proses pencairan dana Ã¢â€ â€™ Update laporan transparansi Ã¢â€ â€™ Kelola user.</p>
                         </div>
                     </div>
 
                     <div class="business-step">
-                        <div class="step-number-bisnis">4</div>
+                        <div class="step-number-bisnis">04</div>
                         <div>
-                            <h3 class="font-semibold text-lg mb-2">Bantuan Pendidikan</h3>
-                            <p class="text-sm text-zinc-500">Sekolah mengajukan bantuan → Verifikasi kebutuhan → Dana
-                                pendidikan disalurkan → Pembelian alat sekolah → Laporan penggunaan</p>
+                            <h3 class="font-semibold text-base text-zinc-900 mb-1.5">Bantuan Pendidikan</h3>
+                            <p class="text-sm text-zinc-500 leading-relaxed">Sekolah mengajukan bantuan Ã¢â€ â€™ Verifikasi
+                                kebutuhan Ã¢â€ â€™ Dana disalurkan Ã¢â€ â€™ Pengadaan alat sekolah Ã¢â€ â€™ Laporan penggunaan.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="flow-arrow-down">
-                    <i class="fa-solid fa-angles-down" aria-hidden="true"></i>
+                    <i class="fa-solid fa-angles-down text-sm" aria-hidden="true"></i>
                 </div>
 
-                <div class="text-center pt-4">
-                    <div class="inline-block bg-suara-red/10 px-4 py-2 rounded-full">
-                        <p class="text-[10px] uppercase tracking-wider text-suara-red">Monetization: 5% platform fee
-                            dari setiap donasi</p>
-                    </div>
-                </div>
+                <p class="text-center text-[11px] uppercase tracking-widest text-zinc-500 pt-2">
+                    Monetization: 5% platform fee dari setiap donasi
+                </p>
             </div>
-        </div>
+        </section>
 
-        <!-- ========== DESIGN SYSTEM (Ringkasan) ========== -->
-        <div class="mb-20 fade-up d5">
-            <div class="text-center mb-10">
-                <p class="text-[10px] uppercase tracking-[0.35em] text-zinc-400 mb-2">Design System</p>
-                <h2 class="font-display italic text-3xl md:text-4xl">Identitas Visual</h2>
-            </div>
+        <!-- Design System -->
+        <section class="project-section fade-up d5" aria-labelledby="suarakita-ds-title">
+            <header class="project-section-header">
+                <p class="project-section-kicker">Design System</p>
+                <h2 id="suarakita-ds-title" class="project-section-title">Identitas Visual</h2>
+            </header>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Color Palette -->
-                <div class="p-6 border border-zinc-200 rounded-2xl">
-                    <h3 class="font-semibold mb-4 flex items-center gap-2">
-                        <span class="text-lg"></span> Color Palette
-                    </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="project-panel">
+                    <h3 class="font-semibold text-sm uppercase tracking-wider text-zinc-800 mb-5">Color Palette</h3>
                     <div class="flex flex-wrap gap-5">
                         <div>
-                            <div class="color-swatch"
-                                style="background: #FFFFFF; border-radius: 16px; border: 1px solid #e0e0e0;"></div>
-                            <p class="text-[10px] mt-2 text-zinc-600">White<br>#FFFFFF</p>
+                            <div class="color-swatch" style="background: #FFFFFF;"></div>
+                            <p class="text-[11px] mt-2 text-zinc-600">White<br>#FFFFFF</p>
                         </div>
                         <div>
-                            <div class="color-swatch" style="background: #007BFF; border-radius: 16px;"></div>
-                            <p class="text-[10px] mt-2 text-zinc-600">Vibrant Blue<br>#007BFF</p>
+                            <div class="color-swatch" style="background: #007BFF;"></div>
+                            <p class="text-[11px] mt-2 text-zinc-600">Vibrant Blue<br>#007BFF</p>
                         </div>
                         <div>
-                            <div class="color-swatch" style="background: #FFF57E; border-radius: 16px;"></div>
-                            <p class="text-[10px] mt-2 text-zinc-600">Sunny Yellow<br>#FFF57E</p>
+                            <div class="color-swatch" style="background: #FFF57E;"></div>
+                            <p class="text-[11px] mt-2 text-zinc-600">Sunny Yellow<br>#FFF57E</p>
                         </div>
                     </div>
-                    <p class="text-xs text-zinc-500 mt-5">Warna putih sebagai base, biru untuk aksen CTA, kuning untuk
-                        highlight.</p>
+                    <p class="text-xs text-zinc-500 mt-5 leading-relaxed">Warna putih sebagai base, biru untuk aksen CTA,
+                        dan kuning untuk highlight informasi penting.</p>
                 </div>
 
-                <!-- Typography - Full Montserrat -->
-                <div class="p-6 border border-zinc-200 rounded-2xl">
-                    <h3 class="font-semibold mb-4 flex items-center gap-2">
-                        <span class="text-lg"></span> Typography
-                    </h3>
+                <div class="project-panel">
+                    <h3 class="font-semibold text-sm uppercase tracking-wider text-zinc-800 mb-5">Typography</h3>
                     <div class="space-y-4">
                         <div class="pb-3 border-b border-zinc-100">
-                            <p class="text-2xl font-bold" style="font-family: 'Montserrat', sans-serif;">Montserrat Bold</p>
-                            <p class="text-[9px] text-zinc-400 mt-1">Untuk heading utama & judul</p>
+                            <p class="text-2xl font-bold text-zinc-900">Montserrat Bold</p>
+                            <p class="text-[11px] text-zinc-400 mt-1">Untuk heading utama &amp; judul</p>
                         </div>
                         <div class="pb-3 border-b border-zinc-100">
-                            <p class="text-xl font-semibold" style="font-family: 'Montserrat', sans-serif;">Montserrat SemiBold
-                            </p>
-                            <p class="text-[9px] text-zinc-400 mt-1">Untuk subheading & navigasi</p>
+                            <p class="text-lg font-semibold text-zinc-800">Montserrat SemiBold</p>
+                            <p class="text-[11px] text-zinc-400 mt-1">Untuk subheading &amp; navigasi</p>
                         </div>
                         <div>
-                            <p class="text-base font-medium" style="font-family: 'Montserrat', sans-serif;">Montserrat Medium</p>
-                            <p class="text-[9px] text-zinc-400 mt-1">Untuk label & tombol CTA</p>
-                        </div>
-                        <div>
-                            <p class="text-sm" style="font-family: 'Montserrat', sans-serif;">Montserrat Regular</p>
-                            <p class="text-[9px] text-zinc-400 mt-1">Untuk body text & caption</p>
+                            <p class="text-sm text-zinc-700">Montserrat Regular</p>
+                            <p class="text-[11px] text-zinc-400 mt-1">Untuk body text &amp; caption</p>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- ========== GALLERY SCREENSHOT (Optional) ========== -->
-        <div class="mb-20 fade-up d5">
-            <div class="text-center mb-10">
-                <p class="text-[10px] uppercase tracking-[0.35em] text-suara-red mb-2">Screen Gallery</p>
-                <h2 class="font-display italic text-3xl md:text-4xl">Preview Screenshot</h2>
-                <p class="text-zinc-500 mt-2">Klik gambar untuk melihat detail</p>
-            </div>
+        <!-- Screen Gallery -->
+        <section class="fade-up d5" aria-labelledby="suarakita-gallery-title">
+            <header class="project-section-header">
+                <p class="project-section-kicker">Screen Gallery</p>
+                <h2 id="suarakita-gallery-title" class="project-section-title">Preview Screenshot</h2>
+                <p class="project-section-desc">Klik gambar untuk melihat detail tampilan.</p>
+            </header>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4" id="screenshotGrid">
-                <!-- Screenshot items akan di-generate JavaScript -->
-            </div>
-        </div>
-
-        <!-- Note -->
-        <div class="mt-16 text-center text-[10px] uppercase tracking-widest text-zinc-400">
-            <i class="fa-solid fa-paintbrush text-sm align-middle" aria-hidden="true"></i> Project Mata Kuliah Desain Grafis · UI/UX
-            Prototype Only · Not Yet Implemented
-        </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4" id="screenshotGrid"></div>
+        </section>
 
     </main>
 
     <!-- Lightbox Modal -->
     <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Tutup preview gambar">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
         <div class="lightbox-content">
             <img id="lightboxImg" src="" alt="Screen Preview">
         </div>
@@ -608,42 +317,41 @@
                             <span class="site-footer-action-icon"><img src="../assets/icons/whatsapp.svg" alt="" width="20" height="20" aria-hidden="true"></span>
                             <span>Chat via WhatsApp</span>
                         </a>
-                <a class="site-footer-contact-link site-footer-email-row" href="mailto:ihlalkuliah@gmail.com" aria-label="ihlalkuliah@gmail.com">
-                    <span class="site-footer-action-icon"><img src="../assets/icons/email.svg" alt="" width="20" height="20" aria-hidden="true"></span>
-                    <span>ihlalkuliah@gmail.com</span>
-                </a>
+                        <a class="site-footer-contact-link site-footer-email-row" href="mailto:ihlalkuliah@gmail.com" aria-label="ihlalkuliah@gmail.com">
+                            <span class="site-footer-action-icon"><img src="../assets/icons/email.svg" alt="" width="20" height="20" aria-hidden="true"></span>
+                            <span>ihlalkuliah@gmail.com</span>
+                        </a>
                     </div>
                 </section>
                 <section class="site-footer-column" aria-labelledby="site-footer-social-heading">
                     <h3 id="site-footer-social-heading" class="site-footer-column-heading">Media Sosial</h3>
                     <nav class="site-footer-socials" aria-label="Media sosial">
-                    <a class="site-footer-social-link" href="https://linkedin.com/in/muhamadihlal" target="_blank" rel="noopener noreferrer">
-                        <img src="../assets/icons/linkedin.svg" alt="" width="18" height="18" aria-hidden="true">LinkedIn
-                    </a>
-                    <a class="site-footer-social-link" href="https://instagram.com/potatochipf" target="_blank" rel="noopener noreferrer">
-                        <img src="../assets/icons/instagram.svg" alt="" width="18" height="18" aria-hidden="true">Instagram
-                    </a>
-                    <a class="site-footer-social-link" href="https://github.com/potatochipf" target="_blank" rel="noopener noreferrer">
-                        <img src="../assets/icons/github.svg" alt="" width="18" height="18" aria-hidden="true">GitHub
-                    </a>
-                    <a class="site-footer-social-link" href="https://pinterest.com/potatohipf" target="_blank" rel="noopener noreferrer">
-                        <img src="../assets/icons/pinterest.svg" alt="" width="18" height="18" aria-hidden="true">Pinterest
-                    </a>
-                    <a class="site-footer-social-link" href="https://tiktok.com/@potatochipfaja" target="_blank" rel="noopener noreferrer">
-                        <img src="../assets/icons/tiktok.svg" alt="" width="18" height="18" aria-hidden="true">TikTok
-                    </a>
-                </nav>
+                        <a class="site-footer-social-link" href="https://linkedin.com/in/muhamadihlal" target="_blank" rel="noopener noreferrer">
+                            <img src="../assets/icons/linkedin.svg" alt="" width="18" height="18" aria-hidden="true">LinkedIn
+                        </a>
+                        <a class="site-footer-social-link" href="https://instagram.com/potatochipf" target="_blank" rel="noopener noreferrer">
+                            <img src="../assets/icons/instagram.svg" alt="" width="18" height="18" aria-hidden="true">Instagram
+                        </a>
+                        <a class="site-footer-social-link" href="https://github.com/potatochipf" target="_blank" rel="noopener noreferrer">
+                            <img src="../assets/icons/github.svg" alt="" width="18" height="18" aria-hidden="true">GitHub
+                        </a>
+                        <a class="site-footer-social-link" href="https://pinterest.com/potatohipf" target="_blank" rel="noopener noreferrer">
+                            <img src="../assets/icons/pinterest.svg" alt="" width="18" height="18" aria-hidden="true">Pinterest
+                        </a>
+                        <a class="site-footer-social-link" href="https://tiktok.com/@potatochipfaja" target="_blank" rel="noopener noreferrer">
+                            <img src="../assets/icons/tiktok.svg" alt="" width="18" height="18" aria-hidden="true">TikTok
+                        </a>
+                    </nav>
                 </section>
             </div>
             <div class="site-footer-bottom">
-                <span>© <span data-copyright-year>2026</span> Muhamad Ihlal</span>
+                <span>Ã‚Â© <span data-copyright-year>2026</span> Muhamad Ihlal</span>
                 <span>All rights reserved.</span>
             </div>
         </div>
     </footer>
 
     <script>
-        // Screenshot data - GANTI DENGAN GAMBAR ASLI ANDA
         const screenshots = [
             { src: "../assets/project/suarakita/home.webp", caption: "Home - Mobile" },
             { src: "../assets/project/suarakita/detail-campaign.webp", caption: "Detail Campaign" },
@@ -659,28 +367,26 @@
             if (!container) return;
 
             container.innerHTML = screenshots.map((item, idx) => `
-                <div class="cursor-pointer rounded-xl overflow-hidden border border-zinc-100 hover:border-suara-red transition-all hover:scale-105" data-index="${idx}">
-                    <img src="${item.src}" alt="${item.caption}" class="w-full h-auto" onerror="this.src='https://placehold.co/300x500/000000/white?text=${item.caption}'">
-                    <div class="p-2 text-center text-[9px] text-zinc-500">${item.caption}</div>
+                <div class="screenshot-item" data-index="${idx}">
+                    <img src="${item.src}" alt="${item.caption}" loading="lazy" decoding="async">
+                    <div class="screenshot-caption">${item.caption}</div>
                 </div>
             `).join("");
 
             document.querySelectorAll('#screenshotGrid > div').forEach(item => {
                 item.addEventListener('click', () => {
-                    const idx = parseInt(item.dataset.index);
+                    const idx = parseInt(item.dataset.index, 10);
                     openLightbox(idx);
                 });
             });
         }
 
-        let currentIndex = 0;
         const lightbox = document.getElementById("lightbox");
         const lightboxImg = document.getElementById("lightboxImg");
 
         function openLightbox(index) {
             if (screenshots[index]) {
-                currentIndex = index;
-                lightboxImg.src = screenshots[currentIndex].src;
+                lightboxImg.src = screenshots[index].src;
                 lightbox.classList.add("active");
                 document.body.style.overflow = "hidden";
             }
@@ -705,7 +411,6 @@
                 if (lightbox.classList.contains('active') && e.key === 'Escape') closeLightbox();
             });
         });
-
     </script>
     <script src="../js/site.js"></script>
 </body>

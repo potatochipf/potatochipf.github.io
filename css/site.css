@@ -88,6 +88,10 @@ button:not([class]) {
     background: #1ebe5d;
 }
 
+html {
+    scrollbar-gutter: stable;
+}
+
 body,
 body * {
     letter-spacing: 0 !important;

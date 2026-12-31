@@ -6,6 +6,28 @@
         });
     };
 
+    const initMobileMenu = () => {
+        if (typeof window.closeMobile === 'function') return;
+
+        const hamburger = document.getElementById('hamburger');
+        const panel = document.getElementById('mobilePanel');
+        if (!hamburger || !panel) return;
+
+        window.closeMobile = function () {
+            panel.classList.remove('open');
+            panel.setAttribute('aria-hidden', 'true');
+            hamburger.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
+        };
+
+        hamburger.addEventListener('click', () => {
+            const isOpen = panel.classList.toggle('open');
+            panel.setAttribute('aria-hidden', String(!isOpen));
+            hamburger.classList.toggle('open', isOpen);
+            hamburger.setAttribute('aria-expanded', String(isOpen));
+        });
+    };
+
     const initGlassCursor = () => {
         const supportsFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -116,36 +138,9 @@
         });
     };
 
-    const initAutoNav = () => {
-        const nav = document.querySelector('[data-site-nav]');
-        if (!nav) return;
-        const hamburger = document.getElementById('hamburger');
-        const panel = document.getElementById('mobilePanel');
-
-        if (hamburger && panel) {
-            hamburger.addEventListener('click', () => {
-                const isOpen = panel.classList.toggle('open');
-                hamburger.classList.toggle('open', isOpen);
-                hamburger.setAttribute('aria-expanded', String(isOpen));
-                panel.setAttribute('aria-hidden', String(!isOpen));
-            });
-        }
-
-        window.closeMobile = () => {
-            if (panel) {
-                panel.classList.remove('open');
-                panel.setAttribute('aria-hidden', 'true');
-            }
-            if (hamburger) {
-                hamburger.classList.remove('open');
-                hamburger.setAttribute('aria-expanded', 'false');
-            }
-        };
-    };
-
     const init = () => {
         updateCopyrightYear();
-        initAutoNav();
+        initMobileMenu();
         initGlassCursor();
     };
 

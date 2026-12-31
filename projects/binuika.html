@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Binuika</title>
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport" />
+    <title>BINUIKA | Muhamad Ihlal</title>
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300..900;1,300..900&display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
     <link rel="icon" type="image/png" href="../assets/image/profil/logo.png">
@@ -20,10 +19,6 @@
                     colors: {
                         primary: "#1a1a1a",
                         "background-light": "#ffffff",
-                        "binuika-green": "#000000",
-                        "binuika-lime": "#8BC34A",
-                        "binuika-teal": "#009688",
-                        "binuika-earth": "#795548",
                     },
                     fontFamily: {
                         display: ["Montserrat", "sans-serif"],
@@ -33,569 +28,290 @@
             },
         };
     </script>
-    <style>
-        /* Role badges */
-        .role-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 20px;
-            border-radius: 100px;
-            border: 1px solid rgba(161, 161, 170, 0.3);
-            font-size: 12px;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            transition: all 0.3s;
-        }
-
-        .role-badge:hover {
-            border-color: #000000;
-            background: #000000;
-            color: white;
-        }
-
-        /* Process steps */
-        .process-step {
-            display: flex;
-            gap: 20px;
-            padding: 24px;
-            border: 1px solid rgba(161, 161, 170, 0.15);
-            border-radius: 20px;
-            transition: all 0.3s;
-        }
-
-        .process-step:hover {
-            border-color: rgba(46, 125, 50, 0.4);
-            transform: translateX(8px);
-        }
-
-        .step-number {
-            width: 48px;
-            height: 48px;
-            background: #ffffff;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: "Montserrat", sans-serif;
-            font-size: 24px;
-            font-weight: 700;
-            color: #000000;
-            flex-shrink: 0;
-        }
-
-
-        /* Feature card */
-        .feature-card {
-            padding: 24px 20px;
-            border: 1px solid rgba(161, 161, 170, 0.15);
-            border-radius: 20px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-        .feature-card:hover {
-            border-color: #000000;
-            background: rgba(46, 125, 50, 0.03);
-            transform: translateY(-6px);
-        }
-
-        /* Color swatch */
-        .color-swatch {
-            width: 70px;
-            height: 70px;
-            border-radius: 16px;
-            transition: transform 0.3s;
-        }
-
-        .color-swatch:hover {
-            transform: scale(1.05);
-        }
-
-        /* Mockup frame */
-        .mockup-frame {
-            background: #f4f4f5;
-            border-radius: 32px;
-            overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-        }
-
-
-        .mockup-header {
-            background: #e4e4e7;
-            padding: 12px 20px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-
-        .mockup-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: #d4d4d8;
-        }
-
-        /* Screenshot grid */
-        .screenshot-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 24px;
-        }
-
-        .screenshot-item {
-            cursor: pointer;
-            border-radius: 24px;
-            overflow: hidden;
-            transition: all 0.3s;
-            border: 1px solid rgba(161, 161, 170, 0.15);
-            background: #f9f9f9;
-        }
-
-
-        .screenshot-item:hover {
-            transform: translateY(-6px);
-            border-color: #000000;
-            box-shadow: 0 20px 30px -12px rgba(46, 125, 50, 0.2);
-        }
-
-        .screenshot-item img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .screenshot-caption {
-            padding: 12px;
-            text-align: center;
-            font-size: 10px;
-            color: #71717a;
-            border-top: 1px solid rgba(161, 161, 170, 0.1);
-        }
-
-        /* Lightbox */
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.95);
-            z-index: 1000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease;
-        }
-
-        .lightbox.active {
-            opacity: 1;
-            pointer-events: auto;
-        }
-
-        .lightbox-content {
-            max-width: 90vw;
-            max-height: 90vh;
-        }
-
-        .lightbox-content img {
-            max-width: 100%;
-            max-height: 90vh;
-            object-fit: contain;
-            border-radius: 12px;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            color: white;
-            cursor: pointer;
-            font-size: 40px;
-            background: none;
-            border: none;
-        }
-
-        /* Fade animations */
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(24px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-up {
-            animation: fadeUp 0.6s ease both;
-        }
-
-        .d1 {
-            animation-delay: 0.05s;
-        }
-
-        .d2 {
-            animation-delay: 0.15s;
-        }
-
-        .d3 {
-            animation-delay: 0.25s;
-        }
-
-        .d4 {
-            animation-delay: 0.35s;
-        }
-
-        .d5 {
-            animation-delay: 0.45s;
-        }
-
-        .d6 {
-            animation-delay: 0.55s;
-        }
-
-        /* Stat card */
-        .stat-card {
-            background: #f4f4f5;
-            padding: 20px;
-            border-radius: 20px;
-            text-align: center;
-            transition: all 0.3s;
-        }
-
-
-        .stat-card:hover {
-            transform: translateY(-4px);
-        }
-
-        /* Flow indicator */
-        .flow-arrow {
-            display: flex;
-            justify-content: center;
-            padding: 8px 0;
-        }
-
-        .flow-arrow .fa-solid {
-            color: #000000;
-            animation: bounceX 1.5s ease-in-out infinite;
-        }
-
-        @keyframes bounceX {
-
-            0%,
-            100% {
-                transform: translateX(0);
-            }
-
-            50% {
-                transform: translateX(8px);
-            }
-        }
-
-        /* User flow card */
-        .flow-card {
-            background: rgba(46, 125, 50, 0.05);
-            border-radius: 16px;
-            padding: 20px;
-            border-left: 3px solid #000000;
-        }
-
-        .flow-card {
-            background: transparent;
-            border-radius: 20px;
-            padding: 24px;
-            border: 1.5px solid #1a1a1a;
-            transition: all 0.3s ease;
-        }
-
-
-        .flow-card:hover {
-            transform: translateY(-4px);
-            background: rgba(0, 0, 0, 0.02);
-        }
-
-
-        .flow-arrow {
-            margin-top: 16px;
-            text-align: right;
-            color: #1a1a1a;
-        }
-
-    </style>
     <link href="../css/site.css" rel="stylesheet" />
+    <link href="../css/project.css" rel="stylesheet" />
 </head>
 
-<body
-    class="bg-white text-zinc-900 font-sans">
+<body class="bg-background-light text-zinc-900 font-sans">
 
-    <!-- Navigation -->
-    <nav
-        class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-zinc-100">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-            <a href="../index.html" class="site-back-button shrink-0 flex items-center gap-2">
-                <i class="fa-solid fa-arrow-left text-sm" aria-hidden="true"></i>
-                <span class="text-[10px] uppercase tracking-[0.2em] font-bold">Back to Projects</span>
+    <!-- Global Navigation -->
+    <nav class="sticky top-0 z-50 bg-background-light/85 backdrop-blur-md border-b border-zinc-100">
+        <div class="max-w-7xl mx-auto px-6 h-16 sm:h-20 flex items-center justify-between">
+            <a href="../index.html" class="shrink-0 text-xs sm:text-sm font-semibold tracking-wide hover:opacity-70 transition">
+                MUHAMAD IHLAL
             </a>
+            <div class="hidden md:flex space-x-8 lg:space-x-12 text-[11px] uppercase tracking-[0.2em] font-medium">
+                <a class="hover:text-zinc-500 transition-colors" href="../index.html">Projects</a>
+                <a class="hover:text-zinc-500 transition-colors" href="../pages/about.html">About</a>
+                <a class="hover:text-zinc-500 transition-colors" href="../pages/milestones.html">Milestones</a>
+                <a class="hover:text-zinc-500 transition-colors" href="../pages/journal.html">Journal</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="https://wa.me/6287891964595?text=Halo%2C%20saya%20tertarik%20dengan%20portofolio%20Anda.%20Boleh%20saya%20bertanya%3F"
+                    target="_blank" rel="noopener noreferrer"
+                    class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-zinc-900 text-white text-[10px] uppercase tracking-widest font-medium transition hover:opacity-80">
+                    Contact Me
+                </a>
+                <button class="hamburger md:hidden text-zinc-800" id="hamburger" type="button"
+                    aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobilePanel">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
+    <!-- Mobile Menu Panel -->
+    <div class="mobile-panel" id="mobilePanel" aria-hidden="true">
+        <button class="mobile-panel-back" type="button" aria-label="Tutup menu" onclick="closeMobile()">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+        <a href="../index.html" class="mobile-link" onclick="closeMobile()">Projects</a>
+        <a href="../pages/about.html" class="mobile-link" onclick="closeMobile()">About</a>
+        <a href="../pages/milestones.html" class="mobile-link" onclick="closeMobile()">Milestones</a>
+        <a href="../pages/journal.html" class="mobile-link" onclick="closeMobile()">Journal</a>
+        <a href="https://wa.me/6287891964595?text=Halo%2C%20saya%20tertarik%20dengan%20portofolio%20Anda.%20Boleh%20saya%20bertanya%3F"
+            target="_blank" rel="noopener noreferrer"
+            class="mobile-link text-base flex items-center justify-center gap-2 mt-2" onclick="closeMobile()">
+            Contact Me
+        </a>
+    </div>
+
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-6 py-12 pb-24">
+    <main class="max-w-7xl mx-auto px-6 pt-10 sm:pt-14 pb-24">
 
         <!-- Hero Section -->
-        <div class="mb-16 fade-up">
-            <div class="flex flex-wrap items-start justify-between gap-6 mb-6">
-                <div>
-                    <div class="flex flex-wrap gap-3 mb-4">
-                        <span class="role-badge"><i class="fa-solid fa-pen-ruler text-sm" aria-hidden="true"></i> UI/UX
-                            Prototype</span>
-                        <span class="role-badge"><i class="fa-solid fa-leaf text-sm" aria-hidden="true"></i> Waste Management</span>
+        <header class="project-hero fade-up">
+            <a href="../index.html" class="project-back-link mb-6">
+                <i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i>
+                <span>Back to Projects</span>
+            </a>
+
+            <p class="project-kicker mb-3">UI/UX Prototype Ã‚Â· Waste Management &amp; Eco E-Commerce</p>
+            <h1 class="project-title text-4xl sm:text-6xl lg:text-7xl">BINUIKA</h1>
+            <p class="project-subtitle mt-4 max-w-2xl">
+                Pemindai sampah, rekomendasi daur ulang, dan e-commerce produk daur ulang
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-8 items-start">
+                <p class="lg:col-span-7 text-zinc-600 leading-relaxed text-sm sm:text-base">
+                    <strong class="text-zinc-900 font-medium">BINUIKA</strong> adalah aplikasi mobile yang membantu
+                    pengguna mengidentifikasi jenis sampah melalui kamera, memberikan rekomendasi proses pengolahan yang
+                    tepat, serta menyediakan marketplace produk hasil daur ulang.
+                </p>
+                <div class="lg:col-span-5 project-meta-strip">
+                    <div class="project-meta-cell">
+                        <div class="project-meta-value">12+</div>
+                        <div class="project-meta-label">Screens</div>
                     </div>
-                    <h1 class="font-display italic text-5xl md:text-7xl text-zinc-800">
-                        BINUIKA
-                    </h1>
-                    <p class="text-lg text-zinc-500 mt-4 max-w-xl">Pemindai sampah + rekomendasi daur ulang + e-commerce
-                        produk daur ulang</p>
-                </div>
-                <div class="flex gap-3">
-                    <span class="role-badge"><i class="fa-solid fa-qrcode text-sm" aria-hidden="true"></i> Waste
-                        Scanner</span>
-                    <span class="role-badge"><i class="fa-solid fa-bag-shopping text-sm" aria-hidden="true"></i> Eco
-                        E-Commerce</span>
+                    <div class="project-meta-cell">
+                        <div class="project-meta-value">3</div>
+                        <div class="project-meta-label">Main Flows</div>
+                    </div>
+                    <div class="project-meta-cell">
+                        <div class="project-meta-value">Hi-Fi</div>
+                        <div class="project-meta-label">Prototype</div>
+                    </div>
                 </div>
             </div>
+        </header>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-8">
-                <div class="lg:col-span-2">
-                    <p class="text-zinc-600 leading-relaxed text-base">
-                        <strong class="text-zinc-800">BINUIKA</strong> (BInku NUIkan KAta) adalah
-                        aplikasi mobile yang membantu pengguna
-                        mengidentifikasi jenis sampah melalui kamera, memberikan rekomendasi proses pengolahan yang
-                        tepat,
-                        serta menyediakan marketplace untuk membeli produk daur ulang.
+        <!-- Problem Statement -->
+        <section class="project-section fade-up d2" aria-labelledby="binuika-problem-title">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
+                <div class="md:col-span-7">
+                    <p class="project-section-kicker">Problem Statement</p>
+                    <h2 id="binuika-problem-title" class="project-section-title mb-4">Mengapa BINUIKA?</h2>
+                    <p class="text-zinc-600 text-sm sm:text-base leading-relaxed">
+                        Banyak masyarakat masih bingung membedakan jenis sampah (organik, anorganik, B3) dan cara
+                        mengolahnya dengan benar. Di sisi lain, produk hasil daur ulang masih sulit ditemukan di
+                        marketplace umum. <strong class="text-zinc-900 font-medium">BINUIKA</strong> hadir untuk
+                        mengedukasi sekaligus memudahkan pengelolaan sampah sehari-hari.
                     </p>
                 </div>
-                <div class="grid grid-cols-3 gap-3">
-                    <div class="stat-card">
-                        <div class="font-display italic text-2xl text-binuika-green">12+</div>
-                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">Screens</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="font-display italic text-2xl text-binuika-green">3</div>
-                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">Main Flows</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="font-display italic text-2xl text-binuika-green">100%</div>
-                        <div class="text-[9px] uppercase tracking-wider text-zinc-400">Hi-Fi Prototype</div>
-                    </div>
+                <div class="md:col-span-5 project-panel-muted">
+                    <p class="project-section-kicker mb-4">Target Audience</p>
+                    <ul class="space-y-3.5 text-sm text-zinc-700">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-house text-zinc-500 text-xs" aria-hidden="true"></i>
+                            <span>Rumah tangga &amp; individu peduli lingkungan</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-building text-zinc-500 text-xs" aria-hidden="true"></i>
+                            <span>UKM &amp; komunitas daur ulang</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-graduation-cap text-zinc-500 text-xs" aria-hidden="true"></i>
+                            <span>Sekolah &amp; institusi pendidikan</span>
+                        </li>
+                    </ul>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- ========== PROBLEM STATEMENT ========== -->
-        <div class="mb-20 fade-up d2">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-                <div>
-                    <p class="text-[10px] uppercase tracking-[0.35em] text-binuika-green mb-2">Problem Statement</p>
-                    <h2 class="font-display italic text-3xl md:text-4xl mb-4">Mengapa BINUIKA?</h2>
-                    <p class="text-zinc-600 leading-relaxed">
-                        Banyak orang masih bingung membedakan jenis sampah (organik, anorganik, B3) dan tidak tahu
-                        bagaimana cara mengolahnya dengan benar. Selain itu, produk daur ulang masih sulit ditemukan
-                        di marketplace konvensional. <strong class="font-semibold">BINUIKA hadir sebagai solusi</strong>
-                        untuk
-                        mengedukasi dan memudahkan masyarakat dalam pengelolaan sampah.
-                    </p>
-                </div>
-                <div class="bg-binuika-green/5 rounded-2xl p-6 border border-binuika-green/20">
-                    <p class="text-[10px] uppercase tracking-widest text-binuika-green mb-3">Target Audience</p>
-                    <div class="space-y-3">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-house text-binuika-green" aria-hidden="true"></i>
-                            <span class="text-sm">Rumah tangga & individu peduli lingkungan</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-building text-binuika-green" aria-hidden="true"></i>
-                            <span class="text-sm">UKM & komunitas daur ulang</span>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-graduation-cap text-binuika-green" aria-hidden="true"></i>
-                            <span class="text-sm">Sekolah & institusi pendidikan</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <!-- User Flow -->
+        <section class="project-section fade-up d3" aria-labelledby="binuika-flow-title">
+            <header class="project-section-header">
+                <p class="project-section-kicker">User Flow</p>
+                <h2 id="binuika-flow-title" class="project-section-title">Alur Pengguna</h2>
+            </header>
 
-        <!-- ========== USER FLOW ========== -->
-        <!-- ========== USER FLOW ========== -->
-        <div class="mb-20 fade-up d3">
-            <div class="text-center mb-10">
-                <p class="text-[10px] uppercase tracking-[0.35em] text-zinc-400 mb-2">User Flow</p>
-                <h2 class="font-display italic text-3xl md:text-4xl">Alur Pengguna</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <div class="flow-card">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="font-semibold">Flow 1: Scan Sampah</span>
+                    <div>
+                        <h3 class="font-semibold text-base text-zinc-900 mb-2">Flow 1 Ã‚Â· Scan Sampah</h3>
+                        <p class="text-xs sm:text-sm text-zinc-500 leading-relaxed">Buka kamera Ã¢â€ â€™ Scan sampah Ã¢â€ â€™
+                            Identifikasi jenis Ã¢â€ â€™ Dapat rekomendasi pengolahan.</p>
                     </div>
-                    <p class="text-xs text-zinc-500">Buka kamera → Scan sampah → Identifikasi jenis → Dapat rekomendasi
-                        pengolahan</p>
-                    <div class="flow-arrow"><span class="text-sm">→</span></div>
+                    <div class="flow-arrow"><span class="text-sm">Ã¢â€ â€™</span></div>
                 </div>
                 <div class="flow-card">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="font-semibold">Flow 2: Cari Pengolahan</span>
+                    <div>
+                        <h3 class="font-semibold text-base text-zinc-900 mb-2">Flow 2 Ã‚Â· Cari Pengolahan</h3>
+                        <p class="text-xs sm:text-sm text-zinc-500 leading-relaxed">Cari manual berdasarkan kategori Ã¢â€ â€™
+                            Lihat langkah-langkah Ã¢â€ â€™ Simpan ke bookmark.</p>
                     </div>
-                    <p class="text-xs text-zinc-500">Cari manual berdasarkan kategori → Lihat langkah-langkah → Simpan
-                        ke bookmark</p>
-                    <div class="flow-arrow"><span class="text-sm">→</span></div>
+                    <div class="flow-arrow"><span class="text-sm">Ã¢â€ â€™</span></div>
                 </div>
                 <div class="flow-card">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="font-semibold">Flow 3: Beli Produk</span>
+                    <div>
+                        <h3 class="font-semibold text-base text-zinc-900 mb-2">Flow 3 Ã‚Â· Beli Produk</h3>
+                        <p class="text-xs sm:text-sm text-zinc-500 leading-relaxed">Jelajahi marketplace Ã¢â€ â€™ Pilih produk
+                            daur ulang Ã¢â€ â€™ Checkout Ã¢â€ â€™ Pesanan dikirim.</p>
                     </div>
-                    <p class="text-xs text-zinc-500">Jelajahi marketplace → Pilih produk daur ulang → Checkout → Pesanan
-                        dikirim</p>
+                    <div class="flow-arrow"><span class="text-sm">Ã¢Å“â€œ</span></div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- ========== DESIGN SYSTEM ========== -->
-        <div class="mb-20 fade-up d4">
-            <div class="text-center mb-10">
-                <p class="text-[10px] uppercase tracking-[0.35em] text-binuika-green mb-2">Design System</p>
-                <h2 class="font-display italic text-3xl md:text-4xl">Identitas Visual BINUIKA</h2>
-            </div>
+        <!-- Design System -->
+        <section class="project-section fade-up d4" aria-labelledby="binuika-ds-title">
+            <header class="project-section-header">
+                <p class="project-section-kicker">Design System</p>
+                <h2 id="binuika-ds-title" class="project-section-title">Identitas Visual BINUIKA</h2>
+            </header>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <!-- Color Palette -->
-                <div class="p-6 border border-zinc-100 rounded-2xl">
-                    <h3 class="font-semibold mb-4 flex items-center gap-2"><i class="fa-solid fa-palette text-binuika-green" aria-hidden="true"></i> Color Palette</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="project-panel">
+                    <h3 class="font-semibold text-sm uppercase tracking-wider text-zinc-800 mb-5">Color Palette</h3>
                     <div class="flex flex-wrap gap-5">
                         <div>
-                            <div class="color-swatch" style="background: #28A745; border-radius: 16px;"></div>
-                            <p class="text-[10px] mt-2 text-zinc-500">Forest Green<br>#28A745</p>
+                            <div class="color-swatch" style="background: #28A745;"></div>
+                            <p class="text-[11px] mt-2 text-zinc-500">Forest Green<br>#28A745</p>
                         </div>
                         <div>
-                            <div class="color-swatch" style="background: #000000; border-radius: 16px;"></div>
-                            <p class="text-[10px] mt-2 text-zinc-500">Black<br>#000000</p>
+                            <div class="color-swatch" style="background: #000000;"></div>
+                            <p class="text-[11px] mt-2 text-zinc-500">Black<br>#000000</p>
                         </div>
                         <div>
-                            <div class="color-swatch" style="background: #FFFFFF; border-radius: 16px;"></div>
-                            <p class="text-[10px] mt-2 text-zinc-500">White<br>#FFFFFF</p>
+                            <div class="color-swatch" style="background: #FFFFFF;"></div>
+                            <p class="text-[11px] mt-2 text-zinc-500">White<br>#FFFFFF</p>
                         </div>
                         <div>
-                            <div class="color-swatch" style="background: #FFC822; border-radius: 16px;"></div>
-                            <p class="text-[10px] mt-2 text-zinc-500">Earth Brown<br>#FFC822</p>
+                            <div class="color-swatch" style="background: #FFC822;"></div>
+                            <p class="text-[11px] mt-2 text-zinc-500">Amber<br>#FFC822</p>
                         </div>
                     </div>
-                    <p class="text-xs text-zinc-500 mt-5">Warna hijau merepresentasikan lingkungan & daur ulang,
-                        kombinasi dengan earth tone untuk kesan alami.</p>
+                    <p class="text-xs text-zinc-500 mt-5 leading-relaxed">Warna hijau merepresentasikan keberlanjutan
+                        lingkungan dan daur ulang, dipadukan dengan kontras bersih.</p>
                 </div>
 
-                <!-- Typography -->
-                <div class="p-6 border border-zinc-100 rounded-2xl">
-                    <h3 class="font-semibold mb-4 flex items-center gap-2"><i class="fa-solid fa-font text-binuika-green" aria-hidden="true"></i> Typography</h3>
+                <div class="project-panel">
+                    <h3 class="font-semibold text-sm uppercase tracking-wider text-zinc-800 mb-5">Typography</h3>
                     <div class="space-y-4">
-                        <div>
-                            <p class="font-display italic text-3xl">Montserrat</p>
-                            <p class="text-[9px] text-zinc-400">Untuk branding, logo, dan headline</p>
+                        <div class="pb-3 border-b border-zinc-100">
+                            <p class="text-2xl font-bold text-zinc-900">Montserrat Bold</p>
+                            <p class="text-[11px] text-zinc-400 mt-1">Untuk branding, logo, dan headline</p>
+                        </div>
+                        <div class="pb-3 border-b border-zinc-100">
+                            <p class="text-lg font-medium text-zinc-800">Montserrat Medium</p>
+                            <p class="text-[11px] text-zinc-400 mt-1">Untuk subheading</p>
                         </div>
                         <div>
-                            <p class="font-sans text-base">Montserrat Regular untuk body teks</p>
-                            <p class="font-sans font-medium text-base">Montserrat Medium untuk subheading</p>
-                            <p class="font-sans font-semibold text-base">Montserrat SemiBold untuk tombol</p>
-                            <p class="text-[9px] text-zinc-400 mt-1">Clean, modern, dan mudah dibaca</p>
+                            <p class="text-sm text-zinc-700">Montserrat Regular</p>
+                            <p class="text-[11px] text-zinc-400 mt-1">Untuk body text yang bersih dan mudah dibaca</p>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- ========== KEY FEATURES ========== -->
-        <div class="mb-20 fade-up d5">
-            <div class="text-center mb-10">
-                <p class="text-[10px] uppercase tracking-[0.35em] text-binuika-green mb-2">Key Features</p>
-                <h2 class="font-display italic text-3xl md:text-4xl">Fitur Unggulan</h2>
-            </div>
+        <!-- Key Features -->
+        <section class="project-section fade-up d5" aria-labelledby="binuika-features-title">
+            <header class="project-section-header">
+                <p class="project-section-kicker">Key Features</p>
+                <h2 id="binuika-features-title" class="project-section-title">Fitur Unggulan</h2>
+            </header>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 <div class="feature-card">
-                    <i class="fa-solid fa-qrcode text-3xl text-binuika-green" aria-hidden="true"></i>
-                    <h3 class="font-semibold mt-3 mb-1">Scan Sampah</h3>
-                    <p class="text-xs text-zinc-500">Identifikasi jenis sampah melalui kamera</p>
+                    <i class="fa-solid fa-qrcode text-2xl" aria-hidden="true"></i>
+                    <h3 class="font-semibold text-sm mt-3 mb-1.5">Scan Sampah</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed">Identifikasi jenis sampah secara cepat melalui
+                        kamera.</p>
                 </div>
                 <div class="feature-card">
-                    <i class="fa-solid fa-recycle text-3xl text-binuika-green" aria-hidden="true"></i>
-                    <h3 class="font-semibold mt-3 mb-1">Rekomendasi Pengolahan</h3>
-                    <p class="text-xs text-zinc-500">Langkah-langkah daur ulang yang tepat</p>
+                    <i class="fa-solid fa-recycle text-2xl" aria-hidden="true"></i>
+                    <h3 class="font-semibold text-sm mt-3 mb-1.5">Rekomendasi Pengolahan</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed">Panduan langkah demi langkah untuk mendaur ulang.
+                    </p>
                 </div>
                 <div class="feature-card">
-                    <i class="fa-solid fa-store text-3xl text-binuika-green" aria-hidden="true"></i>
-                    <h3 class="font-semibold mt-3 mb-1">Eco Marketplace</h3>
-                    <p class="text-xs text-zinc-500">Jual beli produk hasil daur ulang</p>
+                    <i class="fa-solid fa-store text-2xl" aria-hidden="true"></i>
+                    <h3 class="font-semibold text-sm mt-3 mb-1.5">Eco Marketplace</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed">Jual beli produk kreatif hasil olahan daur ulang.
+                    </p>
                 </div>
                 <div class="feature-card">
-                    <i class="fa-solid fa-chart-line text-3xl text-binuika-green" aria-hidden="true"></i>
-                    <h3 class="font-semibold mt-3 mb-1">Edukasi & Tips</h3>
-                    <p class="text-xs text-zinc-500">Konten edukasi pengelolaan sampah</p>
+                    <i class="fa-solid fa-chart-line text-2xl" aria-hidden="true"></i>
+                    <h3 class="font-semibold text-sm mt-3 mb-1.5">Edukasi &amp; Tips</h3>
+                    <p class="text-xs text-zinc-500 leading-relaxed">Konten edukasi dan misi harian pengelolaan sampah.
+                    </p>
                 </div>
             </div>
-        </div>
+        </section>
 
-        <!-- ========== SCREEN MOCKUPS ========== -->
-        <div class="mb-20 fade-up d5">
-            <div class="text-center mb-10">
-                <p class="text-[10px] uppercase tracking-[0.35em] text-binuika-green mb-2">Screen Gallery</p>
-                <h2 class="font-display italic text-3xl md:text-4xl">Tampilan Aplikasi</h2>
-                <p class="text-zinc-500 mt-2">Klik gambar untuk melihat lebih detail</p>
-            </div>
+        <!-- Screen Gallery -->
+        <section class="project-section fade-up d5" aria-labelledby="binuika-screens-title">
+            <header class="project-section-header">
+                <p class="project-section-kicker">Screen Gallery</p>
+                <h2 id="binuika-screens-title" class="project-section-title">Tampilan Aplikasi</h2>
+                <p class="project-section-desc">Klik gambar untuk melihat detail tampilan.</p>
+            </header>
 
-            <div class="screenshot-grid" id="screenshotGrid">
-                <!-- Screenshot items akan di-generate JavaScript -->
-            </div>
-        </div>
+            <div class="screenshot-grid" id="screenshotGrid"></div>
+        </section>
 
-        <!-- ========== FIGMA PROTOTYPE ========== -->
-        <div class="fade-up d6">
-            <div class="text-center mb-10">
-                <p class="text-[10px] uppercase tracking-[0.35em] text-zinc-400 mb-2">Interactive Prototype</p>
-                <h2 class="font-display italic text-3xl md:text-4xl">Coba Prototype-nya</h2>
-                <p class="text-zinc-500 mt-2">Prototype interaktif bisa dicoba langsung di sini</p>
-            </div>
+        <!-- Figma Prototype -->
+        <section class="fade-up d6" aria-labelledby="binuika-proto-title">
+            <header class="project-section-header">
+                <p class="project-section-kicker">Interactive Prototype</p>
+                <h2 id="binuika-proto-title" class="project-section-title">Coba Prototype</h2>
+                <p class="project-section-desc">Prototype interaktif bisa dicoba langsung di bawah ini.</p>
+            </header>
 
             <div class="mockup-frame">
                 <div class="mockup-header">
                     <div class="mockup-dot"></div>
                     <div class="mockup-dot"></div>
                     <div class="mockup-dot"></div>
-                    <div class="text-[10px] text-zinc-400 ml-3">Figma Prototype · BINUIKA App</div>
+                    <span class="text-[11px] text-zinc-500 ml-3">Figma Prototype Ã‚Â· BINUIKA App</span>
                 </div>
-                <div class="p-0">
-                    <iframe
-                        style="border: none; width: 100%; height: 650px; display: block; border-radius: 0 0 24px 24px;"
+                <div>
+                    <iframe style="border: none; width: 100%; height: 650px; display: block;"
                         src="https://www.figma.com/proto/0z8qSY4ExKSzvXLrvtAone/BINUIKA?node-id=2404-5526&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2404%3A5526&embed_host=share"
-                        allowfullscreen>
+                        title="Figma Prototype BINUIKA" allowfullscreen>
                     </iframe>
                 </div>
             </div>
-        </div>
-
-        <!-- Note -->
-        <div class="mt-16 text-center text-[10px] uppercase tracking-widest text-zinc-400">
-            <i class="fa-solid fa-leaf text-sm align-middle" aria-hidden="true"></i> Pure UI/UX Prototype · No Backend
-            Implementation · Focus on Visual & Experience
-        </div>
+        </section>
 
     </main>
 
     <!-- Lightbox Modal -->
     <div class="lightbox" id="lightbox">
-        <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Tutup preview gambar">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
         <div class="lightbox-content">
             <img id="lightboxImg" src="" alt="Screen Preview">
         </div>
@@ -618,42 +334,41 @@
                             <span class="site-footer-action-icon"><img src="../assets/icons/whatsapp.svg" alt="" width="20" height="20" aria-hidden="true"></span>
                             <span>Chat via WhatsApp</span>
                         </a>
-                <a class="site-footer-contact-link site-footer-email-row" href="mailto:ihlalkuliah@gmail.com" aria-label="ihlalkuliah@gmail.com">
-                    <span class="site-footer-action-icon"><img src="../assets/icons/email.svg" alt="" width="20" height="20" aria-hidden="true"></span>
-                    <span>ihlalkuliah@gmail.com</span>
-                </a>
+                        <a class="site-footer-contact-link site-footer-email-row" href="mailto:ihlalkuliah@gmail.com" aria-label="ihlalkuliah@gmail.com">
+                            <span class="site-footer-action-icon"><img src="../assets/icons/email.svg" alt="" width="20" height="20" aria-hidden="true"></span>
+                            <span>ihlalkuliah@gmail.com</span>
+                        </a>
                     </div>
                 </section>
                 <section class="site-footer-column" aria-labelledby="site-footer-social-heading">
                     <h3 id="site-footer-social-heading" class="site-footer-column-heading">Media Sosial</h3>
                     <nav class="site-footer-socials" aria-label="Media sosial">
-                    <a class="site-footer-social-link" href="https://linkedin.com/in/muhamadihlal" target="_blank" rel="noopener noreferrer">
-                        <img src="../assets/icons/linkedin.svg" alt="" width="18" height="18" aria-hidden="true">LinkedIn
-                    </a>
-                    <a class="site-footer-social-link" href="https://instagram.com/potatochipf" target="_blank" rel="noopener noreferrer">
-                        <img src="../assets/icons/instagram.svg" alt="" width="18" height="18" aria-hidden="true">Instagram
-                    </a>
-                    <a class="site-footer-social-link" href="https://github.com/potatochipf" target="_blank" rel="noopener noreferrer">
-                        <img src="../assets/icons/github.svg" alt="" width="18" height="18" aria-hidden="true">GitHub
-                    </a>
-                    <a class="site-footer-social-link" href="https://pinterest.com/potatohipf" target="_blank" rel="noopener noreferrer">
-                        <img src="../assets/icons/pinterest.svg" alt="" width="18" height="18" aria-hidden="true">Pinterest
-                    </a>
-                    <a class="site-footer-social-link" href="https://tiktok.com/@potatochipfaja" target="_blank" rel="noopener noreferrer">
-                        <img src="../assets/icons/tiktok.svg" alt="" width="18" height="18" aria-hidden="true">TikTok
-                    </a>
-                </nav>
+                        <a class="site-footer-social-link" href="https://linkedin.com/in/muhamadihlal" target="_blank" rel="noopener noreferrer">
+                            <img src="../assets/icons/linkedin.svg" alt="" width="18" height="18" aria-hidden="true">LinkedIn
+                        </a>
+                        <a class="site-footer-social-link" href="https://instagram.com/potatochipf" target="_blank" rel="noopener noreferrer">
+                            <img src="../assets/icons/instagram.svg" alt="" width="18" height="18" aria-hidden="true">Instagram
+                        </a>
+                        <a class="site-footer-social-link" href="https://github.com/potatochipf" target="_blank" rel="noopener noreferrer">
+                            <img src="../assets/icons/github.svg" alt="" width="18" height="18" aria-hidden="true">GitHub
+                        </a>
+                        <a class="site-footer-social-link" href="https://pinterest.com/potatohipf" target="_blank" rel="noopener noreferrer">
+                            <img src="../assets/icons/pinterest.svg" alt="" width="18" height="18" aria-hidden="true">Pinterest
+                        </a>
+                        <a class="site-footer-social-link" href="https://tiktok.com/@potatochipfaja" target="_blank" rel="noopener noreferrer">
+                            <img src="../assets/icons/tiktok.svg" alt="" width="18" height="18" aria-hidden="true">TikTok
+                        </a>
+                    </nav>
                 </section>
             </div>
             <div class="site-footer-bottom">
-                <span>© <span data-copyright-year>2026</span> Muhamad Ihlal</span>
+                <span>Ã‚Â© <span data-copyright-year>2026</span> Muhamad Ihlal</span>
                 <span>All rights reserved.</span>
             </div>
         </div>
     </footer>
 
     <script>
-        // SCREENSHOT DATA - GANTI DENGAN GAMBAR ASLI ANDA
         const screenshots = [
             { src: "../assets/project/binuika/splash-screen.webp", caption: "Splash Screen" },
             { src: "../assets/project/binuika/onboarding.webp", caption: "Onboarding" },
@@ -670,38 +385,31 @@
             { src: "../assets/project/binuika/game-quiz.webp", caption: "Game & Quiz" },
         ];
 
-        // Render Screenshot Gallery
         function renderScreenshots() {
             const container = document.getElementById("screenshotGrid");
             if (!container) return;
 
             container.innerHTML = screenshots.map((item, idx) => `
                 <div class="screenshot-item" data-index="${idx}">
-                    <img src="${item.src}" alt="${item.caption}" onerror="this.src='https://placehold.co/400x800/000000/white?text=${item.caption}'">
-                    <div class="screenshot-caption">
-                        ${item.caption}
-                    </div>
+                    <img src="${item.src}" alt="${item.caption}" loading="lazy" decoding="async">
+                    <div class="screenshot-caption">${item.caption}</div>
                 </div>
             `).join("");
 
-            // Add click event for lightbox
             document.querySelectorAll('.screenshot-item').forEach(item => {
                 item.addEventListener('click', () => {
-                    const idx = parseInt(item.dataset.index);
+                    const idx = parseInt(item.dataset.index, 10);
                     openLightbox(idx);
                 });
             });
         }
 
-        // Lightbox
-        let currentIndex = 0;
         const lightbox = document.getElementById("lightbox");
         const lightboxImg = document.getElementById("lightboxImg");
 
         function openLightbox(index) {
             if (screenshots[index]) {
-                currentIndex = index;
-                lightboxImg.src = screenshots[currentIndex].src;
+                lightboxImg.src = screenshots[index].src;
                 lightbox.classList.add("active");
                 document.body.style.overflow = "hidden";
             }
@@ -712,11 +420,9 @@
             document.body.style.overflow = "";
         }
 
-        // Initialize
         document.addEventListener('DOMContentLoaded', () => {
             renderScreenshots();
 
-            // Lightbox close
             const closeBtn = document.getElementById("lightboxClose");
             if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
 
@@ -730,7 +436,6 @@
                 }
             });
         });
-
     </script>
     <script src="../js/site.js"></script>
 </body>
